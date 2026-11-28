@@ -31,7 +31,7 @@ class AppButton extends StatelessWidget {
     final bool enabled = onPressed != null && !isLoading;
 
     final Size minimumSize = Size(expand ? double.infinity : 120, AppSpacing.buttonHeight);
-    final RoundedRectangleBorder shape = RoundedRectangleBorder(
+    const RoundedRectangleBorder shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
     );
     final TextStyle? textStyle = theme.textTheme.labelLarge;
@@ -76,7 +76,7 @@ class AppButton extends StatelessWidget {
             minimumSize: minimumSize,
             shape: shape,
             textStyle: textStyle,
-            disabledBackgroundColor: AppColors.steel.withOpacity(0.35),
+            disabledBackgroundColor: AppColors.steel.withValues(alpha: 0.35),
             disabledForegroundColor: Colors.white,
           ),
           child: child,

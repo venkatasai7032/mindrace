@@ -68,7 +68,7 @@ class MeScreen extends ConsumerWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.levelColor(level).withOpacity(0.14),
+                            color: AppColors.levelColor(level).withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                           ),
                           child: Text(
@@ -86,7 +86,7 @@ class MeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppCard(
-              padding: EdgeInsets.zero,
+              padding: const EdgeInsets.zero,
               child: Column(
                 children: <Widget>[
                   ListTile(

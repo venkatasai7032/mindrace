@@ -14,12 +14,10 @@ class ChildRepository {
       _db.collection('parents').doc(uid).collection('children');
 
   Stream<List<ChildProfile>> watchChildren(String uid) {
-    return _children(uid)
-        .orderBy('createdAt')
-        .snapshots()
-        .map((QuerySnapshot<Map<String, dynamic>> snapshot) => snapshot.docs
-            .map(ChildProfile.fromDoc)
-            .toList(growable: false));
+    return _children(uid).orderBy('createdAt').snapshots().map(
+          (QuerySnapshot<Map<String, dynamic>> snapshot) =>
+              snapshot.docs.map(ChildProfile.fromDoc).toList(growable: false),
+        );
   }
 
   /// Creates the racer and links it to the parent in a single batch.

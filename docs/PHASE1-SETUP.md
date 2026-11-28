@@ -18,7 +18,7 @@ it contains secrets or is machine-specific): `android/` platform folder,
 
 | Tool | Version | Why |
 |---|---|---|
-| Flutter SDK | 3.24 or newer (Dart ≥ 3.5) | `flutter --version` |
+| Flutter SDK | **3.27 or newer** (Dart ≥ 3.6) | `flutter --version` — `Color.withValues()` needs 3.27+ |
 | Android Studio | latest | SDK 35 + a phone emulator |
 | JDK | 17 | Android Gradle Plugin 8.x requires it |
 | Node.js + Firebase CLI | Node 20+ | `npm i -g firebase-tools` |

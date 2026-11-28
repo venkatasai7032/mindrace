@@ -26,7 +26,7 @@ class AppAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: <Color>[ring.withOpacity(0.22), ring.withOpacity(0.06)],
+          colors: <Color>[ring.withValues(alpha: 0.22), ring.withValues(alpha: 0.06)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

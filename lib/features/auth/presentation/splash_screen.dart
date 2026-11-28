@@ -30,7 +30,7 @@ class SplashScreen extends ConsumerWidget {
                 Container(
                   height: 96,
                   width: 96,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(28),
                   ),
@@ -47,7 +47,7 @@ class SplashScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.xxl),
                 if (session.hasError) ...<Widget>[
-                  Icon(Icons.cloud_off, color: AppColors.danger, size: 28),
+                  const Icon(Icons.cloud_off, color: AppColors.danger, size: 28),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     l10n.errNetwork,

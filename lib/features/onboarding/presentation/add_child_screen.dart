@@ -159,7 +159,7 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: _avatarId == option.id
-                              ? theme.colorScheme.primary.withOpacity(0.14)
+                              ? theme.colorScheme.primary.withValues(alpha: 0.14)
                               : theme.colorScheme.surface,
                           border: Border.all(
                             color: _avatarId == option.id

@@ -47,7 +47,7 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
             SectionHeader(title: l10n.settingsAccount),
             AppCard(
-              padding: EdgeInsets.zero,
+              padding: const EdgeInsets.zero,
               child: Column(
                 children: <Widget>[
                   ListTile(
