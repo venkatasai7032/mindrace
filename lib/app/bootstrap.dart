@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/analytics/error_reporter.dart';
 import '../core/providers/app_providers.dart';
 import '../core/services/prefs_service.dart';
 import 'app.dart';
@@ -14,6 +15,10 @@ import 'app.dart';
 /// a parent in beta will otherwise just uninstall.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Phase 7: every uncaught error goes through one function, so switching the
+  // sink to Crashlytics later is a one-line change here (no call-site edits).
+  installErrorHandlers(const DebugErrorReporter());
 
   try {
     // Android reads android/app/google-services.json automatically.

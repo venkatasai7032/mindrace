@@ -25,7 +25,7 @@ Families policy and India's DPDP Act, 2023.
 | **4** | Games (memory, sequence, quick maths), 2 paid sessions/day, **no Cloud Functions** | ✅ **Done — code in repo** |
 | **5** | Learn + flashcards + spaced revision (SM-2-lite, 40 XP practice cap) | ✅ **Done — code in repo** |
 | **6** | Levels, badges, Pit Stop Pass (leaderboard, Weekly Grand Race and FCM moved to Phase 7 — they need a server to be trustworthy) | ✅ **Done — code in repo** |
-| 7 | Analytics, Crashlytics, performance, **leaderboard + Weekly Grand Race + FCM**, rules hardening, server-side quiz grading | ⏳ Next |
+| **7** | Analytics contract, error funnel, ledger reconciliation, executable rules tests (server-dependent items listed as **7b**, they need Cloud Functions) | ✅ **Done — code in repo** |
 | 8 | Content pipeline (500 questions, 30 tasks, 100 tips) | ⏳ |
 | 9 | Beta, Play listing, privacy policy, Data Safety form | ⏳ |
 | 10 | Launch + growth | ⏳ |
@@ -156,6 +156,21 @@ data migration**.
 
 ---
 
+## What Phase 7 actually contains
+
+| Area | Built |
+|---|---|
+| **Analytics contract** | a closed list of 9 events, each with an allow-listed payload — numbers, booleans and short codes only, so a nickname or a school name **cannot** become an analytics field (`ArgumentError` at construction) |
+| **Sink** | `AnalyticsService` interface + debug / in-memory implementations; `AppConfig.analyticsEnabled = false` until the vendor SDK is added and verified on a device |
+| **Call sites** | quiz ladder settled, three games finished, card reviewed, revision completed, pass purchased |
+| **Error funnel** | one `ErrorReporter` installed in `bootstrap()` — Crashlytics later is a one-line swap |
+| **Reconciliation** | `LedgerCheck` proves `sum(pointEvents) == laps.{day}.xpEarned / coinsEarned` and prints a diff for a support ticket |
+| **Rules tests** | 22 executable cases in `test/rules/` (Node + Firestore emulator) covering every money rule from Phases 2–6 — **written, not yet run** (no Java in this sandbox) |
+| **Guard** | `tool/check_project.py` now fails if a `LapAward.kind*` constant is missing from the rules whitelist — the exact bug Phase 6 shipped and fixed |
+| **Honest limit** | server-side quiz grading, leaderboard, Weekly Grand Race and FCM need Cloud Functions; each is specified with its future document shape in §6 of the phase doc |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -174,6 +189,7 @@ data migration**.
 | — | [`docs/PHASE4-GAMES.md`](docs/PHASE4-GAMES.md) | **Three games, paid-session cap, game rules, practice honesty** |
 | — | [`docs/PHASE5-LEARN-SRS.md`](docs/PHASE5-LEARN-SRS.md) | **Flashcards, SM-2-lite spacing, queue rules, practice XP cap** |
 | — | [`docs/PHASE6-PROGRESS.md`](docs/PHASE6-PROGRESS.md) | **Rank, badges, Pit Stop Pass, the ledger-kind bug, why the leaderboard waits** |
+| — | [`docs/PHASE7-HARDENING.md`](docs/PHASE7-HARDENING.md) | **Analytics contract, error funnel, reconciliation, rules tests, what needs Functions** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -192,6 +208,7 @@ lib/
 ├── core/
 │   ├── config/app_config.dart # app name, consent version, economy constants
 │   ├── constants/             # avatars, legal summaries (te/en)
+│   ├── analytics/             # Phase 7: closed event schema, sinks, error funnel
 │   ├── errors/                # Firebase exceptions → 8 localisable kinds
 │   ├── providers/             # auth, firestore, prefs, repositories
 │   ├── services/              # SharedPreferences + Keystore PIN store
@@ -213,9 +230,10 @@ lib/
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
 assets/content/flashcards.json # 24 study cards, Telugu + English (CDN in Phase 8)
-test/                          # 23 test files, 205 cases
+test/                          # 25 test files, 219 cases
+test/rules/                    # 22 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
-firestore.rules                # Phase 1–6 access control (Functions-ready in Phase 7)
+firestore.rules                # Phase 1–7 access control (Functions-ready, see PHASE7 §6)
 ```
 
 **Principles that the code enforces (not just documents):**

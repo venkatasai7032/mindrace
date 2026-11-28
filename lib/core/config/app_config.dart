@@ -108,6 +108,12 @@ class AppConfig {
   static const int practiceXpPerCard = 2;
   static const int practiceXpPerDay = 40;
 
+  // ------------------------------------------------------------- analytics
+  /// Off until `firebase_analytics` is added and verified on a device. The
+  /// event *contract* (`core/analytics/analytics_event.dart`) is already strict:
+  /// allow-listed names, numeric/bool/short-code params only, never free text.
+  static const bool analyticsEnabled = false;
+
   // ---------------------------------------------------------------- economy
   /// Kept here so Phase 2's points engine and Phase 6's level screen agree.
   static const int lapBonusXp = 25;

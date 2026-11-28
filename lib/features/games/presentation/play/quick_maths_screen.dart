@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/analytics/analytics_event.dart';
+import '../../../../core/analytics/analytics_providers.dart';
 import '../../../../core/utils/failure_text.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -111,6 +113,16 @@ class _QuickMathsScreenState extends ConsumerState<QuickMathsScreen> {
         gameId: GameKind.quickMaths.id,
         score: _round.score,
       );
+      ref.read(analyticsProvider).log(
+            AnalyticsRecord.of(
+              AnalyticsEvent.gameFinished,
+              <String, Object>{
+                'gameId': GameKind.quickMaths.id,
+                'score': _round.score,
+                'paid': write.awards.isNotEmpty,
+              },
+            ),
+          );
       if (!mounted) return;
       setState(() {
         _write = write;

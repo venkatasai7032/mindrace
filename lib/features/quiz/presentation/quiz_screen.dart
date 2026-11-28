@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../core/analytics/analytics_event.dart';
+import '../../../core/analytics/analytics_providers.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/utils/failure_text.dart';
 import '../../../core/widgets/app_button.dart';
@@ -246,6 +248,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         correctCount: ladder.correctCount,
         perfect: ladder.won,
       );
+      ref.read(analyticsProvider).log(
+            AnalyticsRecord.of(
+              AnalyticsEvent.quizLadderSettled,
+              <String, Object>{
+                'score': ladder.score,
+                'correct': ladder.correctCount,
+                'perfect': ladder.won,
+                'paid': write.awards.isNotEmpty,
+              },
+            ),
+          );
       if (!mounted) return;
       setState(() {
         _settleResult = write;

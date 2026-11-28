@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../core/analytics/analytics_event.dart';
+import '../../../core/analytics/analytics_providers.dart';
 import '../../../core/utils/failure_text.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
@@ -51,12 +53,26 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
 
     try {
       await ref.read(rateCardProvider)(card, rating);
+      ref.read(analyticsProvider).log(
+            AnalyticsRecord.of(
+              AnalyticsEvent.cardReviewed,
+              <String, Object>{'rating': rating.name},
+            ),
+          );
       if (!mounted) return;
       setState(() {
         _saving = false;
         _revealed = false;
         _index += 1;
-        if (_index >= _cards.length) _finished = true;
+        if (_index >= _cards.length) {
+          _finished = true;
+          ref.read(analyticsProvider).log(
+                AnalyticsRecord.of(
+                  AnalyticsEvent.revisionCompleted,
+                  <String, Object>{'cards': _cards.length},
+                ),
+              );
+        }
       });
     } catch (error) {
       if (!mounted) return;
