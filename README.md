@@ -222,6 +222,7 @@ data migration**.
 | 05 | [`docs/05-compliance-and-safety.md`](docs/05-compliance-and-safety.md) | Play Families + DPDP mapped to code, data inventory, breach runbook, **lawyer checklist** |
 | 06 | [`docs/06-metrics-and-instrumentation.md`](docs/06-metrics-and-instrumentation.md) | North star (WLAS), funnel, event taxonomy, BigQuery SQL |
 | 07 | [`docs/07-open-decisions.md`](docs/07-open-decisions.md) | 14 decisions + assumptions + honest risks |
+| — | [`docs/RUN-ON-PHONE.md`](docs/RUN-ON-PHONE.md) | **Windows, first time: Firebase project → rules → USB → `flutter run`, on the free Spark plan** |
 | — | [`docs/PHASE1-SETUP.md`](docs/PHASE1-SETUP.md) | **Run, verify, troubleshoot** (Phase 0–1) |
 | — | [`docs/PHASE2-LAP-ENGINE.md`](docs/PHASE2-LAP-ENGINE.md) | **Lap engine, earn table, rules model, tests, Functions migration path** |
 | — | [`docs/PHASE3-QUIZ-ENGINE.md`](docs/PHASE3-QUIZ-ENGINE.md) | **Quiz ladder, pit stops, lifelines, timers, quiz rules, server-grading plan** |
