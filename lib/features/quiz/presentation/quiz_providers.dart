@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/providers/app_providers.dart';
 import '../../lap/data/daily_task_catalog.dart';
 import '../../lap/domain/lap_engine.dart';
 import '../../lap/presentation/lap_providers.dart';
@@ -8,8 +9,9 @@ import '../data/quiz_bank.dart';
 import '../domain/quiz_question.dart';
 
 /// The bundled question bank (CDN JSON in Phase 8).
-final FutureProvider<QuizBank> quizBankProvider =
-    FutureProvider<QuizBank>((ref) => QuizBank.load());
+final FutureProvider<QuizBank> quizBankProvider = FutureProvider<QuizBank>(
+  (ref) => QuizBank.load(remote: ref.watch(contentSourceProvider)),
+);
 
 /// Today's 15 questions for the active racer — deterministic per child + lap
 /// day, so a resume shows the same ladder and the ledger ids are reproducible.

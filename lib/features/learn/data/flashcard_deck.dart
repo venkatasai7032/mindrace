@@ -1,7 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/services.dart' show AssetBundle;
 
+import '../../../core/content/content_loader.dart';
+import '../../../core/content/content_source.dart';
 import '../domain/flash_card.dart';
 import '../domain/study_queue.dart';
 
@@ -16,9 +18,12 @@ class FlashCardDeck {
   /// Smallest usable deck — a session of 5 new cards plus the queue cap.
   static const int minimumCards = StudyQueue.freeNewPerDay + 1;
 
-  static Future<FlashCardDeck> load({AssetBundle? bundle}) async {
-    final AssetBundle source = bundle ?? rootBundle;
-    return fromJsonString(await source.loadString(assetPath));
+  static Future<FlashCardDeck> load({AssetBundle? bundle, ContentSource? remote}) {
+    return ContentLoader(
+      fileName: 'flashcards.json',
+      remote: remote,
+      bundle: bundle,
+    ).loadValidated<FlashCardDeck>(fromJsonString);
   }
 
   static FlashCardDeck fromJsonString(String source) {

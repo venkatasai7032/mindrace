@@ -108,6 +108,15 @@ class AppConfig {
   static const int practiceXpPerCard = 2;
   static const int practiceXpPerDay = 40;
 
+  // -------------------------------------------------------------- content
+  /// Where refreshed content can be fetched from (Firebase Hosting or any
+  /// static host). Empty string = offline only, bundled content only — the
+  /// default until Phase 8's hosting bucket exists.
+  static const String contentBaseUrl = '';
+
+  /// How long a content fetch may take before the bundled copy is used.
+  static const Duration contentFetchTimeout = Duration(seconds: 3);
+
   // ------------------------------------------------------------- analytics
   /// Off until `firebase_analytics` is added and verified on a device. The
   /// event *contract* (`core/analytics/analytics_event.dart`) is already strict:

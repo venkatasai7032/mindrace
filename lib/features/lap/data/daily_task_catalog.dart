@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/services.dart' show AssetBundle;
 
 import '../../../core/config/app_config.dart';
+import '../../../core/content/content_loader.dart';
+import '../../../core/content/content_source.dart';
 import '../../../core/utils/stable_random.dart';
 
 /// One daily habit, in both languages.
@@ -72,10 +74,17 @@ class DailyTaskCatalog {
 
   final List<DailyTask> tasks;
 
-  static Future<DailyTaskCatalog> load({AssetBundle? bundle}) async {
-    final AssetBundle source = bundle ?? rootBundle;
-    final String raw = await source.loadString(assetPath);
-    return fromJsonString(raw);
+  /// Loads the habit pool. Bundled by default; pass a [ContentSource] to allow a
+  /// validated refresh from hosting (Phase 8).
+  static Future<DailyTaskCatalog> load({
+    AssetBundle? bundle,
+    ContentSource? remote,
+  }) {
+    return ContentLoader(
+      fileName: 'daily_tasks.json',
+      remote: remote,
+      bundle: bundle,
+    ).loadValidated<DailyTaskCatalog>(fromJsonString);
   }
 
   static DailyTaskCatalog fromJsonString(String source) {

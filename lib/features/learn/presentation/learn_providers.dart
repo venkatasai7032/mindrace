@@ -12,7 +12,9 @@ import '../domain/study_queue.dart';
 
 /// The bundled deck.
 final FutureProvider<FlashCardDeck> flashCardDeckProvider =
-    FutureProvider<FlashCardDeck>((ref) => FlashCardDeck.load());
+    FutureProvider<FlashCardDeck>(
+  (ref) => FlashCardDeck.load(remote: ref.watch(contentSourceProvider)),
+);
 
 final Provider<SrsRepository> srsRepositoryProvider = Provider<SrsRepository>(
   (ref) => SrsRepository(ref.watch(firestoreProvider)),

@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/services.dart' show AssetBundle;
 
 import '../../../core/config/app_config.dart';
+import '../../../core/content/content_loader.dart';
+import '../../../core/content/content_source.dart';
 import '../../../core/utils/stable_random.dart';
 import '../domain/quiz_question.dart';
 
@@ -20,9 +22,12 @@ class QuizBank {
 
   static const String assetPath = 'assets/content/questions.json';
 
-  static Future<QuizBank> load({AssetBundle? bundle}) async {
-    final AssetBundle source = bundle ?? rootBundle;
-    return fromJsonString(await source.loadString(assetPath));
+  static Future<QuizBank> load({AssetBundle? bundle, ContentSource? remote}) {
+    return ContentLoader(
+      fileName: 'questions.json',
+      remote: remote,
+      bundle: bundle,
+    ).loadValidated<QuizBank>(fromJsonString);
   }
 
   static QuizBank fromJsonString(String source) {

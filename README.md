@@ -26,7 +26,7 @@ Families policy and India's DPDP Act, 2023.
 | **5** | Learn + flashcards + spaced revision (SM-2-lite, 40 XP practice cap) | ✅ **Done — code in repo** |
 | **6** | Levels, badges, Pit Stop Pass (leaderboard, Weekly Grand Race and FCM moved to Phase 7 — they need a server to be trustworthy) | ✅ **Done — code in repo** |
 | **7** | Analytics contract, error funnel, ledger reconciliation, executable rules tests (server-dependent items listed as **7b**, they need Cloud Functions) | ✅ **Done — code in repo** |
-| 8 | Content pipeline (500 questions, 30 tasks, 100 tips) | ⏳ |
+| **8** | Content pipeline: validator + manifest + safe remote refresh (**authoring** 500 questions / 30 habits is editorial work, see the doc) | ✅ **Done — code in repo** |
 | 9 | Beta, Play listing, privacy policy, Data Safety form | ⏳ |
 | 10 | Launch + growth | ⏳ |
 | 11 | Premium (Play Billing), ads (maybe), teacher dashboard | ⏳ |
@@ -171,6 +171,19 @@ data migration**.
 
 ---
 
+## What Phase 8 actually contains
+
+| Area | Built |
+|---|---|
+| **Pipeline gate** | `tool/build_content.py` validates every content file with the same rules the app enforces (4 distinct options, both languages, tier minimums…) and writes `assets/content/manifest.json` with a version + sha256 |
+| **Manifest** | pure-Dart model with a validity check and version comparison |
+| **Safe refresh** | `ContentLoader` parses the **bundled** copy first, then a remote copy (3 s timeout) and keeps it only if it parses — a half-uploaded CDN file cannot empty a child's deck |
+| **Source** | `dart:io` `HttpClient`, no new package, no plugin; `AppConfig.contentBaseUrl = ''` means offline-only today |
+| **Wiring** | one `contentSourceProvider` feeds the quiz bank, the flashcards and the daily habits |
+| **Honest scope** | the *machine* is done; authoring 500 questions + Telugu review is editorial work, not a code phase |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -190,6 +203,7 @@ data migration**.
 | — | [`docs/PHASE5-LEARN-SRS.md`](docs/PHASE5-LEARN-SRS.md) | **Flashcards, SM-2-lite spacing, queue rules, practice XP cap** |
 | — | [`docs/PHASE6-PROGRESS.md`](docs/PHASE6-PROGRESS.md) | **Rank, badges, Pit Stop Pass, the ledger-kind bug, why the leaderboard waits** |
 | — | [`docs/PHASE7-HARDENING.md`](docs/PHASE7-HARDENING.md) | **Analytics contract, error funnel, reconciliation, rules tests, what needs Functions** |
+| — | [`docs/PHASE8-CONTENT.md`](docs/PHASE8-CONTENT.md) | **Content validation, manifest, safe CDN refresh, what is left to author** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -209,6 +223,7 @@ lib/
 │   ├── config/app_config.dart # app name, consent version, economy constants
 │   ├── constants/             # avatars, legal summaries (te/en)
 │   ├── analytics/             # Phase 7: closed event schema, sinks, error funnel
+│   ├── content/               # Phase 8: manifest, sources, validated loader
 │   ├── errors/                # Firebase exceptions → 8 localisable kinds
 │   ├── providers/             # auth, firestore, prefs, repositories
 │   ├── services/              # SharedPreferences + Keystore PIN store
@@ -229,10 +244,12 @@ lib/
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
-assets/content/flashcards.json # 24 study cards, Telugu + English (CDN in Phase 8)
-test/                          # 25 test files, 219 cases
+assets/content/flashcards.json # 24 study cards, Telugu + English
+assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
+test/                          # 27 test files, 231 cases
 test/rules/                    # 22 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
+tool/build_content.py          # content validator + manifest writer
 firestore.rules                # Phase 1–7 access control (Functions-ready, see PHASE7 §6)
 ```
 

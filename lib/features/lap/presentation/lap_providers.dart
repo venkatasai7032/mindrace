@@ -22,7 +22,9 @@ final Provider<DateTime Function()> clockProvider =
 
 /// The 10-habit pool (bundled JSON today, CDN in Phase 8).
 final FutureProvider<DailyTaskCatalog> dailyTaskCatalogProvider =
-    FutureProvider<DailyTaskCatalog>((ref) => DailyTaskCatalog.load());
+    FutureProvider<DailyTaskCatalog>(
+  (ref) => DailyTaskCatalog.load(remote: ref.watch(contentSourceProvider)),
+);
 
 /// Today's lap day (`yyyyMMdd` on the 04:00 IST clock).
 ///
