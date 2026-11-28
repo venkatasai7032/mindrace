@@ -27,7 +27,7 @@ Families policy and India's DPDP Act, 2023.
 | **6** | Levels, badges, Pit Stop Pass (leaderboard, Weekly Grand Race and FCM moved to Phase 7 — they need a server to be trustworthy) | ✅ **Done — code in repo** |
 | **7** | Analytics contract, error funnel, ledger reconciliation, executable rules tests (server-dependent items listed as **7b**, they need Cloud Functions) | ✅ **Done — code in repo** |
 | **8** | Content pipeline: validator + manifest + safe remote refresh (**authoring** 500 questions / 30 habits is editorial work, see the doc) | ✅ **Done — code in repo** |
-| **9** | In-app + web account deletion, hosted privacy policy, Data Safety answers, release runbook | ✅ **Done — code + docs in repo** |
+| **9** | In-app account deletion + erasure-safe rules, hosted privacy policy text, Data Safety answers, release runbook (the web `/delete` page and the legal-entity details are deploy-time items, listed in the runbook §8) | ✅ **Done — code + docs in repo** |
 | **10** | Launch + growth: the parent's weekly report (code) + the launch/growth runbook | ✅ **Done — code + docs in repo** |
 | 11 | Premium (Play Billing), ads (maybe), teacher dashboard | ⏳ |
 
