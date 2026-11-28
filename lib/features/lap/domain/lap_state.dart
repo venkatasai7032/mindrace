@@ -23,6 +23,9 @@ class LapState {
     required this.taskIds,
     required this.completedTaskIds,
     this.quizDone = false,
+    this.quizScore = 0,
+    this.quizCorrectCount = 0,
+    this.quizSettled = false,
     this.gameDone = false,
     this.gameSessions = 0,
     this.status = LapStatus.open,
@@ -48,6 +51,15 @@ class LapState {
   final List<String> completedTaskIds;
 
   final bool quizDone;
+
+  /// In-ladder points of today's ladder (sum of 10/20/40).
+  final int quizScore;
+
+  final int quizCorrectCount;
+
+  /// True once the ladder's rewards have been written — one rewarded ladder a day.
+  final bool quizSettled;
+
   final bool gameDone;
   final int gameSessions;
   final LapStatus status;
@@ -127,7 +139,11 @@ class LapState {
       medium: _asString(data['medium']).isEmpty ? 'bi' : _asString(data['medium']),
       taskIds: _asStringList(tasks['ids']),
       completedTaskIds: _asStringList(tasks['completedIds']),
-      quizDone: _asString(quiz['status']) == 'done',
+      quizDone:
+          _asString(quiz['status']) == 'done' || _asString(quiz['status']) == 'finished',
+      quizScore: _asInt(quiz['score']),
+      quizCorrectCount: _asInt(quiz['correctCount']),
+      quizSettled: _asBool(quiz['settled']),
       gameDone: _asString(game['status']) == 'done',
       gameSessions: _asInt(game['sessions']),
       status: status == 'complete' ? LapStatus.complete : LapStatus.open,
@@ -153,8 +169,10 @@ class LapState {
           'points': completedTaskIds.length * AppConfig.taskXp,
         },
         'quiz': <String, dynamic>{
-          'status': quizDone ? 'done' : 'not_started',
-          'points': 0,
+          'status': quizDone ? 'finished' : 'not_started',
+          'score': quizScore,
+          'correctCount': quizCorrectCount,
+          'settled': quizSettled,
         },
         'game': <String, dynamic>{
           'status': gameDone ? 'done' : 'not_started',
@@ -169,6 +187,9 @@ class LapState {
   LapState copyWith({
     List<String>? completedTaskIds,
     bool? quizDone,
+    int? quizScore,
+    int? quizCorrectCount,
+    bool? quizSettled,
     bool? gameDone,
     int? gameSessions,
     LapStatus? status,
@@ -185,6 +206,9 @@ class LapState {
         taskIds: taskIds,
         completedTaskIds: completedTaskIds ?? this.completedTaskIds,
         quizDone: quizDone ?? this.quizDone,
+        quizScore: quizScore ?? this.quizScore,
+        quizCorrectCount: quizCorrectCount ?? this.quizCorrectCount,
+        quizSettled: quizSettled ?? this.quizSettled,
         gameDone: gameDone ?? this.gameDone,
         gameSessions: gameSessions ?? this.gameSessions,
         status: status ?? this.status,

@@ -64,12 +64,42 @@ class AppConfig {
   /// before the flip were tasks-only, so beta streaks should be reset once.
   static const bool lapRequiresQuizAndGame = false;
 
+  // ---------------------------------------------------------------- quiz ladder
+  /// 15 questions in 3 segments of 5 (docs/00-product-spec.md §7.3).
+  /// `firestore.rules` caps `laps.quiz.score` at 15 × 40 = 600.
+  static const int quizLadderSize = 15;
+  static const int quizSegments = 3;
+  static const int quizSegmentSize = 5;
+
+  /// Answer XP by segment (easy / medium / hard) and coins per correct answer.
+  static const int quizCoinsPerCorrect = 2;
+
+  /// Finish-the-ladder and perfect-ladder bonuses (earn table §7.1).
+  static const int quizFinishXp = 10;
+  static const int quizFinishCoins = 15;
+  static const int quizPerfectXp = 50;
+  static const int quizPerfectCoins = 20;
+
+  /// Per-question timer by class band, seconds.
+  static int quizSecondsPerQuestion(int classLevel) {
+    if (classLevel <= 7) return 45;
+    if (classLevel <= 9) return 35;
+    return 30;
+  }
+
   /// Anti-mint guards shared with `firestore.rules` (rules cannot read Dart, so
   /// the same constants are repeated there with a comment pointing here):
   /// largest single-transaction increase of the child counters when the last
   /// task completes a lap = task 10 + lap bonus 25 + streak bonus 35.
   static const int maxXpPerLapWrite = 70;
-  static const int maxCoinsPerLapWrite = 30;
+
+  /// Largest coin award in one transaction: quiz settle pays 15 + 20 = 35.
+  static const int maxCoinsPerAwardWrite = 40;
+
+  /// Whole-day ceilings for one lap document (tasks 90 + quiz 410 XP,
+  /// 40 + 65 coins). `firestore.rules` enforces the same numbers.
+  static const int maxXpPerDayLap = 500;
+  static const int maxCoinsPerDayLap = 105;
 
   // ---------------------------------------------------------------- economy
   /// Kept here so Phase 2's points engine and Phase 6's level screen agree.

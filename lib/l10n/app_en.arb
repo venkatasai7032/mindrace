@@ -190,6 +190,115 @@
   "privacyTitle": "Privacy & data",
   "privacyVersionLabel": "Privacy version",
   "privacyWhatWeHold": "What we store",
+  "quizBankError": "The question bank could not load.",
+  "quizContinue": "Continue",
+  "quizCorrectTitle": "Correct!",
+  "quizDone": "Done",
+  "quizDoneTodayBody": "You scored {score} points today. A new ladder opens at 4:00 am.",
+  "@quizDoneTodayBody": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDoneTodayTitle": "Today's ladder is done",
+  "quizExplanationLabel": "Why:",
+  "quizIntroBody": "15 questions in 3 levels, and 2 lifelines. One wrong answer ends the run — you keep every point you already earned.",
+  "quizIntroTitle": "Ready for today's ladder?",
+  "quizLifelineFifty": "50-50",
+  "quizLifelineHint": "Hint",
+  "quizLifelineSkip": "Skip",
+  "quizLostTitle": "Good run",
+  "quizPitStopBank": "Pit stop: take {points} points and stop",
+  "@quizPitStopBank": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizQuestionOf": "Question {current} of {total}",
+  "@quizQuestionOf": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCoins": "+{coins} coins",
+  "@quizResultCoins": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCorrect": "{correct} of {total} correct",
+  "@quizResultCorrect": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultScore": "Score {score}",
+  "@quizResultScore": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultXp": "+{xp} XP today",
+  "@quizResultXp": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSecondsLeft": "{seconds}s",
+  "@quizSecondsLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSegmentLabel": "Level {n} of 3 · {xp} pts each",
+  "@quizSegmentLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSettling": "Saving your points…",
+  "quizStart": "Start the ladder",
+  "quizSyncWarning": "Some points could not be saved. Check your internet.",
+  "quizTimeoutTitle": "Time's up, racer",
+  "quizTitle": "Race",
+  "quizWonTitle": "You won the ladder!",
+  "quizWrongTitle": "Not this time",
   "resetSent": "Password reset link sent to your email.",
   "savePinAction": "Save PIN",
   "sendResetAction": "Send link",

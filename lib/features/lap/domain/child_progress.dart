@@ -110,6 +110,11 @@ class ChildProgress {
 
   ChildProgress withLapCounted() => _copyWith(lapCount: lapCount + 1);
 
+  /// One rewarded quiz ladder finished (Phase 3). Called once per lap day,
+  /// guarded by `laps.{...}.quiz.settled`.
+  ChildProgress withQuizCompleted() =>
+      _copyWith(quizzesCompleted: quizzesCompleted + 1);
+
   ChildProgress withLastActive(String dateKey) => _copyWith(lastActiveDateKey: dateKey);
 
   ChildProgress _copyWith({
@@ -119,6 +124,7 @@ class ChildProgress {
     int? streakLongest,
     String? lastLapDateKey,
     int? lapCount,
+    int? quizzesCompleted,
     String? lastActiveDateKey,
   }) =>
       ChildProgress(
@@ -129,7 +135,7 @@ class ChildProgress {
         lastLapDateKey: lastLapDateKey ?? this.lastLapDateKey,
         passes: passes,
         lapCount: lapCount ?? this.lapCount,
-        quizzesCompleted: quizzesCompleted,
+        quizzesCompleted: quizzesCompleted ?? this.quizzesCompleted,
         gamesPlayed: gamesPlayed,
         lastActiveDateKey: lastActiveDateKey ?? this.lastActiveDateKey,
       );

@@ -161,6 +161,18 @@ Everything else = function-only.
 > See `docs/PHASE2-LAP-ENGINE.md` §4 and §6. `status`, `bonusAwarded`, `xpEarned` are server-controlled to
 prevent "client says lap complete" exploits.
 
+> **Phase 3 amendment (quiz ladder).** The `quiz` block is written by the client
+> in the same transaction pattern, so its shape is now
+> `{ "status": "not_started" | "finished", "score": int, "correctCount": int,
+> "settled": bool }` — no `sessionId`, no `points` (score **is** points, so the
+> two numbers cannot drift). Rules enforce: `score` grows by ≤ 40 per write and
+> ≤ 600 total, `correctCount` by ≤ 1 and ≤ 15, both frozen once `settled` is
+> `true`, and `settled` may flip only when `status == "finished"`. Day ceilings
+> became `xpEarned ≤ 500` and `coinsEarned ≤ 105` (tasks 90/40 + quiz 410/65).
+> Ledger kinds `quiz_answer` (10/20/40 XP, 2 coins), `quiz_finish` (10/15) and
+> `quiz_perfect` (50/20) are whitelisted in `awardIsFromEarnTable`.
+> See `docs/PHASE3-QUIZ-ENGINE.md` §4.
+
 ---
 
 ## 5. `pointEvents/{eventId}` — the append-only ledger
@@ -198,6 +210,12 @@ the data for "which task actually retains kids" without touching user-level anal
 ---
 
 ## 6. `quizSessions/{sessionId}` — server-owned quiz state
+
+> **Status in Phase 3:** this collection is **not written yet**. The ladder runs
+> on the device and reports through `laps.quiz.*` + `pointEvents`; a session
+> document only makes sense once grading moves server-side (Phase 7), because
+> its whole value is that the client cannot forge `answers`. The shape below is
+> the target shape, kept here so Phase 7 is a fill-in and not a redesign.
 
 ```json
 {

@@ -21,6 +21,9 @@ class LapAward {
   static const String kindTask = 'task';
   static const String kindLapBonus = 'lap_bonus';
   static const String kindStreakBonus = 'streak_bonus';
+  static const String kindQuizAnswer = 'quiz_answer';
+  static const String kindQuizFinish = 'quiz_finish';
+  static const String kindQuizPerfect = 'quiz_perfect';
 
   /// `task` | `lap_bonus` | `streak_bonus` (quiz/game kinds arrive in Phase 3/4).
   final String kind;
@@ -51,6 +54,30 @@ class LapAward {
         refId = 'streak',
         xp = bonusXp,
         coins = 0;
+
+  /// One correct quiz answer. The XP comes from `LadderRules` (10/20/40 by
+  /// segment) — passed in so this file stays independent of the quiz feature.
+  factory LapAward.quizAnswer({required String questionId, required int xp}) =>
+      LapAward(
+        kind: kindQuizAnswer,
+        refId: questionId,
+        xp: xp,
+        coins: AppConfig.quizCoinsPerCorrect,
+      );
+
+  /// Finishing a ladder (banked, lost or won) — once per day.
+  const LapAward.quizFinish()
+      : kind = kindQuizFinish,
+        refId = 'ladder',
+        xp = AppConfig.quizFinishXp,
+        coins = AppConfig.quizFinishCoins;
+
+  /// 15/15 — once per day.
+  const LapAward.quizPerfect()
+      : kind = kindQuizPerfect,
+        refId = 'perfect',
+        xp = AppConfig.quizPerfectXp,
+        coins = AppConfig.quizPerfectCoins;
 
   /// Deterministic id (data-model decision D2) — a retried write hits the same
   /// document instead of paying twice.
@@ -108,6 +135,38 @@ class LapTransition {
         awards: const <LapAward>[],
         completedNow: false,
       );
+}
+
+/// What one transaction wrote: the new lap, the new child totals and the ledger
+/// lines. Used by the quiz as well as the lap, so both report awards the same way.
+class LedgerWrite {
+  const LedgerWrite({
+    required this.lap,
+    required this.child,
+    required this.awards,
+  });
+
+  final LapState lap;
+  final ChildProgress child;
+  final List<LapAward> awards;
+
+  bool get changed => awards.isNotEmpty;
+
+  int get xp {
+    int total = 0;
+    for (final LapAward award in awards) {
+      total += award.xp;
+    }
+    return total;
+  }
+
+  int get coins {
+    int total = 0;
+    for (final LapAward award in awards) {
+      total += award.coins;
+    }
+    return total;
+  }
 }
 
 /// The daily economy, as pure functions.

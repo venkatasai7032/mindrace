@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../../../core/config/app_config.dart';
+import '../../../core/utils/stable_random.dart';
 
 /// One daily habit, in both languages.
 ///
@@ -111,43 +112,11 @@ class DailyTaskCatalog {
     final List<DailyTask> pool = List<DailyTask>.of(tasks)
       ..sort((DailyTask a, DailyTask b) => a.id.compareTo(b.id));
 
-    final _XorShift rng = _XorShift(_fnv1a('$childId|$dateKey'));
-    for (int i = pool.length - 1; i > 0; i--) {
-      final int j = rng.nextInt(i + 1);
-      final DailyTask swap = pool[i];
-      pool[i] = pool[j];
-      pool[j] = swap;
-    }
+    // Shared with the quiz ladder so "same child + same day" means the same
+    // content everywhere (see core/utils/stable_random.dart).
+    StableRandom(stableHash('$childId|$dateKey')).shuffle(pool);
 
     final int take = count > pool.length ? pool.length : count;
     return List<DailyTask>.unmodifiable(pool.take(take));
-  }
-
-  /// Stable 32-bit FNV-1a. Written out instead of using `String.hashCode`
-  /// because `hashCode` is explicitly allowed to change between Dart versions —
-  /// that would silently reshuffle every child's tasks after an SDK upgrade.
-  static int _fnv1a(String value) {
-    int hash = 0x811C9DC5;
-    for (final int unit in value.codeUnits) {
-      hash ^= unit;
-      hash = (hash * 0x01000193) & 0xFFFFFFFF;
-    }
-    return hash;
-  }
-}
-
-/// Tiny 32-bit xorshift PRNG: deterministic across platforms and Dart versions,
-/// unlike `dart:math`'s `Random`, whose algorithm is deliberately unspecified.
-class _XorShift {
-  _XorShift(int seed) : _state = seed == 0 ? 0x9E3779B9 : seed & 0xFFFFFFFF;
-
-  int _state;
-
-  int nextInt(int max) {
-    _state ^= (_state << 13) & 0xFFFFFFFF;
-    _state ^= _state >> 17;
-    _state ^= (_state << 5) & 0xFFFFFFFF;
-    _state &= 0xFFFFFFFF;
-    return _state % max;
   }
 }

@@ -190,6 +190,115 @@
   "privacyTitle": "Privacy & డేటా",
   "privacyVersionLabel": "Privacy వెర్షన్",
   "privacyWhatWeHold": "మేము నిల్వ చేసేది",
+  "quizBankError": "ప్రశ్నల బ్యాంక్ లోడ్ కాలేదు.",
+  "quizContinue": "కొనసాగించు",
+  "quizCorrectTitle": "సరైన సమాధానం!",
+  "quizDone": "పూర్తయింది",
+  "quizDoneTodayBody": "ఈరోజు మీరు {score} పాయింట్లు సాధించారు. కొత్త ల్యాడర్ తెల్లవారుజామున 4:00 కి తెరుచుకుంటుంది.",
+  "@quizDoneTodayBody": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDoneTodayTitle": "ఈరోజు ల్యాడర్ పూర్తయింది",
+  "quizExplanationLabel": "ఎందుకు:",
+  "quizIntroBody": "3 స్థాయిల్లో 15 ప్రశ్నలు, 2 లైఫ్‌లైన్లు. ఒక తప్పు సమాధానం రన్‌ను ముగిస్తుంది — వచ్చిన పాయింట్లు మీవే.",
+  "quizIntroTitle": "ఈరోజు ల్యాడర్‌కు సిద్ధమా?",
+  "quizLifelineFifty": "50-50",
+  "quizLifelineHint": "సూచన",
+  "quizLifelineSkip": "దాటవేయి",
+  "quizLostTitle": "మంచి ప్రయత్నం",
+  "quizPitStopBank": "పిట్ స్టాప్: {points} పాయింట్లు తీసుకుని ఆపు",
+  "@quizPitStopBank": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizQuestionOf": "ప్రశ్న {current} / {total}",
+  "@quizQuestionOf": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCoins": "+{coins} కాయిన్లు",
+  "@quizResultCoins": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCorrect": "{total} లో {correct} సరైనవి",
+  "@quizResultCorrect": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultScore": "స్కోర్ {score}",
+  "@quizResultScore": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultXp": "ఈరోజు +{xp} XP",
+  "@quizResultXp": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSecondsLeft": "{seconds} సె",
+  "@quizSecondsLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSegmentLabel": "స్థాయి {n} / 3 · ఒక్కొక్కటి {xp} పాయింట్లు",
+  "@quizSegmentLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSettling": "మీ పాయింట్లు సేవ్ అవుతున్నాయి…",
+  "quizStart": "ల్యాడర్ ప్రారంభించు",
+  "quizSyncWarning": "కొన్ని పాయింట్లు సేవ్ కాలేదు. ఇంటర్నెట్ చూడండి.",
+  "quizTimeoutTitle": "సమయం ముగిసింది",
+  "quizTitle": "రేస్",
+  "quizWonTitle": "మీరు ల్యాడర్ గెలిచారు!",
+  "quizWrongTitle": "ఈసారి కుదరలేదు",
   "resetSent": "Password reset లింక్ మీ email కి పంపాము.",
   "savePinAction": "PIN సేవ్ చేయండి",
   "sendResetAction": "లింక్ పంపండి",

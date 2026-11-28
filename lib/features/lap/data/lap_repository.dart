@@ -5,28 +5,34 @@ import '../domain/child_progress.dart';
 import '../domain/lap_engine.dart';
 import '../domain/lap_state.dart';
 
-/// Firestore side of the lap engine.
+/// Firestore side of the day's economy: habits, quiz and (Phase 4) games.
 ///
-/// Phase 2 has **no Cloud Functions** (no Blaze plan), so the reward maths runs
-/// on the client inside a Firestore transaction and the security rules verify
-/// the result. The three layers:
+/// Phase 2/3 have **no Cloud Functions** (no Blaze plan), so the reward maths
+/// runs on the client inside a Firestore transaction and the security rules
+/// verify the result. The three layers:
 ///
 /// | Layer | Owns | Tested by |
 /// |---|---|---|
-/// | `LapEngine` (pure Dart) | how much is earned, caps, streak | `flutter test` |
+/// | `LapEngine` / `LadderRules` (pure Dart) | how much is earned, caps | `flutter test` |
 /// | this file | atomic write of lap + ledger + child | `flutter test`, device |
 /// | `firestore.rules` | "the numbers match the earn table" | Rules Playground |
 ///
-/// Moving to Functions later is a small job: port `LapEngine` to TypeScript,
-/// call it from a callable, and flip `pointEvents` / `laps` to
-/// `allow write: if false`. The document shapes stay identical, so no client
-/// data has to be migrated (see docs/PHASE2-LAP-ENGINE.md §6).
+/// Moving to Functions later is a small job: port the engines to TypeScript,
+/// call them from a callable, and flip `pointEvents` / `laps` to
+/// `allow write: if false`. Document shapes stay identical, so no client data
+/// has to be migrated (docs/PHASE2-LAP-ENGINE.md §6).
 class LapRepository {
   LapRepository(this._db);
 
   final FirebaseFirestore _db;
 
   static String lapDocId(String childId, String dateKey) => '${childId}_$dateKey';
+
+  DocumentReference<Map<String, dynamic>> _lapRef(String childId, String dateKey) =>
+      _db.collection('laps').doc(lapDocId(childId, dateKey));
+
+  DocumentReference<Map<String, dynamic>> _childRef(String parentUid, String childId) =>
+      _db.collection('parents').doc(parentUid).collection('children').doc(childId);
 
   /// Live view of today's lap. A missing document is **not** an error: the
   /// screen shows 0/3 from the catalog and nothing is written until the child
@@ -39,10 +45,7 @@ class LapRepository {
     required int classLevel,
     required String medium,
   }) {
-    final DocumentReference<Map<String, dynamic>> lapRef =
-        _db.collection('laps').doc(lapDocId(childId, dateKey));
-
-    return lapRef.snapshots().map((DocumentSnapshot<Map<String, dynamic>> snap) {
+    return _lapRef(childId, dateKey).snapshots().map((DocumentSnapshot<Map<String, dynamic>> snap) {
       if (!snap.exists) {
         return LapState.empty(
           parentUid: parentUid,
@@ -57,19 +60,12 @@ class LapRepository {
     });
   }
 
+  // ------------------------------------------------------------------ habits
+
   /// Tick one task. One transaction writes up to three things atomically:
-  ///
-  /// 1. `laps/{childId}_{dateKey}` — the day's read model
-  /// 2. `pointEvents/{childId}_{dateKey}_{kind}_{refId}` — append-only ledger
-  /// 3. `parents/{uid}/children/{cid}` — the cached totals the UI shows
-  ///
-  /// Either all three land or none do; a retry after a dropped connection
-  /// re-reads the lap, sees the task is already done, and returns
-  /// `changed == false` instead of paying twice.
-  ///
-  /// ⚠️ A Firestore transaction needs the network. Offline the call fails with
-  /// `unavailable` and the UI asks the child to retry — deliberate: an offline
-  /// queue that replays later could pay for a task twice on two devices.
+  /// `laps/{id}`, `pointEvents/{eventId}` (append-only) and the child totals.
+  /// A retry after a dropped connection re-reads the lap, sees the task is
+  /// already done, and returns `changed == false` instead of paying twice.
   Future<LapTransition> completeTask({
     required String parentUid,
     required String childId,
@@ -79,93 +75,311 @@ class LapRepository {
     required String medium,
     required String taskId,
   }) async {
-    final DocumentReference<Map<String, dynamic>> lapRef =
-        _db.collection('laps').doc(lapDocId(childId, dateKey));
-    final DocumentReference<Map<String, dynamic>> childRef = _db
-        .collection('parents')
-        .doc(parentUid)
-        .collection('children')
-        .doc(childId);
+    final DocumentReference<Map<String, dynamic>> lapRef = _lapRef(childId, dateKey);
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
 
     try {
       return await _db.runTransaction<LapTransition>((Transaction transaction) async {
-        // ---- 1. reads (Firestore requires every read before the first write)
-        final DocumentSnapshot<Map<String, dynamic>> lapSnap =
-            await transaction.get(lapRef);
-        final DocumentSnapshot<Map<String, dynamic>> childSnap =
-            await transaction.get(childRef);
-
-        if (!childSnap.exists) {
-          throw const AppFailure(FailureKind.unknown, debugCode: 'child-missing');
-        }
-
-        final ChildProgress child =
-            ChildProgress.fromMap(childSnap.data() ?? <String, dynamic>{});
-        final LapState current = lapSnap.exists
-            ? LapState.fromMap(lapSnap.data() ?? <String, dynamic>{})
-            : LapState.empty(
-                parentUid: parentUid,
-                childId: childId,
-                dateKey: dateKey,
-                taskIds: taskIds,
-                classLevel: classLevel,
-                medium: medium,
-              );
+        final LapDaySnapshot day = await _read(
+          transaction: transaction,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          taskIds: taskIds,
+          classLevel: classLevel,
+          medium: medium,
+        );
 
         final LapTransition transition =
-            LapEngine.completeTask(lap: current, child: child, taskId: taskId);
+            LapEngine.completeTask(lap: day.lap, child: day.child, taskId: taskId);
+        if (!transition.changed) return transition;
 
-        if (!transition.changed) {
-          return transition;
-        }
-
-        // Ledger rows can already exist if a previous attempt committed the
-        // events but the client lost the response. Read them all up-front.
-        final Map<String, DocumentReference<Map<String, dynamic>>> eventRefs =
-            <String, DocumentReference<Map<String, dynamic>>>{};
-        final Map<String, bool> eventExists = <String, bool>{};
-        for (final LapAward award in transition.awards) {
-          final String eventId = award.eventId(childId, dateKey);
-          final DocumentReference<Map<String, dynamic>> eventRef =
-              _db.collection('pointEvents').doc(eventId);
-          eventRefs[eventId] = eventRef;
-          eventExists[eventId] = (await transaction.get(eventRef)).exists;
-        }
-
-        // ---- 2. writes
-        for (final LapAward award in transition.awards) {
-          final String eventId = award.eventId(childId, dateKey);
-          if (eventExists[eventId] ?? true) continue;
-          final Map<String, dynamic> event = award.toMap(
-            parentUid: parentUid,
-            childId: childId,
-            dateKey: dateKey,
-            streakDay: transition.child.streakCurrent,
-          );
-          event['createdAt'] = FieldValue.serverTimestamp();
-          transaction.set(eventRefs[eventId]!, event);
-        }
-
-        final Map<String, dynamic> lapData = transition.lap.toMap();
-        lapData['updatedAt'] = FieldValue.serverTimestamp();
-        if (!lapSnap.exists) {
-          lapData['createdAt'] = FieldValue.serverTimestamp();
-        }
-        if (transition.completedNow) {
-          lapData['completedAt'] = FieldValue.serverTimestamp();
-        }
-        // merge: true keeps `createdAt` (and anything a later phase adds) intact
-        // when this is an update instead of a create.
-        transaction.set(lapRef, lapData, SetOptions(merge: true));
-
-        final Map<String, dynamic> childData = transition.child.toMap();
-        childData['updatedAt'] = FieldValue.serverTimestamp();
-        transaction.update(childRef, childData);
-
+        await _commit(
+          transaction: transaction,
+          creating: day.creating,
+          lapRef: lapRef,
+          childRef: childRef,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          lap: transition.lap,
+          child: transition.child,
+          awards: transition.awards,
+          completedNow: transition.completedNow,
+        );
         return transition;
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
     }
   }
+
+  // -------------------------------------------------------------------- quiz
+
+  /// Record one correct answer (10/20/40 XP + 2 coins) and move the lap's quiz
+  /// counters forward. Called right after the child taps, in the background —
+  /// the UI never waits for it.
+  ///
+  /// `score` / `correctCount` are the ladder's running totals; the transaction
+  /// only ever moves them forward, so a duplicated call cannot double-count.
+  Future<LedgerWrite> submitQuizAnswer({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required List<String> taskIds,
+    required int classLevel,
+    required String medium,
+    required String questionId,
+    required int xp,
+    required int score,
+    required int correctCount,
+  }) async {
+    final DocumentReference<Map<String, dynamic>> lapRef = _lapRef(childId, dateKey);
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
+
+    try {
+      return await _db.runTransaction<LedgerWrite>((Transaction transaction) async {
+        final LapDaySnapshot day = await _read(
+          transaction: transaction,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          taskIds: taskIds,
+          classLevel: classLevel,
+          medium: medium,
+        );
+
+        // One rewarded ladder per day: after settling, answers pay nothing.
+        if (day.lap.quizSettled) {
+          return LedgerWrite(
+            lap: day.lap,
+            child: day.child,
+            awards: const <LapAward>[],
+          );
+        }
+
+        final LapAward award = LapAward.quizAnswer(questionId: questionId, xp: xp);
+        final LapState next = day.lap.copyWith(
+          quizScore: _atLeast(day.lap.quizScore, score),
+          quizCorrectCount: _atLeast(day.lap.quizCorrectCount, correctCount),
+          xpEarned: day.lap.xpEarned + award.xp,
+          coinsEarned: day.lap.coinsEarned + award.coins,
+        );
+        final ChildProgress child = day.child
+            .adding(xp: award.xp, coins: award.coins)
+            .withLastActive(dateKey);
+
+        await _commit(
+          transaction: transaction,
+          creating: day.creating,
+          lapRef: lapRef,
+          childRef: childRef,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          lap: next,
+          child: child,
+          awards: <LapAward>[award],
+          completedNow: false,
+        );
+
+        return LedgerWrite(lap: next, child: child, awards: <LapAward>[award]);
+      });
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
+  /// Close today's ladder: pay the finish bonus (+ perfect bonus on 15/15) and
+  /// mark the quiz settled so no second ladder can be rewarded today.
+  /// Idempotent — a second call pays nothing.
+  Future<LedgerWrite> settleQuiz({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required List<String> taskIds,
+    required int classLevel,
+    required String medium,
+    required int score,
+    required int correctCount,
+    required bool perfect,
+  }) async {
+    final DocumentReference<Map<String, dynamic>> lapRef = _lapRef(childId, dateKey);
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
+
+    try {
+      return await _db.runTransaction<LedgerWrite>((Transaction transaction) async {
+        final LapDaySnapshot day = await _read(
+          transaction: transaction,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          taskIds: taskIds,
+          classLevel: classLevel,
+          medium: medium,
+        );
+
+        if (day.lap.quizSettled) {
+          return LedgerWrite(
+            lap: day.lap,
+            child: day.child,
+            awards: const <LapAward>[],
+          );
+        }
+
+        final List<LapAward> awards = <LapAward>[
+          const LapAward.quizFinish(),
+          if (perfect) const LapAward.quizPerfect(),
+        ];
+
+        int xp = 0;
+        int coins = 0;
+        for (final LapAward award in awards) {
+          xp += award.xp;
+          coins += award.coins;
+        }
+
+        final LapState next = day.lap.copyWith(
+          quizDone: true,
+          quizSettled: true,
+          quizScore: _atLeast(day.lap.quizScore, score),
+          quizCorrectCount: _atLeast(day.lap.quizCorrectCount, correctCount),
+          xpEarned: day.lap.xpEarned + xp,
+          coinsEarned: day.lap.coinsEarned + coins,
+        );
+        final ChildProgress child = day.child
+            .adding(xp: xp, coins: coins)
+            .withQuizCompleted()
+            .withLastActive(dateKey);
+
+        await _commit(
+          transaction: transaction,
+          creating: day.creating,
+          lapRef: lapRef,
+          childRef: childRef,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          lap: next,
+          child: child,
+          awards: awards,
+          completedNow: false,
+        );
+
+        return LedgerWrite(lap: next, child: child, awards: awards);
+      });
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
+  // ------------------------------------------------------------------ shared
+
+  /// Reads both documents the transaction needs and rebuilds the day.
+  Future<LapDaySnapshot> _read({
+    required Transaction transaction,
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required List<String> taskIds,
+    required int classLevel,
+    required String medium,
+  }) async {
+    final DocumentSnapshot<Map<String, dynamic>> lapSnap =
+        await transaction.get(_lapRef(childId, dateKey));
+    final DocumentSnapshot<Map<String, dynamic>> childSnap =
+        await transaction.get(_childRef(parentUid, childId));
+
+    if (!childSnap.exists) {
+      throw const AppFailure(FailureKind.unknown, debugCode: 'child-missing');
+    }
+
+    final ChildProgress child =
+        ChildProgress.fromMap(childSnap.data() ?? <String, dynamic>{});
+    final LapState lap = lapSnap.exists
+        ? LapState.fromMap(lapSnap.data() ?? <String, dynamic>{})
+        : LapState.empty(
+            parentUid: parentUid,
+            childId: childId,
+            dateKey: dateKey,
+            taskIds: taskIds,
+            classLevel: classLevel,
+            medium: medium,
+          );
+
+    return LapDaySnapshot(lap: lap, child: child, creating: !lapSnap.exists);
+  }
+
+  /// Writes ledger lines + lap + child. **Every read happens before this call**,
+  /// because Firestore transactions forbid a read after the first write.
+  Future<void> _commit({
+    required Transaction transaction,
+    required bool creating,
+    required DocumentReference<Map<String, dynamic>> lapRef,
+    required DocumentReference<Map<String, dynamic>> childRef,
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required LapState lap,
+    required ChildProgress child,
+    required List<LapAward> awards,
+    required bool completedNow,
+  }) async {
+    // Ledger rows can already exist if a previous attempt committed but the
+    // client lost the response. Read them all up-front.
+    final Map<String, DocumentReference<Map<String, dynamic>>> eventRefs =
+        <String, DocumentReference<Map<String, dynamic>>>{};
+    final Map<String, bool> eventExists = <String, bool>{};
+    for (final LapAward award in awards) {
+      final String eventId = award.eventId(childId, dateKey);
+      final DocumentReference<Map<String, dynamic>> ref =
+          _db.collection('pointEvents').doc(eventId);
+      eventRefs[eventId] = ref;
+      eventExists[eventId] = (await transaction.get(ref)).exists;
+    }
+
+    for (final LapAward award in awards) {
+      final String eventId = award.eventId(childId, dateKey);
+      if (eventExists[eventId] ?? true) continue;
+      final Map<String, dynamic> event = award.toMap(
+        parentUid: parentUid,
+        childId: childId,
+        dateKey: dateKey,
+        streakDay: child.streakCurrent,
+      );
+      event['createdAt'] = FieldValue.serverTimestamp();
+      transaction.set(eventRefs[eventId]!, event);
+    }
+
+    final Map<String, dynamic> lapData = lap.toMap();
+    lapData['updatedAt'] = FieldValue.serverTimestamp();
+    if (creating) {
+      lapData['createdAt'] = FieldValue.serverTimestamp();
+    }
+    if (completedNow) {
+      lapData['completedAt'] = FieldValue.serverTimestamp();
+    }
+    // merge: true keeps `createdAt` (and anything a later phase adds) intact
+    // when this is an update instead of a create.
+    transaction.set(lapRef, lapData, SetOptions(merge: true));
+
+    final Map<String, dynamic> childData = child.toMap();
+    childData['updatedAt'] = FieldValue.serverTimestamp();
+    transaction.update(childRef, childData);
+  }
+
+  static int _atLeast(int a, int b) => a > b ? a : b;
+}
+
+/// The two documents one transaction works with, plus whether the lap exists.
+class LapDaySnapshot {
+  const LapDaySnapshot({
+    required this.lap,
+    required this.child,
+    required this.creating,
+  });
+
+  final LapState lap;
+  final ChildProgress child;
+  final bool creating;
 }

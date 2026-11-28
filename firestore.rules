@@ -63,7 +63,12 @@ service cloud.firestore {
       return (d.kind == 'task' && d.xp == 10 && d.coins == 5)
         || (d.kind == 'lap_bonus' && d.xp == 25 && d.coins == 25)
         || (d.kind == 'streak_bonus' && d.coins == 0
-            && d.xp >= 5 && d.xp <= 35 && d.xp % 5 == 0);
+            && d.xp >= 5 && d.xp <= 35 && d.xp % 5 == 0)
+        // Phase 3 quiz: 10 / 20 / 40 XP by segment, 2 coins per correct answer
+        || (d.kind == 'quiz_answer' && d.coins == 2
+            && (d.xp == 10 || d.xp == 20 || d.xp == 40))
+        || (d.kind == 'quiz_finish' && d.xp == 10 && d.coins == 15)
+        || (d.kind == 'quiz_perfect' && d.xp == 50 && d.coins == 20);
     }
 
     // ------------------------------------------------------------ parent account
@@ -127,9 +132,10 @@ service cloud.firestore {
         // Cloud Functions on the free plan yet). So the counters are opened —
         // but bounded, which is what stops "I have a million XP":
         //   * xp / coins may never go down (they are lifetime totals)
-        //   * one transaction at most moves one lap's worth of awards
-        //     (task 10 + lap 25 + streak 35 XP, 5 + 25 coins = AppConfig
-        //      .maxXpPerLapWrite / maxCoinsPerLapWrite)
+        //   * one transaction at most moves one award's worth of XP (max 70:
+        //     task 10 + lap 25 + streak 35) and coins (max 40: quiz finish 15
+        //     + perfect 20) = AppConfig.maxXpPerLapWrite /
+        //     maxCoinsPerAwardWrite
         //   * the streak may only grow by one day per write
         // Phase 7 removes xp/coins/streak/level/stats from this list and awards
         // them from a callable function instead.
@@ -142,7 +148,7 @@ service cloud.firestore {
           && request.resource.data.xp >= resource.data.xp
           && request.resource.data.xp <= resource.data.xp + 70
           && request.resource.data.coins >= resource.data.coins
-          && request.resource.data.coins <= resource.data.coins + 30
+          && request.resource.data.coins <= resource.data.coins + 40
           && request.resource.data.streak.current <= resource.data.streak.current + 1
           && request.resource.data.streak.longest <= resource.data.streak.longest + 1;
 
@@ -197,6 +203,8 @@ service cloud.firestore {
         && request.resource.data.bonusAwarded == false
         && request.resource.data.xpEarned == 0
         && request.resource.data.coinsEarned == 0
+        && request.resource.data.quiz.settled == false
+        && request.resource.data.quiz.score == 0
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasAll([
              'lapId', 'parentUid', 'childId', 'dateKey', 'tasks', 'quiz', 'game',
@@ -220,11 +228,29 @@ service cloud.firestore {
              <= resource.data.tasks.completedIds.size() + 1
         && request.resource.data.tasks.completedIds.hasAll(resource.data.tasks.completedIds)
         && request.resource.data.tasks.completedIds.hasOnly(resource.data.tasks.ids)
-        // Phase 2 ceiling: 3 tasks (30) + lap bonus (25) + best streak bonus (35)
+        // One write may add at most one award (70 XP / 40 coins) …
         && request.resource.data.xpEarned <= resource.data.xpEarned + 70
-        && request.resource.data.xpEarned <= 90
-        && request.resource.data.coinsEarned <= resource.data.coinsEarned + 30
-        && request.resource.data.coinsEarned <= 40
+        && request.resource.data.coinsEarned <= resource.data.coinsEarned + 40
+        // … and a whole day is capped: tasks 90 + quiz 410 XP, 40 + 65 coins
+        // (AppConfig.maxXpPerDayLap / maxCoinsPerDayLap).
+        && request.resource.data.xpEarned <= 500
+        && request.resource.data.coinsEarned <= 105
+        // ---- Phase 3 quiz ladder: forward-only, one rewarded ladder a day
+        && request.resource.data.quiz.score <= resource.data.quiz.score + 40
+        && request.resource.data.quiz.score <= 600
+        && request.resource.data.quiz.correctCount
+             <= resource.data.quiz.correctCount + 1
+        && request.resource.data.quiz.correctCount <= 15
+        // nothing about the quiz may move once it is settled
+        && (resource.data.quiz.settled == false
+            || (request.resource.data.quiz.score == resource.data.quiz.score
+                && request.resource.data.quiz.correctCount
+                     == resource.data.quiz.correctCount
+                && request.resource.data.quiz.status == resource.data.quiz.status))
+        // settled can only flip once, and only when the ladder is finished
+        && (request.resource.data.quiz.settled == resource.data.quiz.settled
+            || (request.resource.data.quiz.settled == true
+                && request.resource.data.quiz.status == 'finished'))
         // a lap is complete only when every task is done …
         && (request.resource.data.status == 'open'
             || request.resource.data.tasks.completedIds.size() == 3)

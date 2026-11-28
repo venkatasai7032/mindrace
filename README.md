@@ -21,8 +21,8 @@ Families policy and India's DPDP Act, 2023.
 | **0** | Product spec, flows, screens, data model, brand, compliance | ✅ Done |
 | **1** | Flutter shell, theme, 5-tab nav, Firebase, parent auth + DPDP consent | ✅ **Done — code in repo** |
 | **2** | Track + Daily Tasks + streak + points engine (Firestore transaction + rules, **no Cloud Functions**) | ✅ **Done — code in repo** |
-| 3 | Koteswarudu-style quiz engine | ⏳ Next |
-| 4 | Games (memory, sequence, quick maths) | ⏳ |
+| **3** | Koteswarudu-style quiz engine (15-question ladder, pit stops, lifelines, **no Cloud Functions**) | ✅ **Done — code in repo** |
+| 4 | Games (memory, sequence, quick maths) | ⏳ Next |
 | 5 | Learn + flashcards + spaced revision | ⏳ |
 | 6 | Levels, badges, leaderboard, Weekly Grand Race | ⏳ |
 | 7 | Analytics, Crashlytics, performance, rules hardening | ⏳ |
@@ -71,8 +71,8 @@ python3 tool/check_project.py
 | **Security** | Rules that scope every read/write to the owning parent and **refuse a child created with non-zero XP/coins** |
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
-| **i18n** | 184 strings in English + Telugu, no hardcoded UI text |
-| **Testing** | 9 test files: validators, PIN hashing, level maths, **router gate (11 cases)**, button widget, and the Phase 2 lap engine (47 cases) — plus a static checker that runs without Flutter |
+| **i18n** | 212 strings in English + Telugu, no hardcoded UI text |
+| **Testing** | 13 test files, 120 cases: validators, PIN hashing, level maths, **router gate**, button widget, the Phase 2 lap engine (47 cases) and the Phase 3 quiz ladder (42 cases) — plus a static checker that runs without the Flutter SDK |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
 
 ---
@@ -96,6 +96,23 @@ data migration**.
 
 ---
 
+## What Phase 3 actually contains
+
+| Area | Built |
+|---|---|
+| **Ladder** | 15 questions, 5 easy (10 pts) → 5 medium (20) → 5 hard (40); pit stops after Q5 (bank 50) and Q10 (bank 150); one wrong answer or a timeout ends the run and **keeps what was earned** |
+| **Rewards** | answer 10/20/40 XP + 2 coins, finish +10 XP/+15 coins, perfect +50 XP/+20 coins — 410 XP and 65 coins maximum per ladder, asserted in tests |
+| **Lifelines** | free tier = 1 × 50-50 + 1 × Skip + 0 hints (hints stay premium/coin-bought in Phase 6, never a blocker) |
+| **Timer** | 45 s (class 6–7), 35 s (8–9), 30 s (10+) with a draining pill; timeout is scored like a wrong answer, with kinder copy |
+| **Content** | 45 questions in Telugu + English with hint **and** explanation each (`assets/content/questions.json`); maths 15, science 15, social 9, english 6 |
+| **Determinism** | same child + same lap day → same 15 questions in the same order, on any device, after any reinstall (`StableRandom` + `stableHash`, no `dart:math`) |
+| **Writes** | one small transaction per correct answer (background) + one settle transaction; `quiz.settled` is the one-rewarded-ladder-a-day latch; score is forward-only |
+| **Security** | rules cap `quiz.score` (+40/write, ≤ 600) and `quiz.correctCount` (+1, ≤ 15), freeze the block after settle, and accept only the three new ledger kinds at their exact amounts |
+| **Screen** | intro → question (4 calm answer tiles) → reveal with the explanation → pit-stop option → result (won / banked / lost) → "next ladder at 4:00 am" |
+| **Honest gap** | `correctIndex` still ships in the bundle; Phase 7 moves grading behind a callable (plan in §8 of the phase doc) |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -110,6 +127,7 @@ data migration**.
 | 07 | [`docs/07-open-decisions.md`](docs/07-open-decisions.md) | 14 decisions + assumptions + honest risks |
 | — | [`docs/PHASE1-SETUP.md`](docs/PHASE1-SETUP.md) | **Run, verify, troubleshoot** (Phase 0–1) |
 | — | [`docs/PHASE2-LAP-ENGINE.md`](docs/PHASE2-LAP-ENGINE.md) | **Lap engine, earn table, rules model, tests, Functions migration path** |
+| — | [`docs/PHASE3-QUIZ-ENGINE.md`](docs/PHASE3-QUIZ-ENGINE.md) | **Quiz ladder, pit stops, lifelines, timers, quiz rules, server-grading plan** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -131,21 +149,23 @@ lib/
 │   ├── errors/                # Firebase exceptions → 8 localisable kinds
 │   ├── providers/             # auth, firestore, prefs, repositories
 │   ├── services/              # SharedPreferences + Keystore PIN store
-│   ├── utils/                 # validators, PIN hashing, error → text
+│   ├── utils/                 # validators, PIN hashing, error → text, stable PRNG
 │   └── widgets/               # button, card, text field, avatar, banners
 ├── features/
 │   ├── auth/                  # domain, data (repositories), presentation
 │   ├── onboarding/            # 8 onboarding screens
 │   ├── shell/                 # 5-tab shell
 │   ├── lap/                   # Phase 2: day maths, streak, engine, repository, providers
+│   ├── quiz/                  # Phase 3: question model, ladder rules + state, bank, screen
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
 │   ├── learn|quiz|games|profile/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
-test/                          # 9 test files, 78 cases
+assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
+test/                          # 13 test files, 120 cases
 tool/check_project.py          # static checks without the Flutter SDK
-firestore.rules                # Phase 1–2 access control (Functions-ready in Phase 7)
+firestore.rules                # Phase 1–3 access control (Functions-ready in Phase 7)
 ```
 
 **Principles that the code enforces (not just documents):**
