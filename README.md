@@ -281,6 +281,7 @@ test/                          # 29 test files, 243 cases
 test/rules/                    # 25 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
 tool/build_content.py          # content validator + manifest writer
+hosting/                       # static /privacy + /delete + landing page (no JS, no cookies)
 firestore.rules                # Phase 1–9 access control (Functions-ready, see PHASE7 §6)
 ```
 

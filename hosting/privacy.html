@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — MindRace</title>
+<meta name="description" content="What MindRace stores, why, for how long, and how to delete it.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a href="/">MindRace</a></div>
+  <h1>Privacy Policy / గోపనీయతా విధానం</h1>
+  <p class="muted">Version 1.0 · Last updated: <!--[[DATE]]-->28 November 2026</p>
+</header>
+
+<div class="notice">
+  <strong>Operator:</strong> [LEGAL ENTITY NAME], [REGISTERED ADDRESS], India.<br>
+  <strong>Grievance Officer:</strong> <a href="mailto:grievance@mindrace.in">grievance@mindrace.in</a> ·
+  [GRIEVANCE PHONE]
+</div>
+
+<h2>1. The short version</h2>
+<p>MindRace helps students in classes 6–10 build a daily study habit. We collect only
+what that needs: a <strong>nickname</strong> your child chooses, the <strong>class</strong> and
+<strong>medium</strong>, what they answered, and the <strong>parent's email</strong>. We do not
+collect photos, contacts, location, microphone, camera, health data or the advertising ID,
+and we show <strong>no advertising to children</strong>. You can delete everything from inside
+the app, or by using <a href="/delete">the deletion request page</a>.</p>
+
+<h2>2. Who the account belongs to</h2>
+<p>The account belongs to a <strong>parent or guardian aged 18 or over</strong>, verified with a
+year-of-birth check at sign-up. A child never creates an account, never enters an email
+address and never sees a sign-in screen. One account covers up to three children.</p>
+
+<h2>3. What we collect, why, and for how long</h2>
+<table>
+  <thead><tr><th>What</th><th>From</th><th>Why</th><th>Kept for</th></tr></thead>
+  <tbody>
+    <tr><td>Parent email and password (managed by Firebase Authentication; we never see the password)</td><td>Parent</td><td>Sign-in, receipts, support</td><td>Account life + 30 days</td></tr>
+    <tr><td>Parent name, year of birth</td><td>Parent</td><td>18+ check, support</td><td>Account life</td></tr>
+    <tr><td>Child nickname, class (6–10), medium (Telugu/English), avatar</td><td>Parent</td><td>Display, choosing the right questions</td><td>Account life</td></tr>
+    <tr><td>Learning activity: answers, laps, XP, coins, streaks, badges, revision schedule</td><td>The app, while your child uses it</td><td>The product itself and your weekly report</td><td>24 months, then aggregated</td></tr>
+    <tr><td>Consent record: parent ID, policy version, timestamp, hashed IP</td><td>Parent</td><td>Proving consent was taken (DPDP Rules)</td><td>7 years after the last consent</td></tr>
+    <tr><td>Purchase token hash</td><td>Google Play</td><td>Verifying a subscription, tax records</td><td>8 years (Indian tax law)</td></tr>
+    <tr><td>Device model, OS, app version, crash traces</td><td>Device</td><td>Fixing crashes</td><td>90 days</td></tr>
+    <tr><td>Notification token</td><td>Device</td><td>Reminders you asked for</td><td>Until you turn reminders off or delete the account</td></tr>
+  </tbody>
+</table>
+<p><strong>We never collect:</strong> contacts, photos, camera, microphone, precise location,
+SMS, calendar, health data, the Android advertising ID (AAID) or an IMEI.</p>
+
+<h2>4. Children's data</h2>
+<ul>
+  <li>No behavioural advertising, and no advertising SDK in a child's profile.</li>
+  <li>No public profile. A leaderboard shows a <strong>racer nickname only</strong>, and only if
+      you allowed it in Settings.</li>
+  <li>No marketing sent to your child's device.</li>
+  <li>A child cannot buy anything: every purchase goes through the parent PIN.</li>
+  <li>No Google Sign-In or Play Games Services on child profiles (Play Families rules for
+      apps in this category).</li>
+</ul>
+
+<h2>5. Who we share data with</h2>
+<p>We do not sell data and we do not share it for advertising. These processors act only on
+our instructions:</p>
+<ul>
+  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Hosting, Crashlytics, FCM) —
+      Firestore data is stored in the <strong>asia-south1 (Mumbai)</strong> region.</li>
+  <li><strong>Google Play Billing</strong> — purchase state; payment details are handled by Google, not us.</li>
+</ul>
+<p>Government requests are answered only when legally binding.</p>
+
+<h2>6. How we protect it</h2>
+<ul>
+  <li>HTTPS (TLS 1.2+); Firebase encrypts data at rest.</li>
+  <li>Database security rules enforce, server-side, that a parent can read only their own
+      children's records.</li>
+  <li>Rewards are an append-only ledger bounded by the same limits the app enforces, so a
+      modified app cannot invent points.</li>
+  <li>Production access is limited to one named engineer with two-factor login and is logged.</li>
+  <li>A personal-data breach is reported to the Data Protection Board and to affected parents
+      within 72 hours.</li>
+</ul>
+
+<h2>7. Your rights</h2>
+<ol>
+  <li><strong>See</strong> everything we hold about your family (Settings → Privacy).</li>
+  <li><strong>Correct</strong> a child's nickname, class or medium.</li>
+  <li><strong>Export</strong> your family's data as a JSON file.</li>
+  <li><strong>Withdraw consent</strong> — the app stops working for your family.</li>
+  <li><strong>Delete</strong> the account and every record under it, from Settings → Delete account
+      or from <a href="/delete">/delete</a>.</li>
+</ol>
+<p>Deletion removes child profiles, laps, points, revision schedules and the parent profile
+immediately, then deletes the sign-in itself. Two things are kept because the law requires
+them: the <strong>consent record</strong> (parent ID, policy version, timestamp) and
+<strong>purchase records</strong> (8 years, tax law).</p>
+
+<h2>8. Where the data lives</h2>
+<p>Firestore data is stored in Google Cloud's Mumbai region. Crash reports and notification
+tokens may be processed outside India by Google under standard contractual clauses. We do not
+transfer personal data to any other country.</p>
+
+<h2>9. Notifications</h2>
+<p>Reminders are capped (one per evening, none between 21:30 and 07:00) and can be turned off
+in Settings. We never send a notification that pretends to be a school or a teacher.</p>
+
+<h2>10. Changes</h2>
+<p>If a change affects what we collect or why, we ask for consent again in the app; the
+version on the consent screen and this page always match. Previous versions stay readable at
+<a href="/privacy-archive">/privacy-archive</a>.</p>
+
+<h2>11. Complaints</h2>
+<p>Write to <a href="mailto:grievance@mindrace.in">grievance@mindrace.in</a>. If we do not resolve
+it within 30 days, you may complain to the <strong>Data Protection Board of India</strong>.</p>
+
+<h2 class="telugu">తెలుగు సారాంశం</h2>
+<ul class="telugu">
+  <li>ఖాతా తల్లిదండ్రులది (18 ఏళ్లు పైబడినవారు). పిల్లలు ఖాతా సృష్టించరు, email ఇవ్వరు.</li>
+  <li>మేము సేకరించేది: పిల్లల nickname, తరగతి, medium, జవాబులు, XP, coins, streak — మరియు మీ email.</li>
+  <li>ఫోటోలు, contacts, location, mic, camera, advertising ID — ఏవీ సేకరించము. పిల్లలకు ads చూపించము.</li>
+  <li>Leaderboard లో మీరు అనుమతిస్తే racer nickname మాత్రమే కనిపిస్తుంది.</li>
+  <li>Settings → Privacy లో ఎప్పుడైనా చూడవచ్చు, సరిచేయవచ్చు, export చేయవచ్చు, లేదా ఖాతాను తొలగించవచ్చు.</li>
+  <li>తొలగింపు అనంతరం సమ్మతి రికార్డు (version, తేదీ) మాత్రమే చట్టం కోసం ఉంచుతాము; billing records 8 సంవత్సరాలు.</li>
+  <li>ఫిర్యాదులకు: grievance@mindrace.in</li>
+</ul>
+
+<footer>
+  <p class="muted">MindRace · <a href="/">Home</a> · <a href="/delete">Delete my account</a> ·
+  <a href="/privacy">Privacy</a> · <a href="mailto:grievance@mindrace.in">grievance@mindrace.in</a></p>
+</footer>
+</body>
+</html>
