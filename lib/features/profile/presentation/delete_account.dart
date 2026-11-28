@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/utils/failure_text.dart';
-import '../../../core/widgets/app_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/app_session.dart';
 import '../../auth/domain/child_profile.dart';
