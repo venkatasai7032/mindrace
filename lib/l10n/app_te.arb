@@ -115,6 +115,73 @@
   "forgotPasswordTitle": "Password రీసెట్",
   "fullNameHint": "మీ పేరు",
   "fullNameLabel": "పూర్తి పేరు",
+  "gameCorrect": "సరైనది!",
+  "gameDone": "పూర్తయింది",
+  "gameKeepGoing": "కొనసాగించు",
+  "gameLevel": "స్థాయి {n}",
+  "@gameLevel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMemorySubtitle": "6 జతలు · 90 సెకన్లు",
+  "gameMemoryTitle": "మెమొరీ మ్యాచ్",
+  "gamePairsFound": "{total} లో {found} జతలు",
+  "@gamePairsFound": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePlayAgain": "మళ్లీ ఆడు",
+  "gamePracticeOnly": "ఈరోజు పాయింట్లు పూర్తి — ఇది ప్రాక్టీస్",
+  "gameQuickMathsSubtitle": "60 సెకన్ల స్ప్రింట్",
+  "gameQuickMathsTitle": "త్వరిత గణితం",
+  "gameRestart": "మళ్లీ ప్రారంభించు",
+  "gameResultTitle": "సెషన్ పూర్తయింది",
+  "gameScoreLabel": "స్కోర్ {score}",
+  "@gameScoreLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSequenceSubtitle": "నమూనా పునరావృతం చేయి · 4 ప్యాడ్లు",
+  "gameSequenceTitle": "క్రమం",
+  "gameSessionsLeft": "ఈరోజు {n} పాయింట్ల సెషన్లు మిగిలాయి",
+  "@gameSessionsLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameStart": "ఆడు",
+  "gameTapToFlip": "ప్రారంభించడానికి ఒక కార్డ్ తట్టు",
+  "gameTimeLeft": "{seconds} సె",
+  "@gameTimeLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWatchPattern": "నమూనా చూడు…",
+  "gameWrong": "అది కాదు",
+  "gameYourTurn": "ఇప్పుడు నీ వంతు",
+  "gamesTitle": "ఆట",
   "gateLocked": "చాలా ప్రయత్నాలు. ఒక నిమిషం ఆగండి.",
   "gateSubtitle": "కొనసాగడానికి మీ 4 అంకెల PIN ఇవ్వండి.",
   "gateTitle": "తల్లిదండ్రుల నిర్ధారణ",

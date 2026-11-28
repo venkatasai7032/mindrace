@@ -24,6 +24,7 @@ class LapAward {
   static const String kindQuizAnswer = 'quiz_answer';
   static const String kindQuizFinish = 'quiz_finish';
   static const String kindQuizPerfect = 'quiz_perfect';
+  static const String kindGamePlayed = 'game_played';
 
   /// `task` | `lap_bonus` | `streak_bonus` (quiz/game kinds arrive in Phase 3/4).
   final String kind;
@@ -78,6 +79,17 @@ class LapAward {
         refId = 'perfect',
         xp = AppConfig.quizPerfectXp,
         coins = AppConfig.quizPerfectCoins;
+
+  /// One paid game session (Phase 4): 15 XP / 10 coins, at most two a day and
+  /// at most one per game kind. `gameId` is `memory` | `sequence` |
+  /// `quick_maths`, which is also the ledger `refId`.
+  factory LapAward.gamePlayed({required String gameId, required int xp}) =>
+      LapAward(
+        kind: kindGamePlayed,
+        refId: gameId,
+        xp: xp,
+        coins: AppConfig.gameCoins,
+      );
 
   /// Deterministic id (data-model decision D2) — a retried write hits the same
   /// document instead of paying twice.

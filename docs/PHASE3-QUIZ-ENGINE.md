@@ -122,8 +122,9 @@ quiz_finish   xp == 10, coins == 15
 quiz_perfect  xp == 50, coins == 20
 ```
 
-Day ceilings raised to match the sleep/earn table: `laps.xpEarned <= 500`,
-`laps.coinsEarned <= 105` (90 + 410 / 40 + 65). Per-write ceilings: 70 XP,
+Day ceilings raised to match the earn table: `laps.xpEarned <= 500`,
+`laps.coinsEarned <= 105` (90 + 410 / 40 + 65). *Phase 4 raised these to 600 /
+130 once games (30/20) and a practice budget joined the day.* Per-write ceilings: 70 XP,
 40 coins (the settle writes 60 XP / 35 coins in one go).
 
 ### What this does and does not stop (be honest)

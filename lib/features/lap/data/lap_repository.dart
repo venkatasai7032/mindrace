@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../games/domain/game_rules.dart';
 import '../domain/child_progress.dart';
 import '../domain/lap_engine.dart';
 import '../domain/lap_state.dart';
@@ -250,6 +251,95 @@ class LapRepository {
         final ChildProgress child = day.child
             .adding(xp: xp, coins: coins)
             .withQuizCompleted()
+            .withLastActive(dateKey);
+
+        await _commit(
+          transaction: transaction,
+          creating: day.creating,
+          lapRef: lapRef,
+          childRef: childRef,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          lap: next,
+          child: child,
+          awards: awards,
+          completedNow: false,
+        );
+
+        return LedgerWrite(lap: next, child: child, awards: awards);
+      });
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
+  // ------------------------------------------------------------------- games
+
+  /// Record one finished game session (Phase 4).
+  ///
+  /// Money is decided here, not by the UI: the first two *distinct* game kinds
+  /// of the lap day pay 15 XP / 10 coins each (`GameRules`), everything after
+  /// that is practice — it still bumps `game.sessions` (so the parent and the
+  /// Brain Score see the effort) but pays nothing and writes no ledger line.
+  Future<LedgerWrite> completeGame({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required List<String> taskIds,
+    required int classLevel,
+    required String medium,
+    required String gameId,
+    required int score,
+  }) async {
+    final DocumentReference<Map<String, dynamic>> lapRef = _lapRef(childId, dateKey);
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
+
+    try {
+      return await _db.runTransaction<LedgerWrite>((Transaction transaction) async {
+        final LapDaySnapshot day = await _read(
+          transaction: transaction,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          taskIds: taskIds,
+          classLevel: classLevel,
+          medium: medium,
+        );
+
+        final bool alreadyPaidKind = day.lap.gamePaidKinds.contains(gameId);
+        final int paidToday = day.lap.gamePaidKinds.length;
+        final int xp = GameRules.xpFor(
+          paidToday: paidToday,
+          alreadyPaidKind: alreadyPaidKind,
+        );
+        final int coins = GameRules.coinsFor(
+          paidToday: paidToday,
+          alreadyPaidKind: alreadyPaidKind,
+        );
+
+        final List<LapAward> awards = <LapAward>[
+          if (xp > 0) LapAward.gamePlayed(gameId: gameId, xp: xp),
+        ];
+
+        final int sessions = day.lap.gameSessions + 1;
+        final int best =
+            score > day.lap.gameBestScore ? score : day.lap.gameBestScore;
+        final LapState next = day.lap.copyWith(
+          gameDone: true,
+          gameSessions: sessions > GameRules.maxSessionsPerDay
+              ? GameRules.maxSessionsPerDay
+              : sessions,
+          gamePaidKinds: xp > 0
+              ? List<String>.unmodifiable(<String>[...day.lap.gamePaidKinds, gameId])
+              : day.lap.gamePaidKinds,
+          gameBestScore: best,
+          xpEarned: day.lap.xpEarned + xp,
+          coinsEarned: day.lap.coinsEarned + coins,
+        );
+        final ChildProgress child = day.child
+            .adding(xp: xp, coins: coins)
+            .withGamePlayed()
             .withLastActive(dateKey);
 
         await _commit(

@@ -68,7 +68,9 @@ service cloud.firestore {
         || (d.kind == 'quiz_answer' && d.coins == 2
             && (d.xp == 10 || d.xp == 20 || d.xp == 40))
         || (d.kind == 'quiz_finish' && d.xp == 10 && d.coins == 15)
-        || (d.kind == 'quiz_perfect' && d.xp == 50 && d.coins == 20);
+        || (d.kind == 'quiz_perfect' && d.xp == 50 && d.coins == 20)
+        // Phase 4 games: 15 XP / 10 coins, at most two paid kinds a day
+        || (d.kind == 'game_played' && d.xp == 15 && d.coins == 10);
     }
 
     // ------------------------------------------------------------ parent account
@@ -205,6 +207,8 @@ service cloud.firestore {
         && request.resource.data.coinsEarned == 0
         && request.resource.data.quiz.settled == false
         && request.resource.data.quiz.score == 0
+        && request.resource.data.game.sessions == 0
+        && request.resource.data.game.paidKinds.size() == 0
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasAll([
              'lapId', 'parentUid', 'childId', 'dateKey', 'tasks', 'quiz', 'game',
@@ -231,10 +235,11 @@ service cloud.firestore {
         // One write may add at most one award (70 XP / 40 coins) …
         && request.resource.data.xpEarned <= resource.data.xpEarned + 70
         && request.resource.data.coinsEarned <= resource.data.coinsEarned + 40
-        // … and a whole day is capped: tasks 90 + quiz 410 XP, 40 + 65 coins
-        // (AppConfig.maxXpPerDayLap / maxCoinsPerDayLap).
-        && request.resource.data.xpEarned <= 500
-        && request.resource.data.coinsEarned <= 105
+        // … and a whole day is capped: tasks 90 + quiz 410 + games 30 +
+        // practice 40 XP, 40 + 65 + 20 coins (AppConfig.maxXpPerDayLap /
+        // maxCoinsPerDayLap).
+        && request.resource.data.xpEarned <= 600
+        && request.resource.data.coinsEarned <= 130
         // ---- Phase 3 quiz ladder: forward-only, one rewarded ladder a day
         && request.resource.data.quiz.score <= resource.data.quiz.score + 40
         && request.resource.data.quiz.score <= 600
@@ -251,6 +256,18 @@ service cloud.firestore {
         && (request.resource.data.quiz.settled == resource.data.quiz.settled
             || (request.resource.data.quiz.settled == true
                 && request.resource.data.quiz.status == 'finished'))
+        // ---- Phase 4 games: one more session per write, two paid kinds a day
+        && request.resource.data.game.sessions
+             <= resource.data.game.sessions + 1
+        && request.resource.data.game.sessions <= 12
+        && request.resource.data.game.paidKinds.size()
+             <= resource.data.game.paidKinds.size() + 1
+        && request.resource.data.game.paidKinds.size() <= 2
+        && request.resource.data.game.paidKinds.hasAll(
+             resource.data.game.paidKinds)
+        && request.resource.data.game.paidKinds.hasOnly(
+             ['memory', 'sequence', 'quick_maths'])
+        && request.resource.data.game.bestScore <= 600
         // a lap is complete only when every task is done …
         && (request.resource.data.status == 'open'
             || request.resource.data.tasks.completedIds.size() == 3)

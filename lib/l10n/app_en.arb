@@ -115,6 +115,73 @@
   "forgotPasswordTitle": "Reset password",
   "fullNameHint": "Your name",
   "fullNameLabel": "Full name",
+  "gameCorrect": "Correct!",
+  "gameDone": "Done",
+  "gameKeepGoing": "Keep going",
+  "gameLevel": "Level {n}",
+  "@gameLevel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMemorySubtitle": "6 pairs · 90 seconds",
+  "gameMemoryTitle": "Memory Match",
+  "gamePairsFound": "{found} of {total} pairs",
+  "@gamePairsFound": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePlayAgain": "Play again",
+  "gamePracticeOnly": "Today's points are done — this is practice",
+  "gameQuickMathsSubtitle": "60-second sprint",
+  "gameQuickMathsTitle": "Quick Maths",
+  "gameRestart": "Start over",
+  "gameResultTitle": "Session done",
+  "gameScoreLabel": "Score {score}",
+  "@gameScoreLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSequenceSubtitle": "Repeat the pattern · 4 pads",
+  "gameSequenceTitle": "Sequence",
+  "gameSessionsLeft": "{n} paid sessions left today",
+  "@gameSessionsLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameStart": "Play",
+  "gameTapToFlip": "Tap a card to start",
+  "gameTimeLeft": "{seconds}s",
+  "@gameTimeLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWatchPattern": "Watch the pattern…",
+  "gameWrong": "Not that one",
+  "gameYourTurn": "Your turn",
+  "gamesTitle": "Play",
   "gateLocked": "Too many tries. Please wait a minute.",
   "gateSubtitle": "Enter your 4-digit PIN to continue.",
   "gateTitle": "Parent check",

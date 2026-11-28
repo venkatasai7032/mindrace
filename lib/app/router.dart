@@ -7,6 +7,9 @@ import '../features/auth/domain/app_session.dart';
 import '../features/auth/presentation/session_provider.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/games/presentation/games_screen.dart';
+import '../features/games/presentation/play/memory_game_screen.dart';
+import '../features/games/presentation/play/quick_maths_screen.dart';
+import '../features/games/presentation/play/sequence_game_screen.dart';
 import '../features/learn/presentation/learn_screen.dart';
 import '../features/onboarding/presentation/add_child_screen.dart';
 import '../features/onboarding/presentation/adult_check_screen.dart';
@@ -135,7 +138,25 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: routePlay, builder: (context, state) => const GamesScreen()),
+              GoRoute(
+                path: routePlay,
+                builder: (context, state) => const GamesScreen(),
+                routes: <RouteBase>[
+                  // Nested so the bottom bar stays and back returns to the hub.
+                  GoRoute(
+                    path: 'memory',
+                    builder: (context, state) => const MemoryGameScreen(),
+                  ),
+                  GoRoute(
+                    path: 'sequence',
+                    builder: (context, state) => const SequenceGameScreen(),
+                  ),
+                  GoRoute(
+                    path: 'quick-maths',
+                    builder: (context, state) => const QuickMathsScreen(),
+                  ),
+                ],
+              ),
             ],
           ),
           StatefulShellBranch(

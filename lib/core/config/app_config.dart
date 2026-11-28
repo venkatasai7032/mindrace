@@ -96,10 +96,11 @@ class AppConfig {
   /// Largest coin award in one transaction: quiz settle pays 15 + 20 = 35.
   static const int maxCoinsPerAwardWrite = 40;
 
-  /// Whole-day ceilings for one lap document (tasks 90 + quiz 410 XP,
-  /// 40 + 65 coins). `firestore.rules` enforces the same numbers.
-  static const int maxXpPerDayLap = 500;
-  static const int maxCoinsPerDayLap = 105;
+  /// Whole-day ceilings for one lap document. Realistic maximum:
+  /// tasks 90 + quiz 410 + games 30 + practice 40 = 570 XP,
+  /// and 40 + 65 + 20 = 125 coins. `firestore.rules` enforces the same numbers.
+  static const int maxXpPerDayLap = 600;
+  static const int maxCoinsPerDayLap = 130;
 
   // ---------------------------------------------------------------- economy
   /// Kept here so Phase 2's points engine and Phase 6's level screen agree.

@@ -173,6 +173,15 @@ prevent "client says lap complete" exploits.
 > `quiz_perfect` (50/20) are whitelisted in `awardIsFromEarnTable`.
 > See `docs/PHASE3-QUIZ-ENGINE.md` §4.
 
+> **Phase 4 amendment (games).** `game` is now
+> `{ "status": "not_started" | "done", "sessions": int, "paidKinds": [string],
+> "bestScore": int }`. Rules enforce one more session per write (≤ 12), at most
+> two paid kinds per lap day, `paidKinds` additions only from
+> `['memory','sequence','quick_maths']`, and `bestScore <= 600`. Ledger kind
+> `game_played` is fixed at 15 XP / 10 coins. Day ceilings rose to
+> `xpEarned <= 600` / `coinsEarned <= 130` to fit tasks + quiz + games +
+> practice. See `docs/PHASE4-GAMES.md` §4.
+
 ---
 
 ## 5. `pointEvents/{eventId}` — the append-only ledger

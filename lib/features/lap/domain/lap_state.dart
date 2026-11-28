@@ -28,6 +28,8 @@ class LapState {
     this.quizSettled = false,
     this.gameDone = false,
     this.gameSessions = 0,
+    this.gamePaidKinds = const <String>[],
+    this.gameBestScore = 0,
     this.status = LapStatus.open,
     this.bonusAwarded = false,
     this.xpEarned = 0,
@@ -62,6 +64,12 @@ class LapState {
 
   final bool gameDone;
   final int gameSessions;
+
+  /// Game kinds already paid today (`memory` | `sequence` | `quick_maths`):
+  /// `firestore.rules` allows at most two paid kinds per lap day.
+  final List<String> gamePaidKinds;
+
+  final int gameBestScore;
   final LapStatus status;
 
   /// True once the one-time lap bonus has been paid for this day.
@@ -146,6 +154,8 @@ class LapState {
       quizSettled: _asBool(quiz['settled']),
       gameDone: _asString(game['status']) == 'done',
       gameSessions: _asInt(game['sessions']),
+      gamePaidKinds: _asStringList(game['paidKinds']),
+      gameBestScore: _asInt(game['bestScore']),
       status: status == 'complete' ? LapStatus.complete : LapStatus.open,
       bonusAwarded: _asBool(data['bonusAwarded']),
       xpEarned: _asInt(data['xpEarned']),
@@ -177,6 +187,8 @@ class LapState {
         'game': <String, dynamic>{
           'status': gameDone ? 'done' : 'not_started',
           'sessions': gameSessions,
+          'paidKinds': gamePaidKinds,
+          'bestScore': gameBestScore,
         },
         'status': isComplete ? 'complete' : 'open',
         'bonusAwarded': bonusAwarded,
@@ -192,6 +204,8 @@ class LapState {
     bool? quizSettled,
     bool? gameDone,
     int? gameSessions,
+    List<String>? gamePaidKinds,
+    int? gameBestScore,
     LapStatus? status,
     bool? bonusAwarded,
     int? xpEarned,
@@ -211,6 +225,8 @@ class LapState {
         quizSettled: quizSettled ?? this.quizSettled,
         gameDone: gameDone ?? this.gameDone,
         gameSessions: gameSessions ?? this.gameSessions,
+        gamePaidKinds: gamePaidKinds ?? this.gamePaidKinds,
+        gameBestScore: gameBestScore ?? this.gameBestScore,
         status: status ?? this.status,
         bonusAwarded: bonusAwarded ?? this.bonusAwarded,
         xpEarned: xpEarned ?? this.xpEarned,
