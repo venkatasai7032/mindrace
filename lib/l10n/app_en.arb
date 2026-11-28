@@ -607,5 +607,19 @@
   "deleteAccountCancel": "Keep my account",
   "deleteAccountWorking": "Deleting…",
   "deleteAccountFailed": "Not everything was deleted. Check your connection and try again.",
-  "deleteAccountSignInAgain": "Please sign in again, then delete the account."
+  "deleteAccountSignInAgain": "Please sign in again, then delete the account.",
+  "reportTitle": "This week",
+  "reportIntro": "The last seven days, for every racer. This is the habit, not a live location — nothing here says when or where.",
+  "reportActiveDays": "Active days",
+  "reportLapsDone": "Laps done",
+  "reportXp": "XP earned",
+  "reportQuizAccuracy": "Quiz accuracy",
+  "reportNoQuiz": "No ladder finished yet",
+  "reportGames": "Games played",
+  "reportCoins": "Coins earned",
+  "reportBestDay": "Best day",
+  "reportQuietWeek": "A quiet week. One lap today is enough to start again — the streak rebuilds from here.",
+  "reportEmpty": "No racers yet. Add a child to see their week here.",
+  "meReport": "This week",
+  "meReportSubtitle": "Seven days per child: laps, accuracy, XP"
 }

@@ -5,7 +5,10 @@ import '../../auth/domain/child_profile.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../lap/data/lap_repository.dart';
 import '../../lap/presentation/lap_providers.dart';
+import '../../../core/providers/app_providers.dart';
+import '../data/weekly_report_repository.dart';
 import '../domain/badge.dart';
+import '../domain/weekly_report.dart';
 
 /// Buy a Pit Stop Pass (150 coins, max 2). Returns the result so the screen can
 /// tell the child whether it went through — no silent failures.
@@ -38,4 +41,20 @@ final Provider<BadgeSnapshot> badgeSnapshotProvider = Provider<BadgeSnapshot>((r
     gamesPlayed: child.gamesPlayed,
     xp: child.xp,
   );
+});
+
+final Provider<WeeklyReportRepository> weeklyReportRepositoryProvider =
+    Provider<WeeklyReportRepository>(
+  (ref) => WeeklyReportRepository(ref.watch(firestoreProvider)),
+);
+
+/// The last seven lap days for a child, oldest first. Keyed by `childId` so the
+/// parent can look at either racer without re-fetching the other's week.
+final weeklyReportProvider =
+    FutureProvider.family<WeeklyReport, String>((ref, String childId) {
+  final DateTime now = ref.watch(clockProvider)();
+  return ref.watch(weeklyReportRepositoryProvider).load(
+        childId: childId,
+        dateKeys: WeeklyReport.lastDays(now),
+      );
 });

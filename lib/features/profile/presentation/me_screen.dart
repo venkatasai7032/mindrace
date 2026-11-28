@@ -12,6 +12,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/child_profile.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
+import 'weekly_report_screen.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../progress/domain/badge.dart';
 import '../../progress/domain/pit_stop_pass.dart';
@@ -113,6 +114,14 @@ class MeScreen extends ConsumerWidget {
                     title: Text(l10n.meSettings),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.go('/me/settings'),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.insights_outlined),
+                    title: Text(l10n.meReport),
+                    subtitle: Text(l10n.meReportSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openWeeklyReport(context),
                   ),
                   const Divider(height: 1),
                   ListTile(

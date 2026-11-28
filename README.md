@@ -28,7 +28,7 @@ Families policy and India's DPDP Act, 2023.
 | **7** | Analytics contract, error funnel, ledger reconciliation, executable rules tests (server-dependent items listed as **7b**, they need Cloud Functions) | ✅ **Done — code in repo** |
 | **8** | Content pipeline: validator + manifest + safe remote refresh (**authoring** 500 questions / 30 habits is editorial work, see the doc) | ✅ **Done — code in repo** |
 | **9** | In-app + web account deletion, hosted privacy policy, Data Safety answers, release runbook | ✅ **Done — code + docs in repo** |
-| 10 | Launch + growth | ⏳ |
+| **10** | Launch + growth: the parent's weekly report (code) + the launch/growth runbook | ✅ **Done — code + docs in repo** |
 | 11 | Premium (Play Billing), ads (maybe), teacher dashboard | ⏳ |
 
 ---
@@ -71,7 +71,7 @@ python3 tool/check_project.py
 | **Security** | Rules that scope every read/write to the owning parent and **refuse a child created with non-zero XP/coins** |
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
-| **i18n** | 283 strings in English + Telugu, no hardcoded UI text |
+| **i18n** | 306 strings in English + Telugu, no hardcoded UI text |
 | **Testing** | 13 test files, 120 cases: validators, PIN hashing, level maths, **router gate**, button widget, the Phase 2 lap engine (47 cases) and the Phase 3 quiz ladder (42 cases) — plus a static checker that runs without the Flutter SDK |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
 
@@ -198,6 +198,18 @@ data migration**.
 
 ---
 
+## What Phase 10 actually contains
+
+| Area | Built |
+|---|---|
+| **Weekly report** | Me → "This week" → PIN: 7 days per child — active days, laps, XP, coins, quiz accuracy, games, best day, one bar per day |
+| **Pure model** | `WeeklyReport` / `ReportDay` — no Firestore in the maths, 8 unit cases (month/year boundaries, missing days, accuracy only over settled ladders, tie-breaking) |
+| **Zero-index reads** | seven `get`s by deterministic id (`laps/{childId}_{dateKey}`): no composite index, no query, a missing day is one cheap read |
+| **Deliberate limits** | the report answers "did the habit stick?", never "when was the child on the phone" — we do not collect that, so we do not show it |
+| **Runbook** | [`docs/PHASE10-GROWTH.md`](docs/PHASE10-GROWTH.md) — sequenced launch checklist, growth loops that are not dark patterns, the metrics that gate Phase 11, an honest 30-day plan |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -220,6 +232,7 @@ data migration**.
 | — | [`docs/PHASE8-CONTENT.md`](docs/PHASE8-CONTENT.md) | **Content validation, manifest, safe CDN refresh, what is left to author** |
 | — | [`docs/PHASE9-RELEASE.md`](docs/PHASE9-RELEASE.md) | **Play blockers, Data Safety answers, store listing, release train, hand-test** |
 | — | [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) | **The hosted privacy policy (English + Telugu summary)** |
+| — | [`docs/PHASE10-GROWTH.md`](docs/PHASE10-GROWTH.md) | **Launch checklist, growth loops, metrics gates, first 30 days** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -253,7 +266,7 @@ lib/
 │   ├── quiz/                  # Phase 3: question model, ladder rules + state, bank, screen
 │   ├── games/                 # Phase 4: memory / sequence / quick maths + paid-session rules
 │   ├── learn/                 # Phase 5: flashcards, SM-2-lite scheduler, revision queue
-│   ├── progress/              # Phase 6: badges, Pit Stop Pass, shop providers
+│   ├── progress/              # Phase 6 + 10: badges, Pit Stop Pass, weekly report
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
 │   ├── profile/               # Phase 9: settings, privacy, delete_account.dart
 │   ├── learn|quiz|games/
@@ -263,7 +276,7 @@ assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
 assets/content/flashcards.json # 24 study cards, Telugu + English
 assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
-test/                          # 28 test files, 235 cases
+test/                          # 29 test files, 243 cases
 test/rules/                    # 25 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
 tool/build_content.py          # content validator + manifest writer
