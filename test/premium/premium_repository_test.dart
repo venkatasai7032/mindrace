@@ -17,6 +17,10 @@ class _FakeGateway implements PremiumGateway {
 
   PremiumStatus? owned;
   String? buyFailure;
+
+  /// What `isAvailable()` answers. Read by the `store` group below — before
+  /// that it was a decorative parameter, which is exactly why the analyzer
+  /// flagged it.
   bool available;
   int restores = 0;
 
@@ -131,6 +135,25 @@ void main() {
 
       expect(status.isFree, isTrue);
       expect(prefs.premiumJson, isNull);
+    });
+  });
+
+  group('store', () {
+    test('storeAvailable() reports what the gateway says', () async {
+      final PremiumRepository withPlay = await repository(_FakeGateway());
+      final PremiumRepository withoutPlay =
+          await repository(_FakeGateway(available: false));
+
+      expect(await withPlay.storeAvailable(), isTrue);
+      expect(await withoutPlay.storeAvailable(), isFalse);
+    });
+
+    test('the disabled gateway never claims a store', () async {
+      // AppConfig.premiumEnabled == false swaps in DisabledPremiumGateway; a
+      // beta build must not offer a purchase entry point at all.
+      const DisabledPremiumGateway disabled = DisabledPremiumGateway();
+
+      expect(await disabled.isAvailable(), isFalse);
     });
   });
 

@@ -12,6 +12,16 @@ import '../../auth/presentation/parent_gate.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../data/account_deletion.dart';
 
+/// Dismiss the progress sheet, but only if it is still in the stack.
+///
+/// `Navigator.pop()` assumes the sheet is the current route — it is not, during
+/// a delete (see [runDeleteAccountFlow]), and after a router rebuild it may not
+/// be in the stack at all. Checking `isActive` first means a stale call is a
+/// no-op instead of popping somebody else's screen.
+void _popSheet(NavigatorState navigator, Route<void> sheetRoute) {
+  if (sheetRoute.isActive) navigator.removeRoute(sheetRoute);
+}
+
 /// Ask once, plainly, then do it.
 ///
 /// Returns true when the account was deleted (the caller should not keep
@@ -59,8 +69,19 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
 
   // A non-dismissible sheet: closing it mid-delete would leave a half-deleted
   // family, which is worse than waiting ten seconds.
+  //
+  // The route and its navigator are captured on purpose, so every pop below
+  // targets *this* sheet instead of whatever route happens to be on top. Once
+  // the account is gone and the caller navigates to `/welcome`, a late pop must
+  // never land on the welcome screen.
+  //
+  // The `showDialog` future is deliberately not awaited: awaiting it would block
+  // this function until the sheet closed — and this function is what closes it.
+  // The sheet cannot outlive this route, and deleting the account also signs the
+  // parent out and rebuilds the router, so that future may never complete at
+  // all. That is what makes the un-awaited call safe.
   final BuildContext sheetContext = context;
-  showDialog<void>(
+  final Route<void> sheetRoute = DialogRoute<void>(
     context: sheetContext,
     barrierDismissible: false,
     builder: (BuildContext progressContext) => PopScope(
@@ -80,6 +101,10 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
       ),
     ),
   );
+  final NavigatorState sheetNavigator = Navigator.of(sheetContext);
+  // `.ignore()` is the explicit fire-and-forget marker: the sheet's own future
+  // completes when it is popped, so there is nothing here to wait for.
+  sheetNavigator.push<void>(sheetRoute).ignore();
 
   // The session provider signs the user out; capture the ids before that happens.
   final AppSession? session = ref.read(sessionProvider).value;
@@ -93,11 +118,11 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
       parentUid: parentUid,
       childIds: childIds,
     );
-    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    _popSheet(sheetNavigator, sheetRoute);
     if (context.mounted) context.go('/welcome');
     return true;
   } on AppFailure catch (failure) {
-    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    _popSheet(sheetNavigator, sheetRoute);
     if (!context.mounted) return false;
     final bool signInAgain = failure.debugCode == 'requires-recent-login';
     ScaffoldMessenger.of(context).showSnackBar(
@@ -111,7 +136,7 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
     );
     return false;
   } catch (_) {
-    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    _popSheet(sheetNavigator, sheetRoute);
     if (!context.mounted) return false;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.deleteAccountFailed)),

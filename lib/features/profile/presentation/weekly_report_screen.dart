@@ -236,7 +236,13 @@ class _Row extends StatelessWidget {
 Future<void> openWeeklyReport(BuildContext context) async {
   final bool ok = await showParentGate(context);
   if (!context.mounted || !ok) return;
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(builder: (_) => const WeeklyReportScreen()),
-  );
+  // Deliberately fire-and-forget: the screen is a route, so this future only
+  // completes when the parent closes it. Awaiting would hold the caller's
+  // future open for as long as the report is on screen; `.ignore()` says so in
+  // a way the analyzer accepts (and lints like `unawaited_futures` stay quiet).
+  Navigator.of(context)
+      .push<void>(
+        MaterialPageRoute<void>(builder: (_) => const WeeklyReportScreen()),
+      )
+      .ignore();
 }

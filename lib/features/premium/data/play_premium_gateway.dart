@@ -90,7 +90,7 @@ class PlayPremiumGateway implements PremiumGateway {
     // Two independent ways to learn the truth: the stream (a purchase made on
     // another device, or a delayed Play response) and the explicit restore call.
     final Completer<PremiumStatus> completer = Completer<PremiumStatus>();
-    bool restored = false;
+    bool restoreSent = false;
 
     void maybeComplete() {
       if (completer.isCompleted) return;
@@ -101,17 +101,26 @@ class PlayPremiumGateway implements PremiumGateway {
           return;
         }
       }
-      if (restored && _pending.isEmpty) completer.complete(const PremiumStatus.free());
+      if (restoreSent && _pending.isEmpty) {
+        completer.complete(const PremiumStatus.free());
+      }
     }
 
     final StreamSubscription<List<PurchaseDetails>> listener =
         _iap.purchaseStream.listen((_) => maybeComplete());
 
     try {
-      restored = await _iap.restorePurchases();
-      // `false` means Play knows of nothing to restore — no reason to sit on the
-      // 8 s timeout on every cold launch of a free account.
-      if (!restored && _pending.isEmpty && !completer.isCompleted) {
+      // `in_app_purchase` 3.x returns `Future<void>` here (`Future<bool>` in
+      // 2.x), and the doc is explicit: "this method does not return the result
+      // of the purchase" — the truth arrives on `purchaseStream`, so the reply
+      // carries no information about what is owned. What it *is* good for is
+      // knowing that the request reached Play; before the reply lands the true
+      // answer is "not known yet", which is why the early exit below waits.
+      await _iap.restorePurchases();
+      restoreSent = true;
+      // Play was asked and the stream has delivered nothing: no reason to sit on
+      // the 8 s timeout on every cold launch of a free account.
+      if (_pending.isEmpty && !completer.isCompleted) {
         completer.complete(const PremiumStatus.free());
       }
       maybeComplete();

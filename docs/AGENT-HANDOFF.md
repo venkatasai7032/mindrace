@@ -98,12 +98,13 @@ in order of likelihood:
 4. **Strict-mode complaints** — `analysis_options.yaml` enables `strict-casts`, `strict-inference`,
    `strict-raw-types`, plus `unawaited_futures` and `use_build_context_synchronously` (the last one
    bites in every `await` → `context` sequence).
-5. Only then: real logic. The domain layer is pure Dart with ~284 cases against it, so logic
+5. Only then: real logic. The domain layer is pure Dart with ~287 cases against it, so logic
    failures are less likely than wiring failures.
 
-**Documented vs actual numbers:** the docs say "34 test files, 284 cases". A raw grep today counts
-**281 `test(` + 3 `testWidgets(` = 284**, across 35 dart files in `test/`. Consistent — but nobody
-has ever seen them execute.
+**Documented vs actual numbers:** a raw grep today counts
+**284 `test(` + 3 `testWidgets(` = 287**, across 35 dart files in `test/`. The docs were corrected to
+match on 28 Nov 2026 (the old "34 files, 284 cases" predated `payOnlyNew`'s fifth case and the
+`store` group) — but nobody has ever seen any of them execute.
 
 ---
 
