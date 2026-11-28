@@ -235,6 +235,7 @@ data migration**.
 | — | [`docs/PHASE9-RELEASE.md`](docs/PHASE9-RELEASE.md) | **Play blockers, Data Safety answers, store listing, release train, hand-test** |
 | — | [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) | **The hosted privacy policy (English + Telugu summary)** |
 | — | [`docs/PHASE10-GROWTH.md`](docs/PHASE10-GROWTH.md) | **Launch checklist, growth loops, metrics gates, first 30 days** |
+| — | [`docs/SAMPLE-QUIZ-NO-ACCOUNT.md`](docs/SAMPLE-QUIZ-NO-ACCOUNT.md) | **Design (no code): try 3 questions before sign-up while collecting nothing, + legal risk note** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
