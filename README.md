@@ -20,8 +20,8 @@ Families policy and India's DPDP Act, 2023.
 |---|---|---|
 | **0** | Product spec, flows, screens, data model, brand, compliance | ✅ Done |
 | **1** | Flutter shell, theme, 5-tab nav, Firebase, parent auth + DPDP consent | ✅ **Done — code in repo** |
-| 2 | Track + Daily Tasks + streak + points engine (Cloud Functions) | ⏳ Next |
-| 3 | Koteswarudu-style quiz engine | ⏳ |
+| **2** | Track + Daily Tasks + streak + points engine (Firestore transaction + rules, **no Cloud Functions**) | ✅ **Done — code in repo** |
+| 3 | Koteswarudu-style quiz engine | ⏳ Next |
 | 4 | Games (memory, sequence, quick maths) | ⏳ |
 | 5 | Learn + flashcards + spaced revision | ⏳ |
 | 6 | Levels, badges, leaderboard, Weekly Grand Race | ⏳ |
@@ -71,9 +71,28 @@ python3 tool/check_project.py
 | **Security** | Rules that scope every read/write to the owning parent and **refuse a child created with non-zero XP/coins** |
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
-| **i18n** | 165 strings in English + Telugu, no hardcoded UI text |
-| **Testing** | Validators, PIN hashing, level maths, **router gate (11 cases)**, button widget — and a static checker that runs without Flutter |
+| **i18n** | 184 strings in English + Telugu, no hardcoded UI text |
+| **Testing** | 9 test files: validators, PIN hashing, level maths, **router gate (11 cases)**, button widget, and the Phase 2 lap engine (33 cases) — plus a static checker that runs without Flutter |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
+
+---
+
+## What Phase 2 actually contains
+
+| Area | Built |
+|---|---|
+| **Lap day** | 04:00 IST boundary in one pure function (`LapDay`), so a 12:30 am session still counts for yesterday; the key re-emits at the boundary so an open phone rolls over by itself |
+| **Daily Tasks** | 10 habits in Telugu + English (`assets/content/daily_tasks.json`), 3 per day picked deterministically from `childId + dateKey` — same three on every device, every reinstall |
+| **Points engine** | Pure-Dart `LapEngine` + `StreakRules`: task 10/5, lap bonus 25/25, streak bonus `5 × min(streak, 7)`, caps by construction, never paid twice |
+| **Atomic write** | One Firestore transaction writes the lap, the append-only `pointEvents` ledger line(s) and the child totals — retry-safe, because ids are deterministic |
+| **Security** | Rules referee the earn table: fixed amounts per kind, forward-only lap, append-only ledger, child counters bounded to one lap's worth per write |
+| **Home** | Ring with `2/3`, streak pill, week strip, XP bar, three tickable habits, coach line that changes with real state, quiz/game rows labelled with their phase |
+| **Not built (on purpose)** | quiz/game components (Phase 3/4 — one config flag flips completion to all three), badges, leaderboard, Pit Stop Pass, FCM nudges, analytics |
+
+Why no Cloud Functions: Blaze is off the table right now. The transaction + rules
+design keeps the same document shapes, so moving awarding to a callable later is
+a §6 job in [`docs/PHASE2-LAP-ENGINE.md`](docs/PHASE2-LAP-ENGINE.md), with **no
+data migration**.
 
 ---
 
@@ -89,7 +108,8 @@ python3 tool/check_project.py
 | 05 | [`docs/05-compliance-and-safety.md`](docs/05-compliance-and-safety.md) | Play Families + DPDP mapped to code, data inventory, breach runbook, **lawyer checklist** |
 | 06 | [`docs/06-metrics-and-instrumentation.md`](docs/06-metrics-and-instrumentation.md) | North star (WLAS), funnel, event taxonomy, BigQuery SQL |
 | 07 | [`docs/07-open-decisions.md`](docs/07-open-decisions.md) | 14 decisions + assumptions + honest risks |
-| — | [`docs/PHASE1-SETUP.md`](docs/PHASE1-SETUP.md) | **Run, verify, troubleshoot** |
+| — | [`docs/PHASE1-SETUP.md`](docs/PHASE1-SETUP.md) | **Run, verify, troubleshoot** (Phase 0–1) |
+| — | [`docs/PHASE2-LAP-ENGINE.md`](docs/PHASE2-LAP-ENGINE.md) | **Lap engine, earn table, rules model, tests, Functions migration path** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -117,17 +137,21 @@ lib/
 │   ├── auth/                  # domain, data (repositories), presentation
 │   ├── onboarding/            # 8 onboarding screens
 │   ├── shell/                 # 5-tab shell
-│   ├── track|learn|quiz|games|profile/
+│   ├── lap/                   # Phase 2: day maths, streak, engine, repository, providers
+│   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
+│   ├── learn|quiz|games|profile/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
-test/                          # 5 test files, 30+ assertions
+assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
+test/                          # 9 test files, 64 cases
 tool/check_project.py          # static checks without the Flutter SDK
-firestore.rules                # Phase 1 access control (hardened in Phase 7)
+firestore.rules                # Phase 1–2 access control (Functions-ready in Phase 7)
 ```
 
 **Principles that the code enforces (not just documents):**
 
-1. **Server is the source of truth.** Rules reject any client-created progress.
+1. **The rules are the source of truth.** No client can mint progress: amounts come
+   from the earn table, ids are deterministic, and the ledger is append-only.
 2. **Consent before collection.** No child document, no token, no event exists
    before `consents/*` is written.
 3. **One redirect function** decides the entire onboarding state machine.

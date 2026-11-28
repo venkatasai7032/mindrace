@@ -19,6 +19,18 @@
   "audienceStudentSub": "Ask your parent to set it up",
   "audienceTitle": "Who is using this phone?",
   "avatarLabel": "Pick your racer",
+  "awardXpCoins": "+{xp} XP · +{coins} coins",
+  "@awardXpCoins": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "birthYearHint": "e.g. 1988",
   "birthYearLabel": "Year of birth",
   "childLimitReached": "You already have 3 children on this account.",
@@ -33,6 +45,26 @@
     }
   },
   "coachFresh": "Your first lap is waiting. Finish all three parts to start your streak.",
+  "coachLapDone": "Lap complete! The next lap opens at 4:00 am.",
+  "coachStreakWaiting": "Your {days}-day streak is on the line today.",
+  "@coachStreakWaiting": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeft": "{count} tasks left — about 3 minutes.",
+  "@coachTasksLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeftOne": "1 task left — about 2 minutes.",
   "confirmPasswordLabel": "Confirm password",
   "consentAccept": "I agree and continue",
   "consentChoicesTitle": "Your choices",
@@ -106,10 +138,7 @@
   "howStart": "Let's go",
   "howTitle": "How MindRace works",
   "lapGame": "Brain game",
-  "lapNotStarted": "Not started",
   "lapQuiz": "15-question quiz",
-  "lapStart": "Start today's lap",
-  "lapTasks": "3 daily tasks",
   "meClassMedium": "Class {classLevel} · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (en)",
@@ -184,6 +213,26 @@
   "signUpTermsNote": "By continuing you agree to the Terms and the Privacy Policy shown in Settings.",
   "signUpTitle": "Create your parent account",
   "splashTagline": "Learn daily. Race your mind. Win big.",
+  "tasksAllDoneBody": "+25 XP lap bonus added. Your streak is safe for today.",
+  "tasksAllDoneTitle": "Lap complete!",
+  "tasksDone": "Done",
+  "tasksLoadFailed": "Today's tasks could not load.",
+  "tasksLoading": "Loading today's tasks…",
+  "tasksMarkDone": "I did it",
+  "tasksProgress": "{done}/{total} done",
+  "@tasksProgress": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksSubtitle": "Three small habits. Each one is worth 10 XP and 5 coins.",
+  "tasksTitle": "Today's tasks",
   "trackGreeting": "Hi {name} 👋",
   "@trackGreeting": {
     "description": "MindRace UI string (en)",
@@ -193,8 +242,51 @@
       }
     }
   },
+  "trackLapDoneCta": "Lap complete — see you tomorrow",
   "trackLapTitle": "Today's lap",
+  "trackLockedSoon": "Unlocks in Phase {phase}",
+  "@trackLockedSoon": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
   "trackMaxLevel": "Top level reached — keep racing for personal bests.",
+  "trackOpenTasks": "Open today's tasks",
+  "trackStreakLabel": "{days}-day streak",
+  "@trackStreakLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trackStreakZero": "Start your streak today",
+  "trackTasksDone": "{done}/{total} tasks done",
+  "@trackTasksDone": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWeekTitle": "Your week",
+  "trackXpEarnedToday": "+{xp} XP today",
+  "@trackXpEarnedToday": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
   "trackXpToNext": "{xp} XP to next level",
   "@trackXpToNext": {
     "description": "MindRace UI string (en)",

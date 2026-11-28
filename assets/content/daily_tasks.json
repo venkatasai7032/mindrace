@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28",
+  "note": "Daily habit pool. Phase 2 loads this from the app bundle; Phase 8 publishes the same shape to Firebase Hosting (CDN) so content updates without an app release.",
+  "tasks": [
+    {
+      "id": "task_fruit",
+      "emoji": "🍎",
+      "en": {
+        "title": "Eat a fruit",
+        "why": "Vitamin C and natural sugar keep your brain awake in the last period."
+      },
+      "te": {
+        "title": "పండు తినండి",
+        "why": "విటమిన్ C మరియు సహజ శక్తి చివరి పీరియడ్ వరకు మెదడును చురుగ్గా ఉంచుతాయి."
+      }
+    },
+    {
+      "id": "task_plant",
+      "emoji": "🌱",
+      "en": {
+        "title": "Plant or water a plant",
+        "why": "Two minutes with green things lowers stress before you sit to study."
+      },
+      "te": {
+        "title": "మొక్క నాటండి లేదా నీళ్లు పోయండి",
+        "why": "చదువుకు కూర్చోకముందు రెండు నిమిషాలు మొక్కలతో గడపడం ఒత్తిడిని తగ్గిస్తుంది."
+      }
+    },
+    {
+      "id": "task_walk",
+      "emoji": "🚶",
+      "en": {
+        "title": "Walk for 10 minutes",
+        "why": "Fresh oxygen to the brain means better focus in the next hour."
+      },
+      "te": {
+        "title": "10 నిమిషాలు నడవండి",
+        "why": "మెదడుకు ఆక్సిజన్ దొరికితే తర్వాత ఒక గంట చదువు బాగా దృష్టి పెడుతుంది."
+      }
+    },
+    {
+      "id": "task_water",
+      "emoji": "💧",
+      "en": {
+        "title": "Drink 6 glasses of water",
+        "why": "Even mild dehydration slows thinking and makes you sleepy."
+      },
+      "te": {
+        "title": "6 గ్లాసుల నీళ్లు తాగండి",
+        "why": "కొంచెం నీళ్లు తక్కువైనా ఆలోచన నెమ్మదిస్తుంది, నిద్ర ఎక్కువ వస్తుంది."
+      }
+    },
+    {
+      "id": "task_read",
+      "emoji": "📖",
+      "en": {
+        "title": "Read 10 pages of any book",
+        "why": "Reading outside the syllabus is what builds vocabulary and speed."
+      },
+      "te": {
+        "title": "ఏ పుస్తకమైనా 10 పేజీలు చదవండి",
+        "why": "సిలబస్ బయట చదవడం వల్లే పదాలు, చదివే వేగం పెరుగుతాయి."
+      }
+    },
+    {
+      "id": "task_breathe",
+      "emoji": "🧘",
+      "en": {
+        "title": "Breathe deep for 3 minutes",
+        "why": "Slow breathing drops your heart rate and clears exam nerves."
+      },
+      "te": {
+        "title": "3 నిమిషాలు లోతుగా శ్వాస తీసుకోండి",
+        "why": "నెమ్మదిగా శ్వాస తీసుకుంటే గుండె వేగం తగ్గి పరీక్ష భయం పోతుంది."
+      }
+    },
+    {
+      "id": "task_revise",
+      "emoji": "✍️",
+      "en": {
+        "title": "Revise yesterday's notes",
+        "why": "10 minutes of recall beats one hour of re-reading."
+      },
+      "te": {
+        "title": "నిన్నటి నోట్స్ ఒకసారి చదవండి",
+        "why": "10 నిమిషాలు గుర్తు చేసుకోవడం, గంటసేపు మళ్లీ చదవడం కంటే మంచిది."
+      }
+    },
+    {
+      "id": "task_sleep",
+      "emoji": "🛏️",
+      "en": {
+        "title": "Lights out before 10:30 pm",
+        "why": "Sleep is when the brain saves everything you learned today."
+      },
+      "te": {
+        "title": "రాత్రి 10:30 లోపు నిద్రపోండి",
+        "why": "నిద్రలోనే మెదడు ఈరోజు నేర్చుకున్నది భద్రపరుస్తుంది."
+      }
+    },
+    {
+      "id": "task_greens",
+      "emoji": "🥗",
+      "en": {
+        "title": "Eat a green vegetable today",
+        "why": "Iron and folate in greens support memory and concentration."
+      },
+      "te": {
+        "title": "ఈరోజు ఆకుకూరలు తినండి",
+        "why": "ఆకుకూరల్లోని ఐరన్, ఫోలేట్ జ్ఞాపకశక్తికి, ఏకాగ్రతకు సహాయపడతాయి."
+      }
+    },
+    {
+      "id": "task_teach",
+      "emoji": "🗣️",
+      "en": {
+        "title": "Teach one thing to someone at home",
+        "why": "Explaining out loud is the strongest test that you really understood it."
+      },
+      "te": {
+        "title": "ఇంట్లో ఒకరికి ఒక విషయం చెప్పండి",
+        "why": "బయటకు చెప్పి చూపడమే మీకు నిజంగా అర్థమైందా అనేదానికి పెద్ద పరీక్ష."
+      }
+    }
+  ]
+}

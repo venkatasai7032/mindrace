@@ -19,6 +19,18 @@
   "audienceStudentSub": "సెటప్ చేయమని తల్లిదండ్రులను అడగండి",
   "audienceTitle": "ఈ ఫోన్ ఎవరు వాడుతున్నారు?",
   "avatarLabel": "మీ racer ని ఎంచుకోండి",
+  "awardXpCoins": "+{xp} XP · +{coins} కాయిన్లు",
+  "@awardXpCoins": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "birthYearHint": "ఉదా. 1988",
   "birthYearLabel": "పుట్టిన సంవత్సరం",
   "childLimitReached": "ఈ ఖాతాలో ఇప్పటికే 3 మంది పిల్లలు ఉన్నారు.",
@@ -33,6 +45,26 @@
     }
   },
   "coachFresh": "మీ మొదటి lap సిద్ధంగా ఉంది. మూడు భాగాలు పూర్తి చేస్తే streak మొదలవుతుంది.",
+  "coachLapDone": "ల్యాప్ పూర్తయింది! తదుపరి ల్యాప్ తెల్లవారుజామున 4:00 కి తెరుచుకుంటుంది.",
+  "coachStreakWaiting": "మీ {days} రోజుల స్ట్రీక్ ఈరోజు ప్రమాదంలో ఉంది.",
+  "@coachStreakWaiting": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeft": "ఇంకా {count} పనులు మిగిలాయి — దాదాపు 3 నిమిషాలు.",
+  "@coachTasksLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeftOne": "ఇంకా 1 పని మిగిలింది — దాదాపు 2 నిమిషాలు.",
   "confirmPasswordLabel": "పాస్‌వర్డ్ నిర్ధారణ",
   "consentAccept": "అంగీకరిస్తున్నాను, కొనసాగండి",
   "consentChoicesTitle": "మీ ఎంపికలు",
@@ -106,10 +138,7 @@
   "howStart": "మొదలుపెడతాం",
   "howTitle": "MindRace ఎలా పనిచేస్తుంది",
   "lapGame": "Brain game",
-  "lapNotStarted": "మొదలవలేదు",
   "lapQuiz": "15 ప్రశ్నల quiz",
-  "lapStart": "ఈ రోజు lap మొదలుపెట్టు",
-  "lapTasks": "3 రోజువారీ పనులు",
   "meClassMedium": "{classLevel}వ తరగతి · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (te)",
@@ -184,6 +213,26 @@
   "signUpTermsNote": "కొనసాగిస్తే, Settings లో చూపించిన Terms మరియు Privacy Policy కి అంగీకరిస్తున్నారు.",
   "signUpTitle": "మీ తల్లిదండ్రుల ఖాతా సృష్టించండి",
   "splashTagline": "రోజూ నేర్చుకో. మనసుతో పోటీపడు. పెద్దగా గెలుచుకో.",
+  "tasksAllDoneBody": "+25 XP ల్యాప్ బోనస్ వచ్చింది. ఈరోజు మీ స్ట్రీక్ సురక్షితం.",
+  "tasksAllDoneTitle": "ల్యాప్ పూర్తయింది!",
+  "tasksDone": "పూర్తయింది",
+  "tasksLoadFailed": "ఈరోజు పనులు లోడ్ కాలేదు.",
+  "tasksLoading": "ఈరోజు పనులు లోడ్ అవుతున్నాయి…",
+  "tasksMarkDone": "నేను చేశాను",
+  "tasksProgress": "{done}/{total} పూర్తి",
+  "@tasksProgress": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksSubtitle": "మూడు చిన్న అలవాట్లు. ఒక్కొక్కటి 10 XP, 5 కాయిన్లు.",
+  "tasksTitle": "ఈరోజు పనులు",
   "trackGreeting": "హాయ్ {name} 👋",
   "@trackGreeting": {
     "description": "MindRace UI string (te)",
@@ -193,8 +242,51 @@
       }
     }
   },
+  "trackLapDoneCta": "ల్యాప్ పూర్తయింది — రేపు కలుద్దాం",
   "trackLapTitle": "ఈ రోజు lap",
+  "trackLockedSoon": "ఫేజ్ {phase} లో తెరుచుకుంటుంది",
+  "@trackLockedSoon": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
   "trackMaxLevel": "అత్యున్నత స్థాయి — personal best కోసం పరుగు కొనసాగించు.",
+  "trackOpenTasks": "ఈరోజు పనులు తెరవండి",
+  "trackStreakLabel": "{days} రోజుల స్ట్రీక్",
+  "@trackStreakLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trackStreakZero": "ఈరోజే మీ స్ట్రీక్ మొదలుపెట్టండి",
+  "trackTasksDone": "{done}/{total} పనులు పూర్తయ్యాయి",
+  "@trackTasksDone": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWeekTitle": "మీ వారం",
+  "trackXpEarnedToday": "ఈరోజు +{xp} XP",
+  "@trackXpEarnedToday": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
   "trackXpToNext": "తదుపరి level కి {xp} XP",
   "@trackXpToNext": {
     "description": "MindRace UI string (te)",

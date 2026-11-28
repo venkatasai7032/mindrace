@@ -22,6 +22,7 @@ import '../features/profile/presentation/privacy_screen.dart';
 import '../features/profile/presentation/settings_screen.dart';
 import '../features/quiz/presentation/quiz_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
+import '../features/track/presentation/tasks_screen.dart';
 import '../features/track/presentation/track_screen.dart';
 
 const String routeSplash = '/splash';
@@ -108,7 +109,18 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: routeTrack, builder: (context, state) => const TrackScreen()),
+              GoRoute(
+                path: routeTrack,
+                builder: (context, state) => const TrackScreen(),
+                routes: <RouteBase>[
+                  // Nested on purpose: the bottom bar stays visible while the
+                  // child ticks habits, and back returns to Track.
+                  GoRoute(
+                    path: 'tasks',
+                    builder: (context, state) => const DailyTasksScreen(),
+                  ),
+                ],
+              ),
             ],
           ),
           StatefulShellBranch(

@@ -39,6 +39,11 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    # Phase 2: the daily habit pool (Telugu + English in one file).
+    # Phase 8 moves the same JSON to Firebase Hosting; the app then downloads it.
+    - assets/content/
+
   # ---------------------------------------------------------------------------
   # BRAND FONTS (Phase 1.5, ~15 min, do before the beta build)
   # Flutter cannot subset fonts, so download only these 4 files and drop them in

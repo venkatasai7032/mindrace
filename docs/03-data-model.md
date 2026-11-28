@@ -149,7 +149,16 @@ the task/quiz/game functions). One doc per child per day.
 
 Rules: client can **read** own lap. Client can **write only** `tasks.completedIds` /
 `confirmedIds` (and only add, never remove, and never more than the allotted task ids).
-Everything else = function-only. `status`, `bonusAwarded`, `xpEarned` are server-controlled to
+Everything else = function-only.
+
+> **Phase 2 amendment (no Blaze plan yet).** Until Cloud Functions exist, the
+> client writes this document inside a Firestore transaction, so the lap fields
+> the client may write are wider than above. `firestore.rules` compensates with
+> forward-only checks (ids frozen, one tick per write, `xpEarned ≤ 90`,
+> `coinsEarned ≤ 40`, `status: complete` only at 3/3, `bonusAwarded` only with
+> completion) and `pointEvents` stays append-only with fixed amounts. Phase 7
+> moves the write back to a callable and flips these to `allow write: if false`.
+> See `docs/PHASE2-LAP-ENGINE.md` §4 and §6. `status`, `bonusAwarded`, `xpEarned` are server-controlled to
 prevent "client says lap complete" exploits.
 
 ---

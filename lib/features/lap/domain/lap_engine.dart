@@ -1,0 +1,216 @@
+import '../../../core/config/app_config.dart';
+import 'child_progress.dart';
+import 'lap_state.dart';
+import 'streak_rules.dart';
+
+/// One line in the append-only points ledger (`pointEvents/{eventId}`).
+///
+/// The ledger exists so that a disputed day can be replayed line by line
+/// ("Amma, I did finish it") and so that Phase 7 can reconcile
+/// `sum(pointEvents.xp) == children.xp`. Amounts come from the earn table in
+/// `docs/00-product-spec.md` §7.1 and are validated again in `firestore.rules`,
+/// so a modified APK cannot invent a bigger award.
+class LapAward {
+  const LapAward({
+    required this.kind,
+    required this.refId,
+    required this.xp,
+    required this.coins,
+  });
+
+  static const String kindTask = 'task';
+  static const String kindLapBonus = 'lap_bonus';
+  static const String kindStreakBonus = 'streak_bonus';
+
+  /// `task` | `lap_bonus` | `streak_bonus` (quiz/game kinds arrive in Phase 3/4).
+  final String kind;
+
+  /// Task id, or the literal `lap` / `streak`.
+  final String refId;
+
+  final int xp;
+  final int coins;
+
+  /// 10 XP / 5 coins — earn table row "Daily task completed".
+  const LapAward.task(String taskId)
+      : kind = kindTask,
+        refId = taskId,
+        xp = AppConfig.taskXp,
+        coins = AppConfig.taskCoins;
+
+  /// 25 XP / 25 coins — earn table row "Lap complete bonus".
+  const LapAward.lapBonus()
+      : kind = kindLapBonus,
+        refId = 'lap',
+        xp = AppConfig.lapBonusXp,
+        coins = AppConfig.lapBonusCoins;
+
+  /// `+5 × min(streak, 7)` XP — earn table row "Streak bonus".
+  const LapAward.streakBonus(int bonusXp)
+      : kind = kindStreakBonus,
+        refId = 'streak',
+        xp = bonusXp,
+        coins = 0;
+
+  /// Deterministic id (data-model decision D2) — a retried write hits the same
+  /// document instead of paying twice.
+  String eventId(String childId, String dateKey) =>
+      '${childId}_${dateKey}_${kind}_$refId';
+
+  Map<String, dynamic> toMap({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required int streakDay,
+  }) =>
+      <String, dynamic>{
+        'eventId': eventId(childId, dateKey),
+        'parentUid': parentUid,
+        'childId': childId,
+        'dateKey': dateKey,
+        'kind': kind,
+        'refId': refId,
+        'xp': xp,
+        'coins': coins,
+        'streakDay': streakDay,
+        'source': 'client_txn',
+      };
+}
+
+/// What one call to the engine produced: the new lap, the new child totals and
+/// the ledger lines to write. An empty [awards] list means "nothing to do"
+/// (already done, or an unknown task) — the repository then writes nothing.
+class LapTransition {
+  const LapTransition({
+    required this.lap,
+    required this.child,
+    required this.awards,
+    required this.completedNow,
+  });
+
+  final LapState lap;
+  final ChildProgress child;
+  final List<LapAward> awards;
+
+  /// True only on the call that finished the lap (used to stamp `completedAt`
+  /// and to show the celebration once).
+  final bool completedNow;
+
+  bool get changed => awards.isNotEmpty;
+
+  factory LapTransition.noop({
+    required LapState lap,
+    required ChildProgress child,
+  }) =>
+      LapTransition(
+        lap: lap,
+        child: child,
+        awards: const <LapAward>[],
+        completedNow: false,
+      );
+}
+
+/// The daily economy, as pure functions.
+///
+/// Everything that decides *how much* a child earns happens here, in one place,
+/// and is unit-tested in `test/lap/lap_engine_test.dart`. The Firestore
+/// repository only persists the result, and the security rules only check that
+/// the persisted numbers match the earn table. Three independent layers, one
+/// source of truth.
+///
+/// Daily caps are structural rather than counted:
+/// * tasks — a task id can be marked once, and the lap only holds
+///   `AppConfig.dailyTaskCount` ids
+/// * lap bonus — `bonusAwarded` flips once; after that the lap is `complete`
+/// * streak bonus — only paid on the transition into `complete`
+///
+/// That means "run the same call twice" can never pay twice, which is what
+/// lets the whole thing be retried safely on a flaky 3G connection.
+class LapEngine {
+  const LapEngine._();
+
+  /// Phase 2 finishes a lap with the 3 habits. Phase 3 (quiz) and Phase 4
+  /// (games) tighten this to "all three components" by flipping
+  /// `AppConfig.lapRequiresQuizAndGame` — see docs/PHASE2-LAP-ENGINE.md.
+  static bool isLapComplete(LapState lap) {
+    if (!lap.tasksComplete) return false;
+    if (!AppConfig.lapRequiresQuizAndGame) return true;
+    return lap.quizDone && lap.gameDone;
+  }
+
+  /// Mark one daily task done and pay for it (+ lap bonus + streak bonus when
+  /// this is the task that completes the lap).
+  static LapTransition completeTask({
+    required LapState lap,
+    required ChildProgress child,
+    required String taskId,
+  }) {
+    if (!lap.hasTask(taskId) || lap.isTaskDone(taskId)) {
+      return LapTransition.noop(lap: lap, child: child);
+    }
+
+    final List<LapAward> awards = <LapAward>[LapAward.task(taskId)];
+
+    LapState nextLap = lap.copyWith(
+      completedTaskIds: <String>[...lap.completedTaskIds, taskId],
+    );
+    ChildProgress nextChild = child
+        .adding(xp: AppConfig.taskXp, coins: AppConfig.taskCoins)
+        .withLastActive(lap.dateKey);
+
+    int lapXp = lap.xpEarned + AppConfig.taskXp;
+    int lapCoins = lap.coinsEarned + AppConfig.taskCoins;
+
+    bool completedNow = false;
+    if (!lap.isComplete && isLapComplete(nextLap)) {
+      completedNow = true;
+
+      // 1) Lap bonus (once per day, structurally).
+      awards.add(const LapAward.lapBonus());
+      lapXp += AppConfig.lapBonusXp;
+      lapCoins += AppConfig.lapBonusCoins;
+      nextChild = nextChild.adding(
+        xp: AppConfig.lapBonusXp,
+        coins: AppConfig.lapBonusCoins,
+      );
+
+      // 2) Streak (once per day, because the lap can only complete once).
+      final StreakOutcome streak = StreakRules.onLapCompleted(
+        current: nextChild.streakCurrent,
+        longest: nextChild.streakLongest,
+        lastLapDateKey: nextChild.lastLapDateKey,
+        lapDateKey: lap.dateKey,
+      );
+      if (streak.incremented) {
+        nextChild = nextChild
+            .withStreak(
+              current: streak.current,
+              longest: streak.longest,
+              lastLapDateKey: streak.lastLapDateKey,
+            )
+            .withLapCounted();
+
+        final int streakXp = StreakRules.bonusXp(streak.current);
+        if (streakXp > 0) {
+          awards.add(LapAward.streakBonus(streakXp));
+          lapXp += streakXp;
+          nextChild = nextChild.adding(xp: streakXp);
+        }
+      }
+
+      nextLap = nextLap.copyWith(
+        status: LapStatus.complete,
+        bonusAwarded: true,
+      );
+    }
+
+    nextLap = nextLap.copyWith(xpEarned: lapXp, coinsEarned: lapCoins);
+
+    return LapTransition(
+      lap: nextLap,
+      child: nextChild,
+      awards: awards,
+      completedNow: completedNow,
+    );
+  }
+}

@@ -50,6 +50,27 @@ class AppConfig {
   /// just makes the local hash non-trivial to rainbow-table.
   static const String pinPepper = 'mindrace-pin-v1';
 
+  // ---------------------------------------------------------------- lap rules
+  /// How many habits make up a day's lap. The Firestore rules hard-code this
+  /// same number (`laps` create check) — change both together.
+  static const int dailyTaskCount = 3;
+
+  /// Phase 2 finishes a lap with the 3 daily tasks only, because the quiz
+  /// (Phase 3) and the games (Phase 4) do not exist yet. Flip this to `true` in
+  /// Phase 3 and every existing lap, ring and streak rule starts requiring
+  /// "3 tasks + quiz + game" with no other code change.
+  ///
+  /// ⚠️ Flip it together with a note in docs/PHASE2-LAP-ENGINE.md: laps finished
+  /// before the flip were tasks-only, so beta streaks should be reset once.
+  static const bool lapRequiresQuizAndGame = false;
+
+  /// Anti-mint guards shared with `firestore.rules` (rules cannot read Dart, so
+  /// the same constants are repeated there with a comment pointing here):
+  /// largest single-transaction increase of the child counters when the last
+  /// task completes a lap = task 10 + lap bonus 25 + streak bonus 35.
+  static const int maxXpPerLapWrite = 70;
+  static const int maxCoinsPerLapWrite = 30;
+
   // ---------------------------------------------------------------- economy
   /// Kept here so Phase 2's points engine and Phase 6's level screen agree.
   static const int lapBonusXp = 25;

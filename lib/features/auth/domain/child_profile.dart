@@ -17,6 +17,7 @@ class ChildProfile {
     this.level = 1,
     this.streakCurrent = 0,
     this.streakLongest = 0,
+    this.streakLastLapDateKey,
     this.laps = 0,
   });
 
@@ -33,6 +34,11 @@ class ChildProfile {
   final int level;
   final int streakCurrent;
   final int streakLongest;
+
+  /// The lap day (`yyyyMMdd`, 04:00 IST clock) the current streak ends on.
+  /// `null` before the first completed lap.
+  final String? streakLastLapDateKey;
+
   final int laps;
 
   String get mediumLabelKey => medium;
@@ -58,6 +64,7 @@ class ChildProfile {
       level: (data['level'] as num?)?.toInt() ?? 1,
       streakCurrent: (streak['current'] as num?)?.toInt() ?? 0,
       streakLongest: (streak['longest'] as num?)?.toInt() ?? 0,
+      streakLastLapDateKey: streak['lastLapDateKey'] as String?,
       laps: (stats['laps'] as num?)?.toInt() ?? 0,
     );
   }
