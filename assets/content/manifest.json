@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "generatedBy": "tool/build_content.py",
+  "note": "Upload this folder to Firebase Hosting (or any static host) and point AppConfig.contentBaseUrl at it. The app validates every payload with the same parsers as the bundled copy and keeps the bundled copy on any failure.",
+  "files": {
+    "daily_tasks.json": "47983f8f2745fdd9961a50f971f4bb2115850259851e32c499f8cbaa2aed6518",
+    "questions.json": "9e3a7dcb7514a8b4424e27d7864e7217202889509b44966bb0f38a9db3af609d",
+    "flashcards.json": "d2c139f3a54b7d553bdd1046a5f90e0c792e55cfb07f3bf5a09f652c9443370b"
+  }
+}

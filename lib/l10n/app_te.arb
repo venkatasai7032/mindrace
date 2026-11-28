@@ -1,0 +1,662 @@
+{
+  "@@locale": "te",
+  "actionBack": "వెనుకకు",
+  "actionCancel": "రద్దు",
+  "actionRetry": "మళ్లీ ప్రయత్నించండి",
+  "actionSave": "సేవ్ చేయండి",
+  "addChildAction": "పరుగు మొదలుపెట్టు",
+  "addChildPrivacyNote": "మీ పిల్లల అసలు పేరు, ఫోటో, ఫోన్ నంబర్ లేదా లొకేషన్ మేము ఎప్పటికీ అడగము.",
+  "addChildSubtitle": "నాలుగు విషయాలు మాత్రమే. అసలు పేరు కంటే nickname సురక్షితం.",
+  "addChildTitle": "మీ పిల్లలను జోడించండి",
+  "adultCheckPrivacyNote": "మేము మీ పుట్టిన సంవత్సరాన్ని మాత్రమే నిల్వ చేస్తాము, పూర్తి పుట్టిన తేదీ కాదు.",
+  "adultCheckSubtitle": "MindRace ను పెద్దవాళ్లు సెటప్ చేస్తారు. ఇది 20 సెకన్లు, ఒకసారి మాత్రమే.",
+  "adultCheckTitle": "చిన్న వయోజన నిర్ధారణ",
+  "audienceGotIt": "అర్థమైంది",
+  "audienceParent": "నేను తల్లిదండ్రులు / గార్డియన్ (18+)",
+  "audienceParentSub": "మీ పిల్లల ఖాతా సెటప్ చేయండి",
+  "audienceStudent": "నేను విద్యార్థిని",
+  "audienceStudentHelp": "MindRace ను తల్లిదండ్రులు సెటప్ చేస్తారు. ఈ ఫోన్ వాళ్లకు చూపించండి, లేదా MindRace ఇన్‌స్టాల్ చేసి మీ racer profile క్రియేట్ చేయమని అడగండి.",
+  "audienceStudentSub": "సెటప్ చేయమని తల్లిదండ్రులను అడగండి",
+  "audienceTitle": "ఈ ఫోన్ ఎవరు వాడుతున్నారు?",
+  "avatarLabel": "మీ racer ని ఎంచుకోండి",
+  "awardXpCoins": "+{xp} XP · +{coins} కాయిన్లు",
+  "@awardXpCoins": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeTitleFirstLap": "మొదటి ల్యాప్",
+  "badgeTitleGame10": "10 ఆటలు",
+  "badgeTitleLap30": "30 ల్యాప్‌లు",
+  "badgeTitleLap7": "7 ల్యాప్‌లు",
+  "badgeTitleQuiz10": "10 ల్యాడర్లు",
+  "badgeTitleQuiz50": "50 ల్యాడర్లు",
+  "badgeTitleStreak3": "3 రోజుల స్ట్రీక్",
+  "badgeTitleStreak30": "30 రోజుల స్ట్రీక్",
+  "badgeTitleStreak7": "7 రోజుల స్ట్రీక్",
+  "badgeTitleXp1000": "డ్రైవర్",
+  "badgeTitleXp5000": "ఛాంపియన్",
+  "birthYearHint": "ఉదా. 1988",
+  "birthYearLabel": "పుట్టిన సంవత్సరం",
+  "childLimitReached": "ఈ ఖాతాలో ఇప్పటికే 3 మంది పిల్లలు ఉన్నారు.",
+  "classLabel": "తరగతి",
+  "classValue": "{classLevel}వ తరగతి",
+  "@classValue": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "coachFresh": "మీ మొదటి lap సిద్ధంగా ఉంది. మూడు భాగాలు పూర్తి చేస్తే streak మొదలవుతుంది.",
+  "coachLapDone": "ల్యాప్ పూర్తయింది! తదుపరి ల్యాప్ తెల్లవారుజామున 4:00 కి తెరుచుకుంటుంది.",
+  "coachStreakWaiting": "మీ {days} రోజుల స్ట్రీక్ ఈరోజు ప్రమాదంలో ఉంది.",
+  "@coachStreakWaiting": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeft": "ఇంకా {count} పనులు మిగిలాయి — దాదాపు 3 నిమిషాలు.",
+  "@coachTasksLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeftOne": "ఇంకా 1 పని మిగిలింది — దాదాపు 2 నిమిషాలు.",
+  "confirmPasswordLabel": "పాస్‌వర్డ్ నిర్ధారణ",
+  "consentAccept": "అంగీకరిస్తున్నాను, కొనసాగండి",
+  "consentChoicesTitle": "మీ ఎంపికలు",
+  "consentCoreLabel": "నేను తల్లిదండ్రులు/గార్డియన్, 18 ఏళ్లు పైబడినవారు, పైన చెప్పిన విషయాలకు అంగీకరిస్తున్నాను.",
+  "consentCrashLabel": "బగ్‌లు సరిచేయడానికి anonymous crash reports పంపండి (ఐచ్ఛికం)",
+  "consentDataBody": "మీ పిల్లల nickname, తరగతి, medium, avatar, జవాబులు, XP, coins, streak — అలాగే receipts మరియు support కోసం మీ email.",
+  "consentDataTitle": "మేము సేకరించేది",
+  "consentIntro": "MindRace 10-16 ఏళ్ల విద్యార్థులకు. భారత DPDP Act ప్రకారం, మీ పిల్లల గురించి ఏదైనా నిల్వ చేసే ముందు తల్లిదండ్రులు/గార్డియన్ అంగీకరించాలి. ఒకసారి చదవండి.",
+  "consentLeaderboardLabel": "class leaderboards లో నా పిల్లల racer nickname చూపించండి (ఐచ్ఛికం)",
+  "consentMustAgree": "కొనసాగడానికి మొదటి బాక్స్ టిక్ చేయండి.",
+  "consentNotCollectBody": "ఫోటోలు, contacts, location, microphone, camera, advertising ID ఏదీ లేదు. మీ పిల్లలకు ads చూపించము.",
+  "consentNotCollectTitle": "మేము ఎప్పటికీ సేకరించనిది",
+  "consentNotificationsLabel": "రోజువారీ reminders మరియు వారపు report పంపండి (ఐచ్ఛికం)",
+  "consentOfficer": "ఫిర్యాదుల అధికారి",
+  "consentPurposeBody": "రోజువారీ lap నడపడానికి, పురోగతి చూపడానికి, మీరు ఎంచుకున్న reminders పంపడానికి, బగ్‌లు సరిచేయడానికి. వేరే ఏదీ లేదు.",
+  "consentPurposeTitle": "ఎందుకు సేకరిస్తాము",
+  "consentRetentionBody": "మీ ఖాతా ఉన్నంత కాలం. ఖాతా తొలగిస్తే, మీ పిల్లల డేటా 30 రోజుల్లో తొలగించబడుతుంది.",
+  "consentRetentionTitle": "ఎంత కాలం ఉంచుతాము",
+  "consentRightsBody": "Settings → Privacy నుంచి మీరు డేటా చూడవచ్చు, సరిచేయవచ్చు, export చేయవచ్చు, తొలగించవచ్చు, consent ఉపసంహరించుకోవచ్చు.",
+  "consentRightsTitle": "మీ హక్కులు",
+  "consentTitle": "మొదలుపెట్టే ముందు",
+  "consentWhoBody": "మీకు మాత్రమే. మీరు అనుమతిస్తే తప్ప ఇతర విద్యార్థులు racer nickname చూడలేరు — అసలు పేరు లేదా ఫోటో ఎప్పటికీ కాదు.",
+  "consentWhoTitle": "ఎవరు చూడగలరు",
+  "continueAction": "కొనసాగండి",
+  "createAccountAction": "ఖాతా సృష్టించండి",
+  "emailHint": "you@example.com",
+  "emailLabel": "ఇమెయిల్",
+  "errBirthYearInvalid": "సరైన సంవత్సరం ఇవ్వండి, ఉదా. 1988.",
+  "errEmailInUse": "ఈ email తో ఖాతా ఉంది. దయచేసి sign in చేయండి.",
+  "errGeneric": "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.",
+  "errInvalidCredentials": "Email లేదా password తప్పు.",
+  "errInvalidEmail": "ఈ email సరిగా లేదు.",
+  "errNetwork": "ఇంటర్నెట్ లేదు. నెట్‌వర్క్ చూసి మళ్లీ ప్రయత్నించండి.",
+  "errNicknameBlocked": "వేరే nickname ఎంచుకోండి.",
+  "errNicknameChars": "అక్షరాలు, అంకెలు, స్పేస్, . _ - మాత్రమే వాడండి.",
+  "errNicknameLength": "2 నుంచి 16 అక్షరాలు.",
+  "errPasswordMismatch": "Passwords మేచ్ అవ్వడం లేదు.",
+  "errPermissionDenied": "సేవ్ చేయలేకపోయాము. మళ్లీ sign in చేయండి.",
+  "errPinLength": "4 అంకెల PIN ఇవ్వండి.",
+  "errPinMismatch": "PINs మేచ్ అవ్వడం లేదు.",
+  "errRequired": "ఇది తప్పనిసరి.",
+  "errRouteNotFound": "ఈ స్క్రీన్ ఇంకా లేదు.",
+  "errTooManyRequests": "చాలా ప్రయత్నాలు. ఒక నిమిషం ఆగండి.",
+  "errUnderage": "పిల్లల ఖాతా సృష్టించడానికి మీరు 18 ఏళ్లు పైబడి ఉండాలి.",
+  "errUserDisabled": "ఈ ఖాతా నిలిపివేయబడింది. Support ని సంప్రదించండి.",
+  "errWeakPassword": "కనీసం 8 అక్షరాలు, ఒక అక్షరం + ఒక అంకె.",
+  "forgotPassword": "Password మర్చిపోయారా?",
+  "forgotPasswordTitle": "Password రీసెట్",
+  "fullNameHint": "మీ పేరు",
+  "fullNameLabel": "పూర్తి పేరు",
+  "gameCorrect": "సరైనది!",
+  "gameDone": "పూర్తయింది",
+  "gameKeepGoing": "కొనసాగించు",
+  "gameLevel": "స్థాయి {n}",
+  "@gameLevel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMemorySubtitle": "6 జతలు · 90 సెకన్లు",
+  "gameMemoryTitle": "మెమొరీ మ్యాచ్",
+  "gamePairsFound": "{total} లో {found} జతలు",
+  "@gamePairsFound": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePlayAgain": "మళ్లీ ఆడు",
+  "gamePracticeOnly": "ఈరోజు పాయింట్లు పూర్తి — ఇది ప్రాక్టీస్",
+  "gameQuickMathsSubtitle": "60 సెకన్ల స్ప్రింట్",
+  "gameQuickMathsTitle": "త్వరిత గణితం",
+  "gameRestart": "మళ్లీ ప్రారంభించు",
+  "gameResultTitle": "సెషన్ పూర్తయింది",
+  "gameScoreLabel": "స్కోర్ {score}",
+  "@gameScoreLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSequenceSubtitle": "నమూనా పునరావృతం చేయి · 4 ప్యాడ్లు",
+  "gameSequenceTitle": "క్రమం",
+  "gameSessionsLeft": "ఈరోజు {n} పాయింట్ల సెషన్లు మిగిలాయి",
+  "@gameSessionsLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameStart": "ఆడు",
+  "gameTapToFlip": "ప్రారంభించడానికి ఒక కార్డ్ తట్టు",
+  "gameTimeLeft": "{seconds} సె",
+  "@gameTimeLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWatchPattern": "నమూనా చూడు…",
+  "gameWrong": "అది కాదు",
+  "gameYourTurn": "ఇప్పుడు నీ వంతు",
+  "gamesTitle": "ఆట",
+  "gateLocked": "చాలా ప్రయత్నాలు. ఒక నిమిషం ఆగండి.",
+  "gateSubtitle": "కొనసాగడానికి మీ 4 అంకెల PIN ఇవ్వండి.",
+  "gateTitle": "తల్లిదండ్రుల నిర్ధారణ",
+  "gateUnlock": "అన్‌లాక్",
+  "gateWrong": "PIN తప్పు. ఇంకా {count} ప్రయత్నాలు.",
+  "@gateWrong": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "haveAccountSignIn": "ఖాతా ఉందా? Sign in చేయండి",
+  "how1Body": "3 ఆరోగ్య పనులు + 15 ప్రశ్నల quiz + ఒక brain game. సుమారు 10 నిమిషాలు.",
+  "how1Title": "రోజుకు ఒక lap",
+  "how2Body": "lap పూర్తి చేస్తే streak పెరుగుతుంది. XP తో Rookie నుంచి Legend వరకు.",
+  "how2Title": "Streaks మరియు levels",
+  "how3Body": "మీ సొంత best మాత్రమే అసలు పోటీ. Leaderboards ఒక bonus, తీర్పు కాదు.",
+  "how3Title": "మొదట మీతో మీరు పోటీ",
+  "howStart": "మొదలుపెడతాం",
+  "howTitle": "MindRace ఎలా పనిచేస్తుంది",
+  "lapGame": "Brain game",
+  "lapQuiz": "15 ప్రశ్నల quiz",
+  "learnDeckSize": "మీ డెక్‌లో {n} కార్డులు",
+  "@learnDeckSize": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNewToday": "ఈరోజు {n} కొత్త కార్డులు",
+  "@learnNewToday": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNoCards": "ఈరోజు ఏమీ లేదు — రేపు రా",
+  "learnPracticeLeft": "ఈరోజు మిగిలిన ప్రాక్టీస్ XP: {xp}",
+  "@learnPracticeLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionBody": "{due} పునశ్చరణ · {fresh} కొత్తవి",
+  "@learnRevisionBody": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionTitle": "ఈరోజు పునశ్చరణ",
+  "learnStartRevision": "పునశ్చరణ ప్రారంభించు",
+  "learnSubjectsTitle": "మీ సబ్జెక్టులు",
+  "learnTechnique1Body": "కార్డ్ తిప్పే ముందు జవాబును బయటకు చెప్పు. చెప్పడం వల్లే గుర్తుంటుంది.",
+  "learnTechnique1Title": "బయటకు చెప్పు",
+  "learnTechnique2Body": "మూడు చిన్న సెషన్లు ఒక పెద్ద సెషన్ కంటే మేలు. రోజుకు 10 నిమిషాలు చాలు.",
+  "learnTechnique2Title": "కొంచెం కానీ తరచుగా",
+  "learnTechnique3Body": "రేపు తిరిగి రా — మర్చిపోయే రోజు కోసం యాప్ ప్రతి కార్డును షెడ్యూల్ చేస్తుంది.",
+  "learnTechnique3Title": "స్పేసింగ్ నమ్ము",
+  "learnTechniquesTitle": "చదువు పద్ధతులు",
+  "learnTitle": "నేర్చుకో",
+  "meBadges": "బ్యాడ్జ్‌లు",
+  "meBadgesCount": "{total} లో {earned} సాధించారు",
+  "@meBadgesCount": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meClassMedium": "{classLevel}వ తరగతి · {medium}",
+  "@meClassMedium": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      },
+      "medium": {
+        "type": "String"
+      }
+    }
+  },
+  "meLevel": "Level",
+  "mePrivacy": "Privacy & డేటా",
+  "mePrivacySubtitle": "మేము ఏమి ఉంచుతున్నామో చూడండి, గ్రీవెన్స్ ఆఫీసర్‌ను సంప్రదించండి",
+  "meRank": "ర్యాంక్",
+  "meRankToNext": "{next} కి {xp} XP",
+  "@meRankToNext": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "meRankTop": "అత్యున్నత ర్యాంక్ — లెజెండ్. ఇంకా ఏమీ మిగలలేదు.",
+  "meSettings": "Settings",
+  "meSignOut": "Sign out",
+  "mediumBi": "రెండూ",
+  "mediumEn": "English",
+  "mediumLabel": "మాధ్యమం",
+  "mediumTe": "తెలుగు",
+  "navLearn": "నేర్చుకో",
+  "navMe": "నేను",
+  "navPlay": "ఆడు",
+  "navRace": "పరుగు",
+  "navTrack": "ట్రాక్",
+  "nicknameHint": "ఉదా. SpeedyPuli42",
+  "nicknameLabel": "Racer nickname",
+  "noAccountCreate": "కొత్తవారా? ఖాతా సృష్టించండి",
+  "passBought": "పిట్ స్టాప్ పాస్ కొన్నారు",
+  "passBuy": "పాస్ కొను · 150 కాయిన్లు",
+  "passHeld": "2 లో {held} ఉన్నాయి",
+  "@passHeld": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "passNotEnough": "ఇంకా సరిపడా కాయిన్లు లేవు",
+  "passTitle": "పిట్ స్టాప్ పాస్",
+  "passWhatItDoes": "ఒక రోజు ఆగిపోయిందా? పాస్ మీ స్ట్రీక్‌ను కాపాడుతుంది. ప్రతి 7 రోజుల స్ట్రీక్‌కు ఒకటి ఉచితం.",
+  "passwordHint": "కనీసం 8 అక్షరాలు",
+  "passwordLabel": "Password",
+  "phaseInProgress": "పని జరుగుతోంది",
+  "phaseLearnBody1": "నిజంగా పనిచేసే study techniques: Pomodoro, active recall, spaced repetition, mind maps.",
+  "phaseLearnBody2": "మీ తరగతికి subject-wise tips, తెలుగు మరియు English లో.",
+  "phaseLearnBody3": "Flashcards తో day 1, 3, 7 automatic revision — మర్చిపోవడాన్ని ఆపే భాగం.",
+  "phasePlayBody1": "Memory match — working memory కోసం.",
+  "phasePlayBody2": "Sequence memory — attention span కోసం.",
+  "phasePlayBody3": "Quick maths sprint — speed కోసం.",
+  "phaseRaceBody1": "TV quiz show లాగా 15 ప్రశ్నల ladder, రెండు pit stops తో.",
+  "phaseRaceBody2": "మూడు lifelines: 50-50, skip, hint.",
+  "phaseRaceBody3": "జవాబులు server లోనే చెక్ అవుతాయి, score మార్చడం సాధ్యం కాదు.",
+  "pinConfirmLabel": "PIN నిర్ధారణ",
+  "pinLabel": "PIN ఇవ్వండి",
+  "pinSubtitle": "ఈ 4 అంకెల PIN settings, purchases, privacy ను కాపాడుతుంది. మీ పిల్లలకు చెప్పకండి.",
+  "pinTitle": "తల్లిదండ్రుల PIN సెట్ చేయండి",
+  "privacyContactTitle": "సంప్రదింపు",
+  "privacyIntro": "MindRace ఏమి నిల్వ చేస్తుందో ఇక్కడ స్పష్టంగా ఉంది. చిన్న అక్షరాల లో లేదు.",
+  "privacyTermsTitle": "Terms సంక్షిప్తంగా",
+  "privacyTitle": "Privacy & డేటా",
+  "privacyVersionLabel": "Privacy వెర్షన్",
+  "privacyWhatWeHold": "మేము నిల్వ చేసేది",
+  "quizBankError": "ప్రశ్నల బ్యాంక్ లోడ్ కాలేదు.",
+  "quizContinue": "కొనసాగించు",
+  "quizCorrectTitle": "సరైన సమాధానం!",
+  "quizDone": "పూర్తయింది",
+  "quizDoneTodayBody": "ఈరోజు మీరు {score} పాయింట్లు సాధించారు. కొత్త ల్యాడర్ తెల్లవారుజామున 4:00 కి తెరుచుకుంటుంది.",
+  "@quizDoneTodayBody": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDoneTodayTitle": "ఈరోజు ల్యాడర్ పూర్తయింది",
+  "quizExplanationLabel": "ఎందుకు:",
+  "quizIntroBody": "3 స్థాయిల్లో 15 ప్రశ్నలు, 2 లైఫ్‌లైన్లు. ఒక తప్పు సమాధానం రన్‌ను ముగిస్తుంది — వచ్చిన పాయింట్లు మీవే.",
+  "quizIntroTitle": "ఈరోజు ల్యాడర్‌కు సిద్ధమా?",
+  "quizLifelineFifty": "50-50",
+  "quizLifelineHint": "సూచన",
+  "quizLifelineSkip": "దాటవేయి",
+  "quizLostTitle": "మంచి ప్రయత్నం",
+  "quizPitStopBank": "పిట్ స్టాప్: {points} పాయింట్లు తీసుకుని ఆపు",
+  "@quizPitStopBank": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizQuestionOf": "ప్రశ్న {current} / {total}",
+  "@quizQuestionOf": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCoins": "+{coins} కాయిన్లు",
+  "@quizResultCoins": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCorrect": "{total} లో {correct} సరైనవి",
+  "@quizResultCorrect": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultScore": "స్కోర్ {score}",
+  "@quizResultScore": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultXp": "ఈరోజు +{xp} XP",
+  "@quizResultXp": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSecondsLeft": "{seconds} సె",
+  "@quizSecondsLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSegmentLabel": "స్థాయి {n} / 3 · ఒక్కొక్కటి {xp} పాయింట్లు",
+  "@quizSegmentLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSettling": "మీ పాయింట్లు సేవ్ అవుతున్నాయి…",
+  "quizStart": "ల్యాడర్ ప్రారంభించు",
+  "quizSyncWarning": "కొన్ని పాయింట్లు సేవ్ కాలేదు. ఇంటర్నెట్ చూడండి.",
+  "quizTimeoutTitle": "సమయం ముగిసింది",
+  "quizTitle": "రేస్",
+  "quizWonTitle": "మీరు ల్యాడర్ గెలిచారు!",
+  "quizWrongTitle": "ఈసారి కుదరలేదు",
+  "resetSent": "Password reset లింక్ మీ email కి పంపాము.",
+  "revisionAgain": "మళ్లీ",
+  "revisionDoneBody": "కార్డులు షెడ్యూల్ అయ్యాయి. ప్రాక్టీస్ XP రోజుకు 40 వరకు మాత్రమే.",
+  "revisionDoneTitle": "పునశ్చరణ పూర్తయింది",
+  "revisionEasy": "సులభం",
+  "revisionFinish": "ముగించు",
+  "revisionFlipHint": "ఆలోచించి తర్వాత తిప్పు",
+  "revisionGood": "బాగుంది",
+  "revisionProgress": "కార్డ్ {current} / {total}",
+  "@revisionProgress": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionShowAnswer": "జవాబు చూపించు",
+  "savePinAction": "PIN సేవ్ చేయండి",
+  "sendResetAction": "లింక్ పంపండి",
+  "settingsAbout": "గురించి",
+  "settingsAccount": "ఖాతా",
+  "settingsAppVersion": "App వెర్షన్",
+  "settingsBuild": "Build",
+  "settingsChangePin": "తల్లిదండ్రుల PIN మార్చండి",
+  "settingsConsentVersion": "Consent వెర్షన్",
+  "settingsFooter": "ఆంధ్రప్రదేశ్‌లో, భారతీయ విద్యార్థుల కోసం తయారు చేసినది.",
+  "settingsLanguage": "భాష",
+  "settingsPinChanged": "PIN అప్‌డేట్ అయింది.",
+  "settingsPrivacy": "Privacy & డేటా",
+  "settingsSignOut": "Sign out",
+  "settingsSupport": "Support",
+  "settingsTitle": "Settings",
+  "signInAction": "Sign in",
+  "signInSubtitle": "Parent account తో sign in చేయండి.",
+  "signInTitle": "మళ్లీ స్వాగతం",
+  "signUpSubtitle": "మీ పిల్లలందరికీ ఒకే ఖాతా. ఇది తల్లిదండ్రుల ఖాతా.",
+  "signUpTermsNote": "కొనసాగిస్తే, Settings లో చూపించిన Terms మరియు Privacy Policy కి అంగీకరిస్తున్నారు.",
+  "signUpTitle": "మీ తల్లిదండ్రుల ఖాతా సృష్టించండి",
+  "splashTagline": "రోజూ నేర్చుకో. మనసుతో పోటీపడు. పెద్దగా గెలుచుకో.",
+  "tasksAllDoneBody": "+25 XP ల్యాప్ బోనస్ వచ్చింది. ఈరోజు మీ స్ట్రీక్ సురక్షితం.",
+  "tasksAllDoneTitle": "ల్యాప్ పూర్తయింది!",
+  "tasksDone": "పూర్తయింది",
+  "tasksLoadFailed": "ఈరోజు పనులు లోడ్ కాలేదు.",
+  "tasksLoading": "ఈరోజు పనులు లోడ్ అవుతున్నాయి…",
+  "tasksMarkDone": "నేను చేశాను",
+  "tasksProgress": "{done}/{total} పూర్తి",
+  "@tasksProgress": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksSubtitle": "మూడు చిన్న అలవాట్లు. ఒక్కొక్కటి 10 XP, 5 కాయిన్లు.",
+  "tasksTitle": "ఈరోజు పనులు",
+  "trackGreeting": "హాయ్ {name} 👋",
+  "@trackGreeting": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLapDoneCta": "ల్యాప్ పూర్తయింది — రేపు కలుద్దాం",
+  "trackLapTitle": "ఈ రోజు lap",
+  "trackLockedSoon": "ఫేజ్ {phase} లో తెరుచుకుంటుంది",
+  "@trackLockedSoon": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "trackMaxLevel": "అత్యున్నత స్థాయి — personal best కోసం పరుగు కొనసాగించు.",
+  "trackOpenTasks": "ఈరోజు పనులు తెరవండి",
+  "trackStreakLabel": "{days} రోజుల స్ట్రీక్",
+  "@trackStreakLabel": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trackStreakZero": "ఈరోజే మీ స్ట్రీక్ మొదలుపెట్టండి",
+  "trackTasksDone": "{done}/{total} పనులు పూర్తయ్యాయి",
+  "@trackTasksDone": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWeekTitle": "మీ వారం",
+  "trackXpEarnedToday": "ఈరోజు +{xp} XP",
+  "@trackXpEarnedToday": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "trackXpToNext": "తదుపరి level కి {xp} XP",
+  "@trackXpToNext": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeGetStarted": "మొదలుపెట్టండి",
+  "welcomeHaveAccount": "నాకు ఖాతా ఉంది",
+  "welcomeParentNote": "MindRace ను తల్లిదండ్రులు/గార్డియన్ సెటప్ చేస్తారు.",
+  "welcomeTitle": "రోజూ నేర్చుకో. మనసుతో పోటీపడు. పెద్దగా గెలుచుకో.",
+  "settingsDeleteAccount": "ఖాతాను తొలగించండి",
+  "deleteAccountTitle": "మీ ఖాతాను తొలగించాలా?",
+  "deleteAccountBody": "ప్రతి పిల్లల ప్రొఫైల్, అన్ని ల్యాప్‌లు, పాయింట్లు, నాణేలు, స్ట్రీక్‌లు, బ్యాడ్జ్‌లు మరియు చదువు పురోగతి తొలగించబడతాయి. మీరు శాశ్వతంగా సైన్ అవుట్ అవుతారు.",
+  "deleteAccountKept": "తల్లిదండ్రులు సమ్మతి ఇచ్చిన రికార్డు (వెర్షన్ మరియు తేదీ) మాత్రమే చట్టం కోసం ఉంచబడుతుంది.",
+  "deleteAccountConfirm": "అన్నీ తొలగించండి",
+  "deleteAccountCancel": "నా ఖాతాను ఉంచండి",
+  "deleteAccountWorking": "తొలగిస్తోంది…",
+  "deleteAccountFailed": "అన్నీ తొలగించబడలేదు. ఇంటర్నెట్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+  "deleteAccountSignInAgain": "దయచేసి మళ్లీ సైన్ ఇన్ చేసి, తర్వాత ఖాతాను తొలగించండి.",
+  "reportTitle": "ఈ వారం",
+  "reportIntro": "గత ఏడు రోజులు, ప్రతి రేసర్‌కు. ఇది అలవాటు గురించి మాత్రమే — ఎప్పుడు, ఎక్కడ అనేది ఇక్కడ ఉండదు.",
+  "reportActiveDays": "క్రియాశీల రోజులు",
+  "reportLapsDone": "పూర్తయిన ల్యాప్‌లు",
+  "reportXp": "సంపాదించిన XP",
+  "reportQuizAccuracy": "క్విజ్ కచ్చితత్వం",
+  "reportNoQuiz": "ఇంకా ల్యాప్ పూర్తి కాలేదు",
+  "reportGames": "ఆడిన ఆటలు",
+  "reportCoins": "సంపాదించిన నాణేలు",
+  "reportBestDay": "ఉత్తమ రోజు",
+  "reportQuietWeek": "నిశ్శబ్ద వారం. ఈరోజు ఒక ల్యాప్ చాలు — స్ట్రీక్ మళ్లీ ఇక్కడి నుంచే మొదలవుతుంది.",
+  "reportEmpty": "ఇంకా రేసర్లు లేరు. వారం చూడటానికి ఒక పిల్లల ప్రొఫైల్ జోడించండి.",
+  "meReport": "ఈ వారం",
+  "meReportSubtitle": "ప్రతి పిల్లలకు ఏడు రోజులు: ల్యాప్‌లు, కచ్చితత్వం, XP",
+  "premiumTitle": "MindRace ప్రీమియం",
+  "premiumSubtitle": "మొత్తం కుటుంబానికి ఒకే సబ్‌స్క్రిప్షన్. ఎప్పుడూ ads లేవు.",
+  "premiumComingSoon": "ప్రీమియం ఇంకా అమ్మకానికి రాలేదు. Play Store ఏర్పాట్లు పూర్తయ్యే వరకు అంతా ఉచితం — ఈరోజు ఏ డబ్బూ వసూలు చేయము.",
+  "premiumMonthly": "నెలవారీ",
+  "premiumYearly": "సంవత్సరం",
+  "premiumPricePerMonth": "{price} / నెల",
+  "premiumYearlySaving": "నెలవారీ కంటే {percent}% ఆదా",
+  "premiumTrial": "{days} రోజులు ఉచితం, తర్వాత {price}. Play Store → Subscriptions లో ఎప్పుడైనా cancel చేయవచ్చు.",
+  "premiumBenefitsTitle": "ప్రీమియంలో అదనంగా",
+  "premiumColumnFree": "ఉచితం",
+  "premiumColumnPremium": "ప్రీమియం",
+  "premiumBenefitChildren": "రేసర్ ప్రొఫైళ్లు",
+  "premiumBenefitCards": "రోజుకు కొత్త కార్డులు",
+  "premiumBenefitReport": "తల్లిదండ్రుల నివేదిక",
+  "premiumReportBasic": "ప్రాథమిక వారం",
+  "premiumReportFull": "పూర్తి వారం",
+  "premiumActiveUntil": "{date} వరకు ప్రీమియం చురుకుగా ఉంది.",
+  "premiumActiveNoDate": "ఈ ఖాతాలో ప్రీమియం చురుకుగా ఉంది.",
+  "premiumRestore": "కొనుగోలును పునరుద్ధరించండి",
+  "premiumRestoreNone": "ఈ ఖాతాలో కొనుగోలు కనిపించలేదు.",
+  "premiumSubscribe": "Google Play లో కొనసాగండి",
+  "premiumManage": "Play Store → Subscriptions లో నిర్వహించండి లేదా cancel చేయండి. చెల్లించిన కాలం ముగిసే వరకు యాక్సెస్ ఉంటుంది.",
+  "premiumPinNote": "కొనుగోళ్లు మీ PIN వెనుక ఉంటాయి. పిల్లలు ఏదీ కొనలేరు.",
+  "premiumNoCoinSales": "నాణేలు చదవడం ద్వారానే సంపాదించాలి. డబ్బుకు నాణేలు ఎప్పుడూ అమ్మము.",
+  "premiumStoreUnavailable": "ఈ పరికరంలో Google Play బిల్లింగ్ అందుబాటులో లేదు.",
+  "premiumProductUnavailable": "ఈ ప్లాన్ ఇప్పుడు అందుబాటులో లేదు. కొంచెం తర్వాత ప్రయత్నించండి.",
+  "premiumPurchaseFailed": "కొనుగోలు జరగలేదు. మీ నుంచి డబ్బు తీసుకోలేదు.",
+  "premiumPurchasePending": "Play చెల్లింపును ఇంకా నిర్ధారిస్తోంది. పూర్తయ్యాక ప్రీమియం దానంతట అదే ఆన్ అవుతుంది.",
+  "premiumSettingsSubtitle": "ప్లాన్లు, పునరుద్ధరణ, cancel",
+  "premiumActiveBadge": "ప్రీమియం",
+  "childLimitPremiumHint": "ఒక రేసర్ ప్రొఫైల్ ఉచితం. ప్రీమియంతో మరో రెండు జోడించవచ్చు — ఎప్పుడైనా.",
+  "teacherTitle": "తరగతి నివేదిక",
+  "teacherDisabled": "తరగతి నివేదిక ఇంకా ఆన్ చేయలేదు. ఆ పిల్లల తల్లిదండ్రులు స్పష్టంగా అనుమతి ఇచ్చిన తర్వాత మాత్రమే ఉపాధ్యాయుడు వారి వారం చూడగలరు. ఆ సమ్మతి ప్రక్రియ ఇంకా నిర్మించలేదు.",
+  "teacherIntro": "చదవడానికి మాత్రమే. మారుపేర్లు మాత్రమే — అసలు పేర్లు, తల్లిదండ్రుల నంబర్లు, సందేశాలు ఉండవు.",
+  "teacherEmpty": "ఈ తరగతిలో ఇంకా రేసర్లు లేరు.",
+  "teacherClass": "తరగతి {classLevel}",
+  "teacherWeekLine": "{activeDays} క్రియాశీల రోజులు · {laps} ల్యాప్‌లు"
+}

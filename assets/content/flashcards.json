@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "note": "Phase 5 starter deck (24 cards, Telugu + English). Phase 8 grows each subject via the CDN JSON; the scheduler never needs more than 20 cards a day.",
+  "cards": [
+    {
+      "id": "m1",
+      "subject": "maths",
+      "classLevel": 6,
+      "front": {
+        "en": "What is the LCM of 4 and 6?",
+        "te": "4 మరియు 6 ల క.సా.గు ఎంత?"
+      },
+      "back": {
+        "en": "12",
+        "te": "12"
+      }
+    },
+    {
+      "id": "m2",
+      "subject": "maths",
+      "classLevel": 6,
+      "front": {
+        "en": "Area of a rectangle 5 cm × 3 cm?",
+        "te": "5 సెం.మీ × 3 సెం.మీ దీర్ఘచతురస్ర వైశాల్యం?"
+      },
+      "back": {
+        "en": "15 cm²",
+        "te": "15 చ.సెం.మీ"
+      }
+    },
+    {
+      "id": "m3",
+      "subject": "maths",
+      "classLevel": 7,
+      "front": {
+        "en": "What is 25% of 80?",
+        "te": "80 లో 25% ఎంత?"
+      },
+      "back": {
+        "en": "20",
+        "te": "20"
+      }
+    },
+    {
+      "id": "m4",
+      "subject": "maths",
+      "classLevel": 7,
+      "front": {
+        "en": "Solve for x: 3x = 21",
+        "te": "x కనుగొనండి: 3x = 21"
+      },
+      "back": {
+        "en": "x = 7",
+        "te": "x = 7"
+      }
+    },
+    {
+      "id": "m5",
+      "subject": "maths",
+      "classLevel": 6,
+      "front": {
+        "en": "HCF of 12 and 18?",
+        "te": "12 మరియు 18 ల గ.సా.భా?"
+      },
+      "back": {
+        "en": "6",
+        "te": "6"
+      }
+    },
+    {
+      "id": "m6",
+      "subject": "maths",
+      "classLevel": 8,
+      "front": {
+        "en": "Sum of the angles of a triangle?",
+        "te": "త్రిభుజ కోణాల మొత్తం?"
+      },
+      "back": {
+        "en": "180°",
+        "te": "180°"
+      }
+    },
+    {
+      "id": "s1",
+      "subject": "science",
+      "classLevel": 8,
+      "front": {
+        "en": "SI unit of force?",
+        "te": "బలం యొక్క SI ప్రమాణం?"
+      },
+      "back": {
+        "en": "Newton (N)",
+        "te": "న్యూటన్ (N)"
+      }
+    },
+    {
+      "id": "s2",
+      "subject": "science",
+      "classLevel": 6,
+      "front": {
+        "en": "Which gas do plants absorb for photosynthesis?",
+        "te": "కిరణజన్య సంయోగక్రియకు మొక్కలు ఏ వాయువును తీసుకుంటాయి?"
+      },
+      "back": {
+        "en": "Carbon dioxide",
+        "te": "కార్బన్ డయాక్సైడ్"
+      }
+    },
+    {
+      "id": "s3",
+      "subject": "science",
+      "classLevel": 7,
+      "front": {
+        "en": "Largest organ of the human body?",
+        "te": "మానవ శరీరంలో అతిపెద్ద అవయవం?"
+      },
+      "back": {
+        "en": "Skin",
+        "te": "చర్మం"
+      }
+    },
+    {
+      "id": "s4",
+      "subject": "science",
+      "classLevel": 6,
+      "front": {
+        "en": "What does a speedometer measure?",
+        "te": "స్పీడోమీటర్ ఏమి కొలుస్తుంది?"
+      },
+      "back": {
+        "en": "Speed",
+        "te": "వడి"
+      }
+    },
+    {
+      "id": "s5",
+      "subject": "science",
+      "classLevel": 6,
+      "front": {
+        "en": "Three states of matter?",
+        "te": "పదార్థం యొక్క మూడు స్థితులు?"
+      },
+      "back": {
+        "en": "Solid, liquid, gas",
+        "te": "ఘన, ద్రవ, వాయు"
+      }
+    },
+    {
+      "id": "s6",
+      "subject": "science",
+      "classLevel": 7,
+      "front": {
+        "en": "Which vitamin does sunlight help our body make?",
+        "te": "సూర్యకాంతి ఏ విటమిన్ తయారీకి సహాయపడుతుంది?"
+      },
+      "back": {
+        "en": "Vitamin D",
+        "te": "విటమిన్ D"
+      }
+    },
+    {
+      "id": "so1",
+      "subject": "social",
+      "classLevel": 6,
+      "front": {
+        "en": "Capital of Andhra Pradesh?",
+        "te": "ఆంధ్రప్రదేశ్ రాజధాని?"
+      },
+      "back": {
+        "en": "Amaravati",
+        "te": "అమరావతి"
+      }
+    },
+    {
+      "id": "so2",
+      "subject": "social",
+      "classLevel": 7,
+      "front": {
+        "en": "Which river is called Dakshina Ganga?",
+        "te": "దక్షిణ గంగ అని ఏ నదిని పిలుస్తారు?"
+      },
+      "back": {
+        "en": "Godavari",
+        "te": "గోదావరి"
+      }
+    },
+    {
+      "id": "so3",
+      "subject": "social",
+      "classLevel": 8,
+      "front": {
+        "en": "Who wrote India's national anthem?",
+        "te": "భారత జాతీయ గీత రచయిత?"
+      },
+      "back": {
+        "en": "Rabindranath Tagore",
+        "te": "రవీంద్రనాథ్ ఠాగూర్"
+      }
+    },
+    {
+      "id": "so4",
+      "subject": "social",
+      "classLevel": 7,
+      "front": {
+        "en": "How many states does India have?",
+        "te": "భారతదేశంలో ఎన్ని రాష్ట్రాలు ఉన్నాయి?"
+      },
+      "back": {
+        "en": "28",
+        "te": "28"
+      }
+    },
+    {
+      "id": "so5",
+      "subject": "social",
+      "classLevel": 6,
+      "front": {
+        "en": "Which sea lies to the east of India?",
+        "te": "భారతదేశానికి తూర్పున ఏ సముద్రం ఉంది?"
+      },
+      "back": {
+        "en": "Bay of Bengal",
+        "te": "బంగాళాఖాతం"
+      }
+    },
+    {
+      "id": "so6",
+      "subject": "social",
+      "classLevel": 8,
+      "front": {
+        "en": "In which year did India become independent?",
+        "te": "భారతదేశం ఏ సంవత్సరంలో స్వతంత్రమైంది?"
+      },
+      "back": {
+        "en": "1947",
+        "te": "1947"
+      }
+    },
+    {
+      "id": "e1",
+      "subject": "english",
+      "classLevel": 6,
+      "front": {
+        "en": "Plural of 'child'?",
+        "te": "'child' యొక్క బహువచనం?"
+      },
+      "back": {
+        "en": "children",
+        "te": "children"
+      }
+    },
+    {
+      "id": "e2",
+      "subject": "english",
+      "classLevel": 6,
+      "front": {
+        "en": "Past tense of 'go'?",
+        "te": "'go' యొక్క భూతకాలం?"
+      },
+      "back": {
+        "en": "went",
+        "te": "went"
+      }
+    },
+    {
+      "id": "e3",
+      "subject": "english",
+      "classLevel": 8,
+      "front": {
+        "en": "A synonym of 'brave'",
+        "te": "'brave' కి పర్యాయపదం"
+      },
+      "back": {
+        "en": "courageous",
+        "te": "courageous"
+      }
+    },
+    {
+      "id": "e4",
+      "subject": "english",
+      "classLevel": 7,
+      "front": {
+        "en": "Opposite of 'ancient'?",
+        "te": "'ancient' కి వ్యతిరేక పదం?"
+      },
+      "back": {
+        "en": "modern",
+        "te": "modern"
+      }
+    },
+    {
+      "id": "e5",
+      "subject": "english",
+      "classLevel": 7,
+      "front": {
+        "en": "Article before 'hour'?",
+        "te": "'hour' ముందు ఏ ఆర్టికల్?"
+      },
+      "back": {
+        "en": "an (an hour)",
+        "te": "an (an hour)"
+      }
+    },
+    {
+      "id": "e6",
+      "subject": "english",
+      "classLevel": 8,
+      "front": {
+        "en": "Correct spelling: 'recieve' or 'receive'?",
+        "te": "సరైన అక్షరక్రమం: 'recieve' లేదా 'receive'?"
+      },
+      "back": {
+        "en": "receive",
+        "te": "receive"
+      }
+    }
+  ]
+}

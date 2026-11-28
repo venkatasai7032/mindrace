@@ -1,0 +1,76 @@
+name: mindrace
+description: "MindRace — learn daily, race your mind, win big."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # State management + routing
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+
+  # Firebase (Android-first; iOS in Phase 9+)
+  firebase_core: ^3.4.0
+  firebase_auth: ^5.2.0
+  cloud_firestore: ^5.3.0
+  firebase_app_check: ^0.3.0
+
+  # Local storage
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+
+  # Crypto for hashing the parent PIN (never stored in plain text)
+  crypto: ^3.0.5
+
+  # Phase 11 — Play Billing. Purchases are parent-gated and the entitlement is
+  # CLIENT-SIDE until Phase 7b verifies receipts on a server (see
+  # docs/PHASE11-BILLING.md §5, "Known risk").
+  in_app_purchase: ^3.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    # Phase 2: the daily habit pool (Telugu + English in one file).
+    # Phase 8 moves the same JSON to Firebase Hosting; the app then downloads it.
+    - assets/content/
+
+  # ---------------------------------------------------------------------------
+  # BRAND FONTS (Phase 1.5, ~15 min, do before the beta build)
+  # Flutter cannot subset fonts, so download only these 4 files and drop them in
+  # assets/fonts/ — see docs/PHASE1-SETUP.md step 8 for the exact commands.
+  #
+  # fonts:
+  #   - family: BalooTammudu2
+  #     fonts:
+  #       - asset: assets/fonts/BalooTammudu2-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/BalooTammudu2-ExtraBold.ttf
+  #         weight: 800
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #   - family: NotoSansTelugu
+  #     fonts:
+  #       - asset: assets/fonts/NotoSansTelugu-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/NotoSansTelugu-SemiBold.ttf
+  #         weight: 600
+  # ---------------------------------------------------------------------------

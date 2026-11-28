@@ -1,0 +1,161 @@
+{
+  "$meta": {
+    "name": "MindRace Design Tokens",
+    "version": "1.0.0",
+    "updated": "2026-11-28",
+    "note": "Single source of truth for Phase 1 AppTheme + design tooling. Do not hardcode colours in widgets."
+  },
+  "color": {
+    "light": {
+      "primary": "#2C2BE8",
+      "primaryDark": "#1B1AA8",
+      "primaryLight": "#E8E7FF",
+      "onPrimary": "#FFFFFF",
+      "secondary": "#FF6A2B",
+      "accentGold": "#FFC53D",
+      "onAccentGold": "#0B1020",
+      "success": "#16A34A",
+      "successText": "#0F7B3D",
+      "danger": "#DC2626",
+      "warning": "#F59E0B",
+      "ink": "#0B1020",
+      "slate": "#4A5468",
+      "steel": "#8A93A6",
+      "mist": "#E6E9F0",
+      "cloud": "#F5F7FB",
+      "surface": "#FFFFFF",
+      "overlayScrim": "#0B102066"
+    },
+    "dark": {
+      "primary": "#7C74FF",
+      "primaryDark": "#5D55E8",
+      "primaryLight": "#262A4D",
+      "onPrimary": "#0B1020",
+      "secondary": "#FF8A55",
+      "accentGold": "#FFD166",
+      "onAccentGold": "#0B1020",
+      "success": "#34D399",
+      "successText": "#6EE7B7",
+      "danger": "#F87171",
+      "warning": "#FBBF24",
+      "ink": "#F2F4FA",
+      "slate": "#A8B0C4",
+      "steel": "#6B7490",
+      "mist": "#2A3350",
+      "cloud": "#0B1020",
+      "surface": "#151C33",
+      "surfaceAlt": "#1E2745",
+      "overlayScrim": "#00000099"
+    },
+    "semantic": {
+      "streakGradient": ["#FF6A2B", "#FFB020"],
+      "coin": "#FFC53D",
+      "locked": "#8A93A6",
+      "info": "#0EA5E9"
+    }
+  },
+  "levels": [
+    { "id": "rookie", "name": "Rookie", "minXp": 0, "color": "#8A93A6" },
+    { "id": "driver", "name": "Driver", "minXp": 1000, "color": "#2C2BE8" },
+    { "id": "racer", "name": "Racer", "minXp": 3000, "color": "#00A3FF" },
+    { "id": "champion", "name": "Champion", "minXp": 8000, "color": "#FFB020" },
+    { "id": "legend", "name": "Legend", "minXp": 20000, "color": "#FF3D8B" }
+  ],
+  "subjects": [
+    { "id": "maths", "labelEn": "Maths", "labelTe": "గణితం", "icon": "calculate", "color": "#2C2BE8" },
+    { "id": "science", "labelEn": "Science", "labelTe": "సైన్స్", "icon": "science", "color": "#16A34A" },
+    { "id": "social", "labelEn": "Social", "labelTe": "సాంఘిక", "icon": "public", "color": "#FF8A00" },
+    { "id": "english", "labelEn": "English", "labelTe": "ఇంగ్లీష్", "icon": "abc", "color": "#A855F7" },
+    { "id": "telugu", "labelEn": "Telugu", "labelTe": "తెలుగు", "icon": "translate", "color": "#FF3D8B" },
+    { "id": "reasoning", "labelEn": "Reasoning", "labelTe": "తార్కికత", "icon": "psychology", "color": "#0EA5E9" }
+  ],
+  "typography": {
+    "families": {
+      "display": { "name": "BalooTammudu2", "weights": [700, 800], "fallback": "NotoSansTelugu" },
+      "body": { "name": "Inter", "weights": [400, 500, 600], "fallbackForTelugu": "NotoSansTelugu", "weightsTe": [400, 600] }
+    },
+    "scale": {
+      "display": { "size": 40, "height": 1.15, "weight": 800, "letterSpacing": -0.5 },
+      "h1":      { "size": 28, "height": 1.25, "weight": 700, "letterSpacing": -0.2 },
+      "h2":      { "size": 22, "height": 1.30, "weight": 700 },
+      "h3":      { "size": 18, "height": 1.35, "weight": 600 },
+      "body":    { "size": 15, "height": 1.45, "weight": 400 },
+      "bodyTe":  { "size": 16, "height": 1.60, "weight": 400 },
+      "bodyStrong": { "size": 15, "height": 1.45, "weight": 600 },
+      "caption": { "size": 12, "height": 1.40, "weight": 500 },
+      "button":  { "size": 16, "height": 1.20, "weight": 700 },
+      "numeric": { "size": 20, "height": 1.10, "weight": 700, "features": ["tabularFigures"] }
+    }
+  },
+  "spacing": { "xxs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 20, "xl": 24, "xxl": 32, "xxxl": 40, "huge": 48 },
+  "radius": { "xs": 8, "sm": 12, "md": 14, "lg": 20, "xl": 28, "pill": 999 },
+  "sizing": {
+    "buttonPrimaryHeight": 52,
+    "buttonSecondaryHeight": 44,
+    "minTapTarget": 48,
+    "bottomNavHeight": 64,
+    "maxContentWidth": 560,
+    "screenPadding": 16,
+    "iconSm": 18,
+    "iconMd": 24,
+    "iconLg": 32,
+    "avatarSm": 32,
+    "avatarMd": 48,
+    "avatarLg": 80,
+    "strokeIcon": 2
+  },
+  "elevation": {
+    "card": 0,
+    "sheet": 8,
+    "dialog": 16,
+    "borderWidth": 1
+  },
+  "motion": {
+    "duration": { "instant": 120, "fast": 200, "normal": 280, "reward": 400, "celebrate": 1800, "levelUp": 2400 },
+    "curve": {
+      "standard": "easeOutCubic",
+      "enter": "easeOut",
+      "exit": "easeIn",
+      "spring": "spring(stiffness: 220, damping: 18)"
+    },
+    "reduceMotionFallbackMs": 120
+  },
+  "sound": {
+    "enabledByDefault": true,
+    "respectSilentMode": true,
+    "maxFileKb": 45,
+    "lufs": -14
+  },
+  "gameplay": {
+    "lapComponentsRequired": 3,
+    "dailyTaskCount": 3,
+    "quizQuestions": 15,
+    "pitStops": [5, 10],
+    "segmentPoints": { "easy": 10, "medium": 20, "hard": 40 },
+    "perfectBonusXp": 50,
+    "perfectBonusCoins": 20,
+    "lifelines": { "free": 2, "premium": 3 },
+    "timerSeconds": { "class6": 45, "class7": 45, "class8": 35, "class9": 35, "class10": 30 },
+    "lapBonusXp": 25,
+    "lapBonusCoins": 25,
+    "taskXp": 10,
+    "taskCoins": 5,
+    "parentConfirmBonusXp": 5,
+    "gameXp": 15,
+    "gameCoins": 10,
+    "streakBonusXpPerDay": 5,
+    "streakBonusMaxDays": 7,
+    "pitStopPassPrice": 150,
+    "pitStopPassMaxHold": 2,
+    "extraLifelinePrice": 60,
+    "dayBoundaryHourIST": 4,
+    "quietHours": { "start": "21:30", "end": "07:00" },
+    "maxChildPushesPerDay": 2
+  },
+  "brand": {
+    "name": "MindRace",
+    "taglineEn": "Learn daily. Race your mind. Win big.",
+    "taglineTe": "రోజూ నేర్చుకో. మనసుతో పోటీపడు. పెద్దగా గెలుచుకో.",
+    "mascot": { "name": "Puli", "species": "tiger cub", "meaning": "tiger (Telugu)" }
+  }
+}

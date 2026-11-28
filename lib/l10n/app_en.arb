@@ -1,0 +1,716 @@
+{
+  "@@locale": "en",
+  "actionBack": "Back",
+  "actionCancel": "Cancel",
+  "actionRetry": "Try again",
+  "actionSave": "Save",
+  "addChildAction": "Start racing",
+  "addChildPrivacyNote": "We never ask for your child's real name, photo, phone or location.",
+  "addChildSubtitle": "Four things only. A nickname is safer than a real name.",
+  "addChildTitle": "Add your child",
+  "adultCheckPrivacyNote": "We store only your year of birth, not your date of birth.",
+  "adultCheckSubtitle": "MindRace is set up by an adult. This takes 20 seconds and is asked only once.",
+  "adultCheckTitle": "A quick adult check",
+  "audienceGotIt": "Got it",
+  "audienceParent": "I'm a parent or guardian (18+)",
+  "audienceParentSub": "Set up your child's account",
+  "audienceStudent": "I'm a student",
+  "audienceStudentHelp": "MindRace is set up by a parent. Show them this phone, or ask them to install MindRace and create your racer profile.",
+  "audienceStudentSub": "Ask your parent to set it up",
+  "audienceTitle": "Who is using this phone?",
+  "avatarLabel": "Pick your racer",
+  "awardXpCoins": "+{xp} XP · +{coins} coins",
+  "@awardXpCoins": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeTitleFirstLap": "First lap",
+  "badgeTitleGame10": "10 games",
+  "badgeTitleLap30": "30 laps",
+  "badgeTitleLap7": "7 laps",
+  "badgeTitleQuiz10": "10 ladders",
+  "badgeTitleQuiz50": "50 ladders",
+  "badgeTitleStreak3": "3-day streak",
+  "badgeTitleStreak30": "30-day streak",
+  "badgeTitleStreak7": "7-day streak",
+  "badgeTitleXp1000": "Driver",
+  "badgeTitleXp5000": "Champion",
+  "birthYearHint": "e.g. 1988",
+  "birthYearLabel": "Year of birth",
+  "childLimitReached": "You already have 3 children on this account.",
+  "classLabel": "Class",
+  "classValue": "Class {classLevel}",
+  "@classValue": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "coachFresh": "Your first lap is waiting. Finish all three parts to start your streak.",
+  "coachLapDone": "Lap complete! The next lap opens at 4:00 am.",
+  "coachStreakWaiting": "Your {days}-day streak is on the line today.",
+  "@coachStreakWaiting": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeft": "{count} tasks left — about 3 minutes.",
+  "@coachTasksLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTasksLeftOne": "1 task left — about 2 minutes.",
+  "confirmPasswordLabel": "Confirm password",
+  "consentAccept": "I agree and continue",
+  "consentChoicesTitle": "Your choices",
+  "consentCoreLabel": "I am the parent or guardian, 18 or older, and I agree to the points above.",
+  "consentCrashLabel": "Send anonymous crash reports to help fix bugs (optional)",
+  "consentDataBody": "Your child's nickname, class, medium, avatar, answers, XP, coins and streak — plus your email for receipts and support.",
+  "consentDataTitle": "What we collect",
+  "consentIntro": "MindRace is for students aged 10-16. Under India's DPDP Act, a parent or guardian must agree before we store anything about your child. Please read this once.",
+  "consentLeaderboardLabel": "Show my child's racer nickname on class leaderboards (optional)",
+  "consentMustAgree": "Please tick the first box to continue.",
+  "consentNotCollectBody": "No photos, contacts, location, microphone, camera or advertising ID. No ads are shown to your child.",
+  "consentNotCollectTitle": "What we never collect",
+  "consentNotificationsLabel": "Send daily reminders and a weekly report (optional)",
+  "consentOfficer": "Grievance officer",
+  "consentPurposeBody": "To run the daily lap, show progress, send the reminders you chose, and fix bugs. Nothing else.",
+  "consentPurposeTitle": "Why we collect it",
+  "consentRetentionBody": "While your account is active. If you delete your account, your child's data is erased within 30 days.",
+  "consentRetentionTitle": "How long we keep it",
+  "consentRightsBody": "You can see, correct, export or delete your data, and withdraw consent, from Settings → Privacy.",
+  "consentRightsTitle": "Your rights",
+  "consentTitle": "Before we start",
+  "consentWhoBody": "Only you. Other students see a racer nickname (only if you allow it) — never a real name or photo.",
+  "consentWhoTitle": "Who can see it",
+  "continueAction": "Continue",
+  "createAccountAction": "Create account",
+  "emailHint": "you@example.com",
+  "emailLabel": "Email",
+  "errBirthYearInvalid": "Enter a valid year, e.g. 1988.",
+  "errEmailInUse": "This email already has an account. Please sign in.",
+  "errGeneric": "Something went wrong. Please try again.",
+  "errInvalidCredentials": "Email or password is incorrect.",
+  "errInvalidEmail": "That email doesn't look right.",
+  "errNetwork": "No internet connection. Check your network and try again.",
+  "errNicknameBlocked": "Please choose a different nickname.",
+  "errNicknameChars": "Use letters, numbers, spaces, . _ - only.",
+  "errNicknameLength": "2 to 16 characters.",
+  "errPasswordMismatch": "Passwords don't match.",
+  "errPermissionDenied": "We couldn't save that. Please sign in again.",
+  "errPinLength": "Enter a 4-digit PIN.",
+  "errPinMismatch": "PINs don't match.",
+  "errRequired": "This field is required.",
+  "errRouteNotFound": "This screen doesn't exist (yet).",
+  "errTooManyRequests": "Too many attempts. Please wait a minute.",
+  "errUnderage": "You must be 18 or older to create an account for a child.",
+  "errUserDisabled": "This account is disabled. Contact support.",
+  "errWeakPassword": "At least 8 characters with a letter and a number.",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordTitle": "Reset password",
+  "fullNameHint": "Your name",
+  "fullNameLabel": "Full name",
+  "gameCorrect": "Correct!",
+  "gameDone": "Done",
+  "gameKeepGoing": "Keep going",
+  "gameLevel": "Level {n}",
+  "@gameLevel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameMemorySubtitle": "6 pairs · 90 seconds",
+  "gameMemoryTitle": "Memory Match",
+  "gamePairsFound": "{found} of {total} pairs",
+  "@gamePairsFound": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePlayAgain": "Play again",
+  "gamePracticeOnly": "Today's points are done — this is practice",
+  "gameQuickMathsSubtitle": "60-second sprint",
+  "gameQuickMathsTitle": "Quick Maths",
+  "gameRestart": "Start over",
+  "gameResultTitle": "Session done",
+  "gameScoreLabel": "Score {score}",
+  "@gameScoreLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSequenceSubtitle": "Repeat the pattern · 4 pads",
+  "gameSequenceTitle": "Sequence",
+  "gameSessionsLeft": "{n} paid sessions left today",
+  "@gameSessionsLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameStart": "Play",
+  "gameTapToFlip": "Tap a card to start",
+  "gameTimeLeft": "{seconds}s",
+  "@gameTimeLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "gameWatchPattern": "Watch the pattern…",
+  "gameWrong": "Not that one",
+  "gameYourTurn": "Your turn",
+  "gamesTitle": "Play",
+  "gateLocked": "Too many tries. Please wait a minute.",
+  "gateSubtitle": "Enter your 4-digit PIN to continue.",
+  "gateTitle": "Parent check",
+  "gateUnlock": "Unlock",
+  "gateWrong": "Wrong PIN. {count} tries left.",
+  "@gateWrong": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "haveAccountSignIn": "Already have an account? Sign in",
+  "how1Body": "3 healthy tasks + a 15-question quiz + a brain game. About 10 minutes.",
+  "how1Title": "One lap a day",
+  "how2Body": "Finish a lap and your streak grows. XP takes you from Rookie to Legend.",
+  "how2Title": "Streaks and levels",
+  "how3Body": "Your own best is the real competition. Leaderboards are a bonus, not a judgement.",
+  "how3Title": "Race yourself first",
+  "howStart": "Let's go",
+  "howTitle": "How MindRace works",
+  "lapGame": "Brain game",
+  "lapQuiz": "15-question quiz",
+  "learnDeckSize": "{n} cards in your deck",
+  "@learnDeckSize": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNewToday": "{n} new cards today",
+  "@learnNewToday": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNoCards": "Nothing due today — come back tomorrow",
+  "learnPracticeLeft": "Practice XP left today: {xp}",
+  "@learnPracticeLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionBody": "{due} due · {fresh} new",
+  "@learnRevisionBody": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionTitle": "Today's revision",
+  "learnStartRevision": "Start revision",
+  "learnSubjectsTitle": "Your subjects",
+  "learnTechnique1Body": "Say the answer out loud before you flip the card. Saying it is what makes it stick.",
+  "learnTechnique1Title": "Say it out loud",
+  "learnTechnique2Body": "Three short sessions beat one long one. 10 minutes a day is enough.",
+  "learnTechnique2Title": "Little and often",
+  "learnTechnique3Body": "Come back tomorrow — the app schedules each card for the day you are about to forget it.",
+  "learnTechnique3Title": "Trust the spacing",
+  "learnTechniquesTitle": "Study techniques",
+  "learnTitle": "Learn",
+  "meBadges": "Badges",
+  "meBadgesCount": "{earned} of {total} earned",
+  "@meBadgesCount": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "meClassMedium": "Class {classLevel} · {medium}",
+  "@meClassMedium": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      },
+      "medium": {
+        "type": "String"
+      }
+    }
+  },
+  "meLevel": "Level",
+  "mePrivacy": "Privacy & data",
+  "mePrivacySubtitle": "See what we hold, contact the grievance officer",
+  "meRank": "Rank",
+  "meRankToNext": "{xp} XP to {next}",
+  "@meRankToNext": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "meRankTop": "Top rank — Legend. Nothing left to climb.",
+  "meSettings": "Settings",
+  "meSignOut": "Sign out",
+  "mediumBi": "Bilingual",
+  "mediumEn": "English",
+  "mediumLabel": "Medium",
+  "mediumTe": "తెలుగు",
+  "navLearn": "Learn",
+  "navMe": "Me",
+  "navPlay": "Play",
+  "navRace": "Race",
+  "navTrack": "Track",
+  "nicknameHint": "e.g. SpeedyPuli42",
+  "nicknameLabel": "Racer nickname",
+  "noAccountCreate": "New here? Create an account",
+  "passBought": "Pit Stop Pass bought",
+  "passBuy": "Buy a pass · 150 coins",
+  "passHeld": "{held} of 2 held",
+  "@passHeld": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "passNotEnough": "Not enough coins yet",
+  "passTitle": "Pit Stop Pass",
+  "passWhatItDoes": "Misses one day? A pass freezes your streak. You also get one free every 7-day streak.",
+  "passwordHint": "At least 8 characters",
+  "passwordLabel": "Password",
+  "phaseInProgress": "In progress",
+  "phaseLearnBody1": "Study techniques that actually work: Pomodoro, active recall, spaced repetition, mind maps.",
+  "phaseLearnBody2": "Subject-wise tips for your class, written in Telugu and English.",
+  "phaseLearnBody3": "Flashcards with automatic revision on day 1, 3 and 7 — the part that fixes forgetting.",
+  "phasePlayBody1": "Memory match for working memory.",
+  "phasePlayBody2": "Sequence memory for attention span.",
+  "phasePlayBody3": "Quick maths sprint for processing speed.",
+  "phaseRaceBody1": "A 15-question ladder with two pit stops, like a TV quiz show.",
+  "phaseRaceBody2": "Three lifelines: 50-50, skip and hint.",
+  "phaseRaceBody3": "Answers are checked on the server, so the score can never be faked.",
+  "pinConfirmLabel": "Confirm PIN",
+  "pinLabel": "Enter PIN",
+  "pinSubtitle": "This 4-digit PIN protects settings, purchases and privacy controls. Keep it away from your child.",
+  "pinTitle": "Set a parent PIN",
+  "privacyContactTitle": "Contact",
+  "privacyIntro": "This page tells you exactly what MindRace stores, in plain language. No fine print.",
+  "privacyTermsTitle": "Terms in short",
+  "privacyTitle": "Privacy & data",
+  "privacyVersionLabel": "Privacy version",
+  "privacyWhatWeHold": "What we store",
+  "quizBankError": "The question bank could not load.",
+  "quizContinue": "Continue",
+  "quizCorrectTitle": "Correct!",
+  "quizDone": "Done",
+  "quizDoneTodayBody": "You scored {score} points today. A new ladder opens at 4:00 am.",
+  "@quizDoneTodayBody": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDoneTodayTitle": "Today's ladder is done",
+  "quizExplanationLabel": "Why:",
+  "quizIntroBody": "15 questions in 3 levels, and 2 lifelines. One wrong answer ends the run — you keep every point you already earned.",
+  "quizIntroTitle": "Ready for today's ladder?",
+  "quizLifelineFifty": "50-50",
+  "quizLifelineHint": "Hint",
+  "quizLifelineSkip": "Skip",
+  "quizLostTitle": "Good run",
+  "quizPitStopBank": "Pit stop: take {points} points and stop",
+  "@quizPitStopBank": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizQuestionOf": "Question {current} of {total}",
+  "@quizQuestionOf": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCoins": "+{coins} coins",
+  "@quizResultCoins": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultCorrect": "{correct} of {total} correct",
+  "@quizResultCorrect": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultScore": "Score {score}",
+  "@quizResultScore": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizResultXp": "+{xp} XP today",
+  "@quizResultXp": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSecondsLeft": "{seconds}s",
+  "@quizSecondsLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSegmentLabel": "Level {n} of 3 · {xp} pts each",
+  "@quizSegmentLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSettling": "Saving your points…",
+  "quizStart": "Start the ladder",
+  "quizSyncWarning": "Some points could not be saved. Check your internet.",
+  "quizTimeoutTitle": "Time's up, racer",
+  "quizTitle": "Race",
+  "quizWonTitle": "You won the ladder!",
+  "quizWrongTitle": "Not this time",
+  "resetSent": "Password reset link sent to your email.",
+  "revisionAgain": "Again",
+  "revisionDoneBody": "Cards scheduled. Practice XP is capped at 40 a day.",
+  "revisionDoneTitle": "Revision done",
+  "revisionEasy": "Easy",
+  "revisionFinish": "Finish",
+  "revisionFlipHint": "Think, then flip",
+  "revisionGood": "Good",
+  "revisionProgress": "Card {current} of {total}",
+  "@revisionProgress": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionShowAnswer": "Show answer",
+  "savePinAction": "Save PIN",
+  "sendResetAction": "Send link",
+  "settingsAbout": "About",
+  "settingsAccount": "Account",
+  "settingsAppVersion": "App version",
+  "settingsBuild": "Build",
+  "settingsChangePin": "Change parent PIN",
+  "settingsConsentVersion": "Consent version",
+  "settingsFooter": "Made in Andhra Pradesh, for Indian students.",
+  "settingsLanguage": "Language",
+  "settingsPinChanged": "PIN updated.",
+  "settingsPrivacy": "Privacy & data",
+  "settingsSignOut": "Sign out",
+  "settingsSupport": "Support",
+  "settingsTitle": "Settings",
+  "signInAction": "Sign in",
+  "signInSubtitle": "Sign in with the parent account.",
+  "signInTitle": "Welcome back",
+  "signUpSubtitle": "One account for all your children. This is the parent account.",
+  "signUpTermsNote": "By continuing you agree to the Terms and the Privacy Policy shown in Settings.",
+  "signUpTitle": "Create your parent account",
+  "splashTagline": "Learn daily. Race your mind. Win big.",
+  "tasksAllDoneBody": "+25 XP lap bonus added. Your streak is safe for today.",
+  "tasksAllDoneTitle": "Lap complete!",
+  "tasksDone": "Done",
+  "tasksLoadFailed": "Today's tasks could not load.",
+  "tasksLoading": "Loading today's tasks…",
+  "tasksMarkDone": "I did it",
+  "tasksProgress": "{done}/{total} done",
+  "@tasksProgress": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksSubtitle": "Three small habits. Each one is worth 10 XP and 5 coins.",
+  "tasksTitle": "Today's tasks",
+  "trackGreeting": "Hi {name} 👋",
+  "@trackGreeting": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLapDoneCta": "Lap complete — see you tomorrow",
+  "trackLapTitle": "Today's lap",
+  "trackLockedSoon": "Unlocks in Phase {phase}",
+  "@trackLockedSoon": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "trackMaxLevel": "Top level reached — keep racing for personal bests.",
+  "trackOpenTasks": "Open today's tasks",
+  "trackStreakLabel": "{days}-day streak",
+  "@trackStreakLabel": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trackStreakZero": "Start your streak today",
+  "trackTasksDone": "{done}/{total} tasks done",
+  "@trackTasksDone": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWeekTitle": "Your week",
+  "trackXpEarnedToday": "+{xp} XP today",
+  "@trackXpEarnedToday": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "trackXpToNext": "{xp} XP to next level",
+  "@trackXpToNext": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeGetStarted": "Get started",
+  "welcomeHaveAccount": "I already have an account",
+  "welcomeParentNote": "MindRace is set up by a parent or guardian.",
+  "welcomeTitle": "Learn daily. Race your mind. Win big.",
+  "settingsDeleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Every child profile, all laps, points, coins, streaks, badges and study progress will be deleted, and you will be signed out for good.",
+  "deleteAccountKept": "We keep only the record that a parent gave consent (version and date), because the law requires us to prove it.",
+  "deleteAccountConfirm": "Delete everything",
+  "deleteAccountCancel": "Keep my account",
+  "deleteAccountWorking": "Deleting…",
+  "deleteAccountFailed": "Not everything was deleted. Check your connection and try again.",
+  "deleteAccountSignInAgain": "Please sign in again, then delete the account.",
+  "reportTitle": "This week",
+  "reportIntro": "The last seven days, for every racer. This is the habit, not a live location — nothing here says when or where.",
+  "reportActiveDays": "Active days",
+  "reportLapsDone": "Laps done",
+  "reportXp": "XP earned",
+  "reportQuizAccuracy": "Quiz accuracy",
+  "reportNoQuiz": "No ladder finished yet",
+  "reportGames": "Games played",
+  "reportCoins": "Coins earned",
+  "reportBestDay": "Best day",
+  "reportQuietWeek": "A quiet week. One lap today is enough to start again — the streak rebuilds from here.",
+  "reportEmpty": "No racers yet. Add a child to see their week here.",
+  "meReport": "This week",
+  "meReportSubtitle": "Seven days per child: laps, accuracy, XP",
+  "premiumTitle": "MindRace Premium",
+  "premiumSubtitle": "One subscription for the whole family. No ads, ever.",
+  "premiumComingSoon": "Premium is not on sale yet. Everything is free while we finish the Play Store setup, and nothing is charged today.",
+  "premiumMonthly": "Monthly",
+  "premiumYearly": "Yearly",
+  "premiumPricePerMonth": "{price} / month",
+  "premiumYearlySaving": "Save {percent}% vs monthly",
+  "premiumTrial": "{days} days free, then {price}. Cancel any time in Play Store → Subscriptions.",
+  "premiumBenefitsTitle": "What Premium adds",
+  "premiumColumnFree": "Free",
+  "premiumColumnPremium": "Premium",
+  "premiumBenefitChildren": "Racer profiles",
+  "premiumBenefitCards": "New cards a day",
+  "premiumBenefitReport": "Parent report",
+  "premiumReportBasic": "basic week",
+  "premiumReportFull": "full week",
+  "premiumActiveUntil": "Premium is active until {date}.",
+  "premiumActiveNoDate": "Premium is active on this account.",
+  "premiumRestore": "Restore purchase",
+  "premiumRestoreNone": "No purchase found on this account.",
+  "premiumSubscribe": "Continue in Google Play",
+  "premiumManage": "Manage or cancel in Play Store → Subscriptions. Your access lasts until the end of the paid period.",
+  "premiumPinNote": "Purchases sit behind your PIN. A child can never buy anything.",
+  "premiumNoCoinSales": "Coins are earned by studying. We never sell coins for money.",
+  "premiumStoreUnavailable": "Google Play billing is not available on this device.",
+  "premiumProductUnavailable": "This plan is not available right now. Please try again later.",
+  "premiumPurchaseFailed": "The purchase did not go through, and you have not been charged.",
+  "premiumPurchasePending": "Play is still confirming the payment. Premium turns on by itself when it does.",
+  "premiumSettingsSubtitle": "Plans, restore, cancel",
+  "premiumActiveBadge": "Premium",
+  "@premiumPricePerMonth": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@premiumYearlySaving": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@premiumTrial": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@premiumActiveUntil": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "childLimitPremiumHint": "One racer profile is free. Premium adds two more, and you can add them any time.",
+  "teacherTitle": "Class report",
+  "teacherDisabled": "The class report is not switched on. A teacher can only see a child's week after that child's parent gives explicit permission, and that consent flow is not built yet.",
+  "teacherIntro": "Read-only. Aliases only — no real names, no parent contact details, no messages.",
+  "teacherEmpty": "No racers in this class yet.",
+  "teacherClass": "Class {classLevel}",
+  "teacherWeekLine": "{activeDays} active days · {laps} laps",
+  "@teacherClass": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "@teacherWeekLine": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "activeDays": {
+        "type": "int"
+      },
+      "laps": {
+        "type": "int"
+      }
+    }
+  }
+}

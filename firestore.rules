@@ -1,0 +1,384 @@
+rules_version = '2';
+
+// =============================================================================
+// MindRace — Firestore security rules (Phase 1)
+//
+// Model: a parent account owns everything. Children are sub-collections of the
+// parent, so authorising a child never costs an extra document read.
+//
+// Phase 1 enforces:
+//   * parents can only touch their own tree
+//   * a child can never be created with XP/coins/level already set (anti-cheat)
+//   * consent records are append-only (create only, never update/delete)
+//   * everything not explicitly opened is denied
+//
+// Phase 2 adds (no Cloud Functions yet — the rewards maths runs in a client
+// Firestore transaction, so these rules are the referee):
+//   * laps/{childId}_{dateKey}   — the day's read model; forward-only writes
+//   * pointEvents/{eventId}      — append-only ledger, amounts must match the
+//                                  earn table, ids are deterministic
+//   * child counters may only grow, and only by one lap's worth per write
+// Phase 3/4 add quiz/game rules. Phase 7 moves awarding to Functions and flips
+// laps/pointEvents to `allow write: if false`, plus App Check enforcement and
+// rules unit tests under test/rules/.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------ helpers
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function hasOnlyChanged(allowed) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+
+    function isInt(v) {
+      return v is int;
+    }
+
+    function oneOf(v, list) {
+      return v in list;
+    }
+
+    // Does this child document live under the caller's own account?
+    // Costs one document access per evaluation (exists()), well under the
+    // 10-access limit per rules evaluation.
+    function isMyChild(childId) {
+      return exists(
+        /databases/$(database)/documents/parents/$(request.auth.uid)/children/$(childId)
+      );
+    }
+
+    // The earn table as code (docs/00-product-spec.md §7.1, mirrored by
+    // LapAward in lib/features/lap/domain/lap_engine.dart). A modified APK can
+    // pick *when* to claim an award, but never *how much* it is worth.
+    function awardIsFromEarnTable(d) {
+      return (d.kind == 'task' && d.xp == 10 && d.coins == 5)
+        || (d.kind == 'lap_bonus' && d.xp == 25 && d.coins == 25)
+        || (d.kind == 'streak_bonus' && d.coins == 0
+            && d.xp >= 5 && d.xp <= 35 && d.xp % 5 == 0)
+        // Phase 3 quiz: 10 / 20 / 40 XP by segment, 2 coins per correct answer
+        || (d.kind == 'quiz_answer' && d.coins == 2
+            && (d.xp == 10 || d.xp == 20 || d.xp == 40))
+        || (d.kind == 'quiz_finish' && d.xp == 10 && d.coins == 15)
+        || (d.kind == 'quiz_perfect' && d.xp == 50 && d.coins == 20)
+        // Phase 4 games: 15 XP / 10 coins, at most two paid kinds a day
+        || (d.kind == 'game_played' && d.xp == 15 && d.coins == 10)
+        // Phase 5 practice: 25% of a task (2 XP), never coins
+        || (d.kind == 'practice' && d.xp == 2 && d.coins == 0)
+        // Phase 6 coin sink: a Pit Stop Pass costs exactly 150 coins
+        || (d.kind == 'pass_purchase' && d.xp == 0 && d.coins == -150);
+    }
+
+    // ------------------------------------------------------------ parent account
+    match /parents/{uid} {
+      allow read: if isSelf(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && isInt(request.resource.data.birthYear)
+        && request.resource.data.birthYear >= 1900
+        // 18+ check computed against server time, so it never goes stale.
+        && request.time.year() - request.resource.data.birthYear >= 18
+        && request.resource.data.childIds is list
+        && request.resource.data.childIds.size() <= 3
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll([
+             'uid', 'email', 'displayName', 'birthYear', 'childIds', 'createdAt'
+           ]);
+
+      // Phase 1 has no Cloud Functions yet, so the client writes its own consent
+      // + onboarding flags. Phase 7 narrows this to a callable function.
+      allow update: if isSelf(uid)
+        && hasOnlyChanged([
+             'displayName', 'birthYear', 'adultVerifiedAt', 'adultVerificationMethod',
+             'consentVersion', 'consentAt', 'consentId', 'pinSet',
+             'childIds', 'activeChildId', 'settings', 'updatedAt'
+           ])
+        && request.resource.data.childIds.size() <= 3
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email;
+
+      // Account deletion (Phase 9, DPDP right to erasure). The client deletes the
+      // subtree first and the Auth user last; see features/profile/data/
+      // account_deletion.dart.
+      allow delete: if isSelf(uid);
+
+      // ------------------------------------------------------------- child profile
+      match /children/{childId} {
+        allow read: if isSelf(uid);
+
+        allow create: if isSelf(uid)
+          && request.resource.data.parentUid == uid
+          && request.resource.data.nickname is string
+          && request.resource.data.nickname.size() >= 2
+          && request.resource.data.nickname.size() <= 16
+          && oneOf(request.resource.data.medium, ['te', 'en', 'bi'])
+          && isInt(request.resource.data.classLevel)
+          && request.resource.data.classLevel >= 6
+          && request.resource.data.classLevel <= 10
+          // A brand-new racer starts at zero. The client can never mint progress.
+          && request.resource.data.xp == 0
+          && request.resource.data.coins == 0
+          && request.resource.data.level == 1
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasAll([
+               'parentUid', 'nickname', 'classLevel', 'medium', 'avatarId',
+               'xp', 'coins', 'level', 'createdAt'
+             ]);
+
+        // Phase 2: the child's own app writes its counters inside the same
+        // transaction that writes the lap and the ledger line (there are no
+        // Cloud Functions on the free plan yet). So the counters are opened —
+        // but bounded, which is what stops "I have a million XP":
+        //   * xp / coins may never go down (they are lifetime totals)
+        //   * one transaction at most moves one award's worth of XP (max 70:
+        //     task 10 + lap 25 + streak 35) and coins (max 40: quiz finish 15
+        //     + perfect 20) = AppConfig.maxXpPerLapWrite /
+        //     maxCoinsPerAwardWrite
+        //   * the streak may only grow by one day per write
+        // Phase 7 removes xp/coins/streak/level/stats from this list and awards
+        // them from a callable function instead.
+        allow update: if isSelf(uid)
+          && hasOnlyChanged([
+               'nickname', 'avatarId', 'medium', 'reminderTime', 'updatedAt',
+               'xp', 'coins', 'level', 'streak', 'stats', 'lastActiveDateKey'
+             ])
+          && request.resource.data.parentUid == resource.data.parentUid
+          && request.resource.data.xp >= resource.data.xp
+          && request.resource.data.xp <= resource.data.xp + 70
+          // coins may BURN only through the Pit Stop Pass: exactly 150, and
+          // only when a pass is added (never more than 2 held)
+          && (request.resource.data.coins >= resource.data.coins
+              || (request.resource.data.coins == resource.data.coins - 150
+                  && request.resource.data.streak.passes
+                       == resource.data.streak.passes + 1
+                  && resource.data.streak.passes < 2))
+          && request.resource.data.coins <= resource.data.coins + 40
+          && request.resource.data.streak.passes <= 2
+          && request.resource.data.streak.current <= resource.data.streak.current + 1
+          && request.resource.data.streak.longest <= resource.data.streak.longest + 1;
+
+        allow delete: if isSelf(uid);
+      }
+    }
+
+    // ------------------------------------------------- spaced repetition (SRS)
+    // parents/{uid}/children/{childId}/srs/{cardId} — Phase 5.
+    // One document per card the child has actually studied. No money here, so
+    // the bounds are about shape, not about anti-minting: reps only ever grow
+    // by one, the ease factor stays inside SM-2's range, and an interval can
+    // never exceed 120 days.
+    match /parents/{uid}/children/{childId}/srs/{cardId} {
+      allow read: if isSelf(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.cardId == cardId
+        && request.resource.data.reps == 1
+        && request.resource.data.lapses is int
+        && request.resource.data.lapses <= 1
+        && request.resource.data.ease >= 1.3
+        && request.resource.data.ease <= 2.8
+        && request.resource.data.intervalDays >= 1
+        && request.resource.data.intervalDays <= 120
+        && request.resource.data.dueDateKey is string
+        && request.resource.data.dueDateKey.size() == 8;
+
+      allow update: if isSelf(uid)
+        && request.resource.data.cardId == resource.data.cardId
+        && request.resource.data.reps == resource.data.reps + 1
+        && request.resource.data.lapses >= resource.data.lapses
+        && request.resource.data.ease >= 1.3
+        && request.resource.data.ease <= 2.8
+        && request.resource.data.intervalDays >= 1
+        && request.resource.data.intervalDays <= 120
+        && request.resource.data.dueDateKey is string
+        && request.resource.data.dueDateKey.size() == 8;
+
+      allow delete: if isSelf(uid);
+    }
+
+    // --------------------------------------------------------- consent (DPDP)
+    // Append-only audit trail. Withdrawal writes a NEW document; the original is
+    // never mutated, so we can always prove what was agreed to and when.
+    match /consents/{consentId} {
+      allow read: if signedIn() && resource.data.parentUid == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.accepted.core == true
+        && request.resource.data.withdrawnAt == null
+        && request.resource.data.noticeLanguage in ['te', 'en']
+        && request.resource.data.acceptedAt == request.time
+        && request.resource.data.keys().hasAll([
+             'parentUid', 'consentVersion', 'noticeLanguage', 'accepted',
+             'method', 'acceptedAt', 'withdrawnAt', 'appVersion'
+           ]);
+
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------ laps
+    // laps/{childId}_{dateKey} — one document per child per lap day.
+    //
+    // The client may only move a lap FORWARD: add task ids from the day's list,
+    // then flip it to complete. It can never remove a task, never rewrite the
+    // date, never jump the counters past what one day can earn.
+    match /laps/{lapId} {
+      // `resource == null` covers the first read of a day, before the document
+      // exists: the home screen listens to the path, not to a query.
+      allow read: if signedIn()
+        && (resource == null || resource.data.parentUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.childId is string
+        && request.resource.data.dateKey is string
+        && isMyChild(request.resource.data.childId)
+        && lapId == request.resource.data.childId + '_' + request.resource.data.dateKey
+        && request.resource.data.lapId == lapId
+        && request.resource.data.tasks.ids is list
+        // AppConfig.dailyTaskCount == 3
+        && request.resource.data.tasks.ids.size() == 3
+        && request.resource.data.tasks.completedIds.size() == 0
+        && request.resource.data.status == 'open'
+        && request.resource.data.bonusAwarded == false
+        && request.resource.data.xpEarned == 0
+        && request.resource.data.coinsEarned == 0
+        && request.resource.data.quiz.settled == false
+        && request.resource.data.quiz.score == 0
+        && request.resource.data.practiceXp == 0
+        && request.resource.data.game.sessions == 0
+        && request.resource.data.game.paidKinds.size() == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll([
+             'lapId', 'parentUid', 'childId', 'dateKey', 'tasks', 'quiz', 'game',
+             'status', 'bonusAwarded', 'xpEarned', 'coinsEarned', 'createdAt'
+           ]);
+
+      allow update: if signedIn()
+        && resource.data.parentUid == request.auth.uid
+        && request.resource.data.parentUid == resource.data.parentUid
+        && request.resource.data.childId == resource.data.childId
+        && request.resource.data.dateKey == resource.data.dateKey
+        && request.resource.data.lapId == resource.data.lapId
+        && hasOnlyChanged([
+             'tasks', 'quiz', 'game', 'status', 'bonusAwarded',
+             'xpEarned', 'coinsEarned', 'practiceXp', 'completedAt', 'updatedAt'
+           ])
+        // the day's task list is fixed at creation
+        && request.resource.data.tasks.ids == resource.data.tasks.ids
+        // one tick per write, additions only, never a task that is not in the day
+        && request.resource.data.tasks.completedIds.size()
+             <= resource.data.tasks.completedIds.size() + 1
+        && request.resource.data.tasks.completedIds.hasAll(resource.data.tasks.completedIds)
+        && request.resource.data.tasks.completedIds.hasOnly(resource.data.tasks.ids)
+        // One write may add at most one award (70 XP / 40 coins) …
+        && request.resource.data.xpEarned <= resource.data.xpEarned + 70
+        && request.resource.data.coinsEarned <= resource.data.coinsEarned + 40
+        // … and a whole day is capped: tasks 90 + quiz 410 + games 30 +
+        // practice 40 XP, 40 + 65 + 20 coins (AppConfig.maxXpPerDayLap /
+        // maxCoinsPerDayLap).
+        && request.resource.data.xpEarned <= 600
+        && request.resource.data.coinsEarned <= 130
+        // ---- Phase 3 quiz ladder: forward-only, one rewarded ladder a day
+        && request.resource.data.quiz.score <= resource.data.quiz.score + 40
+        && request.resource.data.quiz.score <= 600
+        && request.resource.data.quiz.correctCount
+             <= resource.data.quiz.correctCount + 1
+        && request.resource.data.quiz.correctCount <= 15
+        // nothing about the quiz may move once it is settled
+        && (resource.data.quiz.settled == false
+            || (request.resource.data.quiz.score == resource.data.quiz.score
+                && request.resource.data.quiz.correctCount
+                     == resource.data.quiz.correctCount
+                && request.resource.data.quiz.status == resource.data.quiz.status))
+        // settled can only flip once, and only when the ladder is finished
+        && (request.resource.data.quiz.settled == resource.data.quiz.settled
+            || (request.resource.data.quiz.settled == true
+                && request.resource.data.quiz.status == 'finished'))
+        // ---- Phase 5 practice: 2 XP per card, 40 XP a day
+        && request.resource.data.practiceXp
+             <= resource.data.practiceXp + 2
+        && request.resource.data.practiceXp <= 40
+        // ---- Phase 4 games: one more session per write, two paid kinds a day
+        && request.resource.data.game.sessions
+             <= resource.data.game.sessions + 1
+        && request.resource.data.game.sessions <= 12
+        && request.resource.data.game.paidKinds.size()
+             <= resource.data.game.paidKinds.size() + 1
+        && request.resource.data.game.paidKinds.size() <= 2
+        && request.resource.data.game.paidKinds.hasAll(
+             resource.data.game.paidKinds)
+        && request.resource.data.game.paidKinds.hasOnly(
+             ['memory', 'sequence', 'quick_maths'])
+        && request.resource.data.game.bestScore <= 600
+        // a lap is complete only when every task is done …
+        && (request.resource.data.status == 'open'
+            || request.resource.data.tasks.completedIds.size() == 3)
+        // … and the one-time bonus can only flip together with completion
+        && (request.resource.data.bonusAwarded == resource.data.bonusAwarded
+            || (request.resource.data.bonusAwarded == true
+                && request.resource.data.status == 'complete'));
+
+      // Erasure only: a parent may delete their own child's lap. Replays are
+      // still safe — LapEngine.payOnlyNew pays nothing for a line that already
+      // exists, and the day ceilings in this file bound what one date can earn.
+      allow delete: if signedIn() && resource.data.parentUid == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------- pointEvents
+    // Append-only rewards ledger. Deterministic id = idempotent: a retried write
+    // hits the existing document and `create` is rejected, so nothing is paid
+    // twice. Never updated, never deleted.
+    match /pointEvents/{eventId} {
+      allow read: if signedIn()
+        && (resource == null || resource.data.parentUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.childId is string
+        && request.resource.data.dateKey is string
+        && isMyChild(request.resource.data.childId)
+        && request.resource.data.kind in [
+             'task', 'lap_bonus', 'streak_bonus',
+             'quiz_answer', 'quiz_finish', 'quiz_perfect',
+             'game_played', 'practice', 'pass_purchase'
+           ]
+        && request.resource.data.refId is string
+        && request.resource.data.eventId == eventId
+        && eventId == request.resource.data.childId + '_'
+             + request.resource.data.dateKey + '_'
+             + request.resource.data.kind + '_'
+             + request.resource.data.refId
+        && request.resource.data.source == 'client_txn'
+        && request.resource.data.createdAt == request.time
+        && awardIsFromEarnTable(request.resource.data)
+        && request.resource.data.keys().hasAll([
+             'eventId', 'parentUid', 'childId', 'dateKey', 'kind', 'refId',
+             'xp', 'coins', 'source', 'createdAt'
+           ]);
+
+      // Never updated. Deletable only by the owning parent, and only as part of
+      // account/data deletion — the app's own flow never deletes a line.
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.parentUid == request.auth.uid;
+    }
+
+    // Everything else is closed until the phase that needs it opens it explicitly.
+    // (Rules are OR-ed, so this catch-all documents intent without blocking the
+    //  matches above.)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
