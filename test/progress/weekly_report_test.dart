@@ -36,25 +36,53 @@ void main() {
       });
 
   group('lastDays', () {
+    // Every instant is a **UTC** DateTime: `DateTime(2026, 11, 28)` is local to
+    // whatever machine runs the suite, and `LapDay` correctly reads an instant
+    // as "UTC + 5:30, minus the 04:00 boundary". A local literal therefore means
+    // 18:30 IST in IST and 11:30 IST on a UTC machine — same test, two answers.
+    //
+    // 2026-11-28 04:00 IST == 2026-11-27T22:30Z, so these two are the same lap
+    // day on the boundary's two sides.
+
     test('returns seven keys, oldest first, ending today', () {
-      final List<String> keys = WeeklyReport.lastDays(DateTime(2026, 11, 28));
+      final List<String> keys =
+          WeeklyReport.lastDays(DateTime.utc(2026, 11, 28, 4));
       expect(keys, hasLength(7));
       expect(keys.last, '20261128');
       expect(keys.first, '20261122');
       expect(keys, isNot(contains('20261130')));
     });
 
+    test('before 04:00 IST the week still ends on the previous lap day', () {
+      // 03:59:59 IST on the 28th is still the 27th's lap.
+      final List<String> keys =
+          WeeklyReport.lastDays(DateTime.utc(2026, 11, 27, 22, 29, 59));
+      expect(keys.last, '20261127');
+      expect(keys.first, '20261121');
+    });
+
     test('crosses a month boundary backwards', () {
-      final List<String> keys = WeeklyReport.lastDays(DateTime(2026, 12, 2));
+      final List<String> keys =
+          WeeklyReport.lastDays(DateTime.utc(2026, 12, 2, 4));
       expect(keys.first, '20261126');
       expect(keys, contains('20261130'));
       expect(keys.last, '20261202');
     });
 
     test('crosses a year boundary backwards', () {
-      final List<String> keys = WeeklyReport.lastDays(DateTime(2027, 1, 2));
+      final List<String> keys =
+          WeeklyReport.lastDays(DateTime.utc(2027, 1, 2, 4));
       expect(keys.first, '20261227');
       expect(keys.last, '20270102');
+    });
+
+    test('the window is calendar arithmetic, not offset arithmetic', () {
+      // A device in UTC-8 asks at 20:00 on the 27th local, which is 12:00 IST on
+      // the 28th: the answer is IST's lap day, the same as any other device.
+      final List<String> keys =
+          WeeklyReport.lastDays(DateTime.utc(2026, 11, 28, 6, 30));
+      expect(keys.last, '20261128');
+      expect(keys, hasLength(7));
     });
   });
 

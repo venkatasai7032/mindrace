@@ -303,7 +303,7 @@ assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 reviewed + 100 draft questions, Telugu + English
 assets/content/flashcards.json # 24 study cards, Telugu + English
 assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
-test/                          # 35 test files, 287 cases
+test/                          # 35 test files, 290 cases
 test/rules/                    # 25 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
 tool/build_content.py          # content validator + manifest writer

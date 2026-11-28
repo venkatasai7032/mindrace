@@ -54,7 +54,7 @@ Quick check that nothing is broken before you touch Firebase:
 
 ```powershell
 flutter pub get
-flutter test          # 287 tests, all green
+flutter test          # 290 tests, all green
 python tool\check_project.py   # needs Python 3; "All static checks passed"
 ```
 

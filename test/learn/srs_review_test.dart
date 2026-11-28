@@ -11,9 +11,14 @@ void main() {
       final SrsReview state = _fresh();
 
       expect(state.isNew, isTrue);
+      // `isDue(todayKey)` = "due on or before that day". A card that has never
+      // been studied is due *today* and overdue tomorrow — but on the 27th it
+      // is not due yet. (This assertion used to say `isTrue` for '20261127',
+      // which contradicted both `SrsReview.fresh` and the queue in
+      // `study_queue.dart`. No clock involved: three date keys, no DateTime.)
       expect(state.isDue(_today), isTrue);
-      expect(state.isDue('20261127'), isTrue);
-      expect(state.isDue('20261129'), isFalse);
+      expect(state.isDue('20261129'), isTrue);
+      expect(state.isDue('20261127'), isFalse);
       expect(state.intervalDays, 0);
       expect(state.reps, 0);
       expect(state.lapses, 0);

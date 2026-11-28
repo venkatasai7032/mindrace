@@ -125,11 +125,13 @@ class WeeklyReport {
   int get chartMax => days.fold<int>(1, (int max, ReportDay d) => d.xp > max ? d.xp : max);
 
   /// The `dateKey`s for the [count] days ending today (inclusive), oldest first.
-  static List<String> lastDays(DateTime now, {int count = 7}) {
-    final DateTime clock = LapDay.lapClock(now);
-    return <String>[
-      for (int i = count - 1; i >= 0; i--)
-        LapDay.keyOfDate(DateTime(clock.year, clock.month, clock.day - i)),
-    ];
-  }
+  ///
+  /// Day arithmetic goes through [LapDay] on purpose. With a **local**
+  /// `DateTime(year, month, day)` the result follows the *device's* calendar, so
+  /// a phone set to, say, UTC−8 gets yesterday's keys — and `day - i` also
+  /// re-implements month rollover by hand (`day 2 - 6` = the 28th of the
+  /// previous month is not what a builder means). [LapDay.addDays] is the one
+  /// implementation the rest of the app already trusts.
+  static List<String> lastDays(DateTime now, {int count = 7}) =>
+      LapDay.windowEndingAt(LapDay.keyFor(now), count);
 }

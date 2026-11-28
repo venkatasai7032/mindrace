@@ -1,3 +1,5 @@
+import '../../lap/domain/lap_day.dart';
+
 /// How the child rated a card after seeing the answer.
 enum SrsRating {
   again,
@@ -128,15 +130,14 @@ class SrsScheduler {
     );
   }
 
-  /// `yyyyMMdd` + n days → `yyyyMMdd`, without depending on the device locale.
-  static String addDays(String dateKey, int days) {
-    final DateTime base = DateTime.tryParse(
-          '${dateKey.substring(0, 4)}-${dateKey.substring(4, 6)}-${dateKey.substring(6, 8)}',
-        ) ??
-        DateTime.utc(2026, 1, 1);
-    final DateTime next = base.add(Duration(days: days));
-    final String month = next.month.toString().padLeft(2, '0');
-    final String day = next.day.toString().padLeft(2, '0');
-    return '${next.year}$month$day';
-  }
+  /// `yyyyMMdd` + n days → `yyyyMMdd`.
+  ///
+  /// Delegates to [LapDay], which does the maths in UTC. This used to parse the
+  /// key into a **local** `DateTime` and add a `Duration`: on a device with
+  /// daylight saving (or any negative-of-IST offset) that shifts the date for
+  /// part of the year, so a card scheduled "tomorrow" could come back today or
+  /// be skipped. SRS is the one feature where a one-day error is invisible and
+  /// compounds, so it shares the lap engine's calendar instead of its own.
+  static String addDays(String dateKey, int days) =>
+      LapDay.addDays(dateKey, days);
 }

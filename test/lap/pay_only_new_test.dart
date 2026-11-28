@@ -67,6 +67,12 @@ void main() {
     test('pays nothing when both lines already exist', () {
       // A deleted lap replayed: the engine added 35/30 again, but both ledger
       // ids are already there, so the counters must come back down.
+      //
+      // The ids are built with `eventId()`, never typed by hand. The ledger id
+      // is `childId_dateKey_kind_refId` (firestore.rules rebuilds and compares
+      // the same string), and the lap-bonus line ends in `_lap`, not in the
+      // literal `lap_bonus` — a hand-written id that looks right silently
+      // becomes a *different* document, which is how this test first failed.
       final LapState before = lap().copyWith(xpEarned: 35, coinsEarned: 30);
       final ChildProgress childBefore = child(xp: 135, coins: 40);
 
@@ -74,12 +80,19 @@ void main() {
         lap: before,
         child: childBefore,
         awards: taskAndBonus,
-        existingEventIds: const <String>{
-          'c1_2026-11-28_task_t1',
-          'c1_2026-11-28_lap_bonus',
+        existingEventIds: <String>{
+          for (final LapAward award in taskAndBonus)
+            award.eventId(childId, dateKey),
         },
         childId: childId,
         dateKey: dateKey,
+      );
+
+      // Guards the whole class of bug: the ids really are the two distinct
+      // documents the engine would write.
+      expect(
+        taskAndBonus.map((LapAward a) => a.eventId(childId, dateKey)),
+        <String>['c1_2026-11-28_task_t1', 'c1_2026-11-28_lap_bonus_lap'],
       );
 
       expect(paid.written, isEmpty);

@@ -98,13 +98,41 @@ in order of likelihood:
 4. **Strict-mode complaints** — `analysis_options.yaml` enables `strict-casts`, `strict-inference`,
    `strict-raw-types`, plus `unawaited_futures` and `use_build_context_synchronously` (the last one
    bites in every `await` → `context` sequence).
-5. Only then: real logic. The domain layer is pure Dart with ~287 cases against it, so logic
-   failures are less likely than wiring failures.
+5. Then real logic. The domain layer is pure Dart with ~290 cases against it, so logic failures
+   are rarer than wiring failures — but not impossible (see §4b).
 
-**Documented vs actual numbers:** a raw grep today counts
-**284 `test(` + 3 `testWidgets(` = 287**, across 35 dart files in `test/`. The docs were corrected to
-match on 28 Nov 2026 (the old "34 files, 284 cases" predated `payOnlyNew`'s fifth case and the
-`store` group) — but nobody has ever seen any of them execute.
+**Documented vs actual numbers:** **286 `test(` + 3 `testWidgets(` = 290**, across 35 dart files in
+`test/`. Corrected 28 Nov 2026 after the timezone fix added cases.
+
+**First real run (28 Nov 2026, Flutter 3.38.9, Windows, IST): 282 passed, 5 failed.** All five are
+fixed; two of them were *production* bugs, not test bugs. The lesson is in §4b.
+
+---
+
+## 4b. The timezone rule (read before writing any date test)
+
+The lap day is **04:00 IST**, and `LapDay` is the only place that converts. Three rules follow, and
+breaking any of them is what caused the first five test failures:
+
+1. **Instants are UTC.** Never `DateTime(2026, 11, 28)` in a test — that is *local* to the machine
+   running the suite. Use `DateTime.utc(...)`. `2026-11-28 04:00 IST == 2026-11-27T22:30Z`, so a test
+   written in local time passes on a UTC sandbox and is off by a day on an IST laptop.
+2. **Date *keys* (`yyyyMMdd`) are calendar strings, not instants.** Move between them with
+   `LapDay.addDays` / `LapDay.windowEndingAt` (UTC arithmetic), never `DateTime.parse` (local) plus a
+   `Duration`. Two production bugs came from exactly that:
+   * `WeeklyReport.lastDays` built a **local** `DateTime` per day, so the week ended a day early on
+     any device whose offset differs from the test machine's, and did hand-rolled month rollover.
+   * `SrsScheduler.addDays` parsed the key as **local** and added a `Duration`, which is absolute —
+     on DST-transition dates the card came back a day early (verified: New York 2026-11-01,
+     London 2026-10-25, Sydney 2026-04-05). India has no DST, which is exactly why it looked fine.
+   Both now delegate to `LapDay`.
+3. **Never hand-write a ledger id.** `pointEvents` ids are `childId_dateKey_kind_refId` (the rules
+   rebuild the same string). The lap-bonus line ends in `_lap`, not `lap_bonus`; use
+   `LapAward.eventId()` in tests or you will assert against a document that does not exist.
+
+Writing a new date test: pick a UTC instant on each side of a boundary, assert the key, and say in a
+comment which IST wall-clock time the instant is. New pure-Dart date logic must be checked under
+`TZ=Pacific/Kiritimati` and `TZ=America/Los_Angeles`, not just IST.
 
 ---
 
