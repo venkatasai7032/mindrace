@@ -15,6 +15,7 @@ import '../../../core/widgets/error_banner.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/session_provider.dart';
+import '../../premium/presentation/premium_providers.dart';
 
 /// S06 — four fields, no real name required.
 class AddChildScreen extends ConsumerStatefulWidget {
@@ -50,8 +51,13 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
     if (nicknameError != null) return;
 
     final int existing = ref.read(childrenProvider).value?.length ?? 0;
-    if (existing >= AppConfig.maxChildren) {
-      setState(() => _banner = l10n.childLimitReached);
+    // 3 while Premium is not on sale; 1 (free) / 3 (premium) once it is.
+    final int limit = ref.read(maxChildrenProvider);
+    if (existing >= limit) {
+      final bool upsell =
+          AppConfig.premiumEnabled && !ref.read(premiumActiveProvider);
+      setState(() => _banner =
+          upsell ? l10n.childLimitPremiumHint : l10n.childLimitReached);
       return;
     }
 

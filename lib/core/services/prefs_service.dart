@@ -18,6 +18,7 @@ class PrefsService {
   static const String _kSeenWelcome = 'app.seen_welcome';
   static const String _kOnboardingDone = 'app.onboarding_done';
   static const String _kLastChildId = 'app.last_child_id';
+  static const String _kPremium = 'app.premium_status';
 
   /// `null` means "follow the device language".
   String? get languageCode => _prefs.getString(_kLanguage);
@@ -36,9 +37,18 @@ class PrefsService {
 
   Future<void> setLastChildId(String childId) => _prefs.setString(_kLastChildId, childId);
 
+  /// Cached entitlement, as JSON. The cache exists so the app can render the
+  /// right tier offline; Google Play is still the authority on every launch.
+  String? get premiumJson => _prefs.getString(_kPremium);
+
+  Future<void> setPremiumJson(String json) => _prefs.setString(_kPremium, json);
+
+  Future<void> clearPremium() => _prefs.remove(_kPremium);
+
   /// Used on sign-out so a second parent on the same phone starts clean.
   Future<void> clearAccountScoped() async {
     await _prefs.remove(_kLastChildId);
     await _prefs.remove(_kOnboardingDone);
+    await _prefs.remove(_kPremium);
   }
 }

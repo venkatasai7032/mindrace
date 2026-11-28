@@ -621,5 +621,96 @@
   "reportQuietWeek": "A quiet week. One lap today is enough to start again — the streak rebuilds from here.",
   "reportEmpty": "No racers yet. Add a child to see their week here.",
   "meReport": "This week",
-  "meReportSubtitle": "Seven days per child: laps, accuracy, XP"
+  "meReportSubtitle": "Seven days per child: laps, accuracy, XP",
+  "premiumTitle": "MindRace Premium",
+  "premiumSubtitle": "One subscription for the whole family. No ads, ever.",
+  "premiumComingSoon": "Premium is not on sale yet. Everything is free while we finish the Play Store setup, and nothing is charged today.",
+  "premiumMonthly": "Monthly",
+  "premiumYearly": "Yearly",
+  "premiumPricePerMonth": "{price} / month",
+  "premiumYearlySaving": "Save {percent}% vs monthly",
+  "premiumTrial": "{days} days free, then {price}. Cancel any time in Play Store → Subscriptions.",
+  "premiumBenefitsTitle": "What Premium adds",
+  "premiumColumnFree": "Free",
+  "premiumColumnPremium": "Premium",
+  "premiumBenefitChildren": "Racer profiles",
+  "premiumBenefitCards": "New cards a day",
+  "premiumBenefitReport": "Parent report",
+  "premiumReportBasic": "basic week",
+  "premiumReportFull": "full week",
+  "premiumActiveUntil": "Premium is active until {date}.",
+  "premiumActiveNoDate": "Premium is active on this account.",
+  "premiumRestore": "Restore purchase",
+  "premiumRestoreNone": "No purchase found on this account.",
+  "premiumSubscribe": "Continue in Google Play",
+  "premiumManage": "Manage or cancel in Play Store → Subscriptions. Your access lasts until the end of the paid period.",
+  "premiumPinNote": "Purchases sit behind your PIN. A child can never buy anything.",
+  "premiumNoCoinSales": "Coins are earned by studying. We never sell coins for money.",
+  "premiumStoreUnavailable": "Google Play billing is not available on this device.",
+  "premiumProductUnavailable": "This plan is not available right now. Please try again later.",
+  "premiumPurchaseFailed": "The purchase did not go through, and you have not been charged.",
+  "premiumPurchasePending": "Play is still confirming the payment. Premium turns on by itself when it does.",
+  "premiumSettingsSubtitle": "Plans, restore, cancel",
+  "premiumActiveBadge": "Premium",
+  "@premiumPricePerMonth": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@premiumYearlySaving": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@premiumTrial": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@premiumActiveUntil": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "childLimitPremiumHint": "One racer profile is free. Premium adds two more, and you can add them any time.",
+  "teacherTitle": "Class report",
+  "teacherDisabled": "The class report is not switched on. A teacher can only see a child's week after that child's parent gives explicit permission, and that consent flow is not built yet.",
+  "teacherIntro": "Read-only. Aliases only — no real names, no parent contact details, no messages.",
+  "teacherEmpty": "No racers in this class yet.",
+  "teacherClass": "Class {classLevel}",
+  "teacherWeekLine": "{activeDays} active days · {laps} laps",
+  "@teacherClass": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "classLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "@teacherWeekLine": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "activeDays": {
+        "type": "int"
+      },
+      "laps": {
+        "type": "int"
+      }
+    }
+  }
 }

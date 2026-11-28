@@ -20,6 +20,8 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
+import '../../premium/presentation/premium_providers.dart';
+import '../../premium/presentation/premium_screen.dart';
 import 'delete_account.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -51,6 +53,20 @@ class SettingsScreen extends ConsumerWidget {
               padding: EdgeInsets.zero,
               child: Column(
                 children: <Widget>[
+                  // Purchases are for the parent only, so this row lives behind
+                  // the PIN like every other money-adjacent control.
+                  ListTile(
+                    leading: const Icon(Icons.workspace_premium_outlined),
+                    title: Text(l10n.premiumTitle),
+                    subtitle: Text(
+                      ref.watch(premiumActiveProvider)
+                          ? l10n.premiumActiveBadge
+                          : l10n.premiumSettingsSubtitle,
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openPremium(context),
+                  ),
+                  const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.pin_outlined),
                     title: Text(l10n.settingsChangePin),

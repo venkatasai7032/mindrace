@@ -64,6 +64,45 @@ class AppConfig {
   /// before the flip were tasks-only, so beta streaks should be reset once.
   static const bool lapRequiresQuizAndGame = false;
 
+  // ----------------------------------------------------------------- premium
+  /// Is Premium on sale? **false until Play Console has the products and the
+  /// banking/KYC side is done.** While false every limit below is inert: the app
+  /// behaves exactly as it does today (3 children, full report) and the paywall
+  /// screen says "coming soon" instead of showing a price.
+  ///
+  /// Prices are the *launch* prices from docs/00-product-spec.md §9. Change them
+  /// here and in Play Console together — Google is the source of the amount the
+  /// parent actually pays; these constants are for display and for the plan
+  /// maths in tests.
+  static const bool premiumEnabled = false;
+
+  static const int premiumMonthlyInr = 79;
+  static const int premiumYearlyInr = 649;
+
+  /// One free trial per account, 7 days (spec §9). Google Play owns the trial
+  /// configuration; this number only drives the copy.
+  static const int premiumTrialDays = 7;
+
+  /// Product ids, exact strings that must match Play Console → Monetise →
+  /// Products → Subscriptions. Changing one without the other means
+  /// `queryProductDetails` returns nothing and the paywall shows no button.
+  static const String premiumMonthlyProductId = 'mindrace_premium_monthly';
+  static const String premiumYearlyProductId = 'mindrace_premium_yearly';
+
+  // Free vs premium limits (spec §9). `maxChildren` above is the hard cap the
+  // Firestore rules also enforce; premium may never exceed it.
+  static const int freeChildLimit = 1;
+  static const int premiumChildLimit = 3;
+  static const int freeNewCardsPerDay = 5;
+  static const int premiumNewCardsPerDay = 20;
+
+  // ------------------------------------------------------------- teacher zone
+  /// School/teacher surface. **false**: the class report is a design + a
+  /// disabled screen, because teacher access needs parent consent per child and
+  /// a rules change that must not ship before that consent UX exists
+  /// (docs/PHASE11-TEACHER.md).
+  static const bool teacherEnabled = false;
+
   // ------------------------------------------------------------------ content
   /// Serve questions whose `reviewStatus` is `draft`?
   ///

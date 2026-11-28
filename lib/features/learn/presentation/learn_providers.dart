@@ -4,6 +4,7 @@ import '../../../core/errors/app_failure.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../lap/data/daily_task_catalog.dart';
 import '../../lap/presentation/lap_providers.dart';
+import '../../premium/presentation/premium_providers.dart';
 import '../data/flashcard_deck.dart';
 import '../data/srs_repository.dart';
 import '../domain/flash_card.dart';
@@ -49,6 +50,8 @@ final Provider<StudyQueue> studyQueueProvider = Provider<StudyQueue>((ref) {
     reviews: reviews,
     todayKey: dateKey,
     classLevel: target.classLevel,
+    // Premium sees more new cards a day; due reviews are never capped by tier.
+    newPerDay: ref.watch(newCardsPerDayProvider),
   );
 });
 

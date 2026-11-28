@@ -10,6 +10,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/child_profile.dart';
 import '../../auth/presentation/parent_gate.dart';
 import '../../auth/presentation/session_provider.dart';
+import '../../premium/presentation/premium_providers.dart';
 import '../../progress/domain/weekly_report.dart';
 import '../../progress/presentation/progress_providers.dart';
 
@@ -77,7 +78,13 @@ class _ChildWeekCard extends ConsumerWidget {
               error: (Object error, StackTrace _) => ErrorBanner(
                 message: l10n.failureText(error),
               ),
-              data: (WeeklyReport week) => _ReportBody(week: week),
+              data: (WeeklyReport week) => _ReportBody(
+                week: week,
+                // Free: the habit (laps, streak, XP). Premium: accuracy, games
+                // and the best day. Both are read-only, and neither hides a
+                // safety control.
+                full: ref.watch(fullWeeklyReportProvider),
+              ),
             ),
           ),
         ],
@@ -87,9 +94,12 @@ class _ChildWeekCard extends ConsumerWidget {
 }
 
 class _ReportBody extends StatelessWidget {
-  const _ReportBody({required this.week});
+  const _ReportBody({required this.week, required this.full});
 
   final WeeklyReport week;
+
+  /// Premium (or Premium not on sale yet): show the deeper rows.
+  final bool full;
 
   @override
   Widget build(BuildContext context) {
@@ -156,20 +166,23 @@ class _ReportBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        _Row(
-          label: l10n.reportQuizAccuracy,
-          value: week.quizTotal == 0
-              ? l10n.reportNoQuiz
-              : '${(week.quizAccuracy * 100).round()}% · '
-                  '${week.quizCorrect}/${week.quizTotal}',
-        ),
-        _Row(label: l10n.reportGames, value: '${week.gamesPlayed}'),
-        _Row(label: l10n.reportCoins, value: '${week.totalCoins}'),
-        if (week.bestDay != null)
+        if (full) ...<Widget>[
           _Row(
-            label: l10n.reportBestDay,
-            value: '${week.bestDay!.dateKey} · ${week.bestDay!.xp} XP',
+            label: l10n.reportQuizAccuracy,
+            value: week.quizTotal == 0
+                ? l10n.reportNoQuiz
+                : '${(week.quizAccuracy * 100).round()}% · '
+                    '${week.quizCorrect}/${week.quizTotal}',
           ),
+          _Row(label: l10n.reportGames, value: '${week.gamesPlayed}'),
+          _Row(label: l10n.reportCoins, value: '${week.totalCoins}'),
+          if (week.bestDay != null)
+            _Row(
+              label: l10n.reportBestDay,
+              value: '${week.bestDay!.dateKey} · ${week.bestDay!.xp} XP',
+            ),
+        ] else
+          _Row(label: l10n.reportCoins, value: '${week.totalCoins}'),
         if (week.activeDays == 0) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
           Text(l10n.reportQuietWeek, style: theme.textTheme.bodySmall),

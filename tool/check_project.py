@@ -237,6 +237,32 @@ def check_ledger_kinds() -> None:
         errors.append("firestore.rules: awardIsFromEarnTable() is missing")
 
 
+# ------------------------------------------------- 8. billing blast radius
+BILLING = "in_app_purchase"
+BILLING_HOME = "lib/features/premium/"
+
+
+def check_billing_blast_radius(files: list[Path]) -> None:
+    """Only the premium feature may talk to the store.
+
+    Two things this protects:
+    * a child-facing screen cannot grow a purchase call by copy-paste — the
+      import simply is not allowed there, so the leak fails the build instead of
+      shipping;
+    * swapping in server receipt verification (Phase 7b) means touching one
+      folder, which is the only way it gets done on a small codebase.
+    """
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(BILLING_HOME) or rel.startswith("test/"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        if BILLING in text:
+            errors.append(
+                f"{rel}: '{BILLING}' may only be imported under {BILLING_HOME}"
+            )
+
+
 def main() -> int:
     files = dart_files()
     if not files:
@@ -249,6 +275,7 @@ def main() -> int:
     check_brackets(files)
     check_markers(files)
     check_ledger_kinds()
+    check_billing_blast_radius(files)
 
     print(f"Checked {len(files)} Dart files, {len(en_keys)} localised strings.")
 
