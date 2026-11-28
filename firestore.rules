@@ -1,0 +1,137 @@
+rules_version = '2';
+
+// =============================================================================
+// MindRace — Firestore security rules (Phase 1)
+//
+// Model: a parent account owns everything. Children are sub-collections of the
+// parent, so authorising a child never costs an extra document read.
+//
+// Phase 1 enforces:
+//   * parents can only touch their own tree
+//   * a child can never be created with XP/coins/level already set (anti-cheat)
+//   * consent records are append-only (create only, never update/delete)
+//   * everything not explicitly opened is denied
+//
+// Phase 2+ adds: laps, pointEvents, quizSessions (all function-written only).
+// Phase 7 hardens: field-level checks on parent updates, App Check enforcement,
+// rules unit tests under test/rules/.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------ helpers
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function hasOnlyChanged(allowed) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+
+    function isInt(v) {
+      return v is int;
+    }
+
+    function oneOf(v, list) {
+      return v in list;
+    }
+
+    // ------------------------------------------------------------ parent account
+    match /parents/{uid} {
+      allow read: if isSelf(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && isInt(request.resource.data.birthYear)
+        && request.resource.data.birthYear >= 1900
+        // 18+ check computed against server time, so it never goes stale.
+        && request.time.year() - request.resource.data.birthYear >= 18
+        && request.resource.data.childIds is list
+        && request.resource.data.childIds.size() <= 3
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll([
+             'uid', 'email', 'displayName', 'birthYear', 'childIds', 'createdAt'
+           ]);
+
+      // Phase 1 has no Cloud Functions yet, so the client writes its own consent
+      // + onboarding flags. Phase 7 narrows this to a callable function.
+      allow update: if isSelf(uid)
+        && hasOnlyChanged([
+             'displayName', 'birthYear', 'adultVerifiedAt', 'adultVerificationMethod',
+             'consentVersion', 'consentAt', 'consentId', 'pinSet',
+             'childIds', 'activeChildId', 'settings', 'updatedAt'
+           ])
+        && request.resource.data.childIds.size() <= 3
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email;
+
+      allow delete: if false;
+
+      // ------------------------------------------------------------- child profile
+      match /children/{childId} {
+        allow read: if isSelf(uid);
+
+        allow create: if isSelf(uid)
+          && request.resource.data.parentUid == uid
+          && request.resource.data.nickname is string
+          && request.resource.data.nickname.size() >= 2
+          && request.resource.data.nickname.size() <= 16
+          && oneOf(request.resource.data.medium, ['te', 'en', 'bi'])
+          && isInt(request.resource.data.classLevel)
+          && request.resource.data.classLevel >= 6
+          && request.resource.data.classLevel <= 10
+          // A brand-new racer starts at zero. The client can never mint progress.
+          && request.resource.data.xp == 0
+          && request.resource.data.coins == 0
+          && request.resource.data.level == 1
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasAll([
+               'parentUid', 'nickname', 'classLevel', 'medium', 'avatarId',
+               'xp', 'coins', 'level', 'createdAt'
+             ]);
+
+        // Progress fields (xp, coins, level, streak, stats, badgeIds) are NOT in
+        // this list on purpose: only Cloud Functions may write them.
+        allow update: if isSelf(uid)
+          && hasOnlyChanged(['nickname', 'avatarId', 'medium', 'reminderTime', 'updatedAt'])
+          && request.resource.data.parentUid == resource.data.parentUid;
+
+        allow delete: if false;
+      }
+    }
+
+    // --------------------------------------------------------- consent (DPDP)
+    // Append-only audit trail. Withdrawal writes a NEW document; the original is
+    // never mutated, so we can always prove what was agreed to and when.
+    match /consents/{consentId} {
+      allow read: if signedIn() && resource.data.parentUid == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && request.resource.data.accepted.core == true
+        && request.resource.data.withdrawnAt == null
+        && request.resource.data.noticeLanguage in ['te', 'en']
+        && request.resource.data.acceptedAt == request.time
+        && request.resource.data.keys().hasAll([
+             'parentUid', 'consentVersion', 'noticeLanguage', 'accepted',
+             'method', 'acceptedAt', 'withdrawnAt', 'appVersion'
+           ]);
+
+      allow update, delete: if false;
+    }
+
+    // Everything else is closed until the phase that needs it opens it explicitly.
+    // (Rules are OR-ed, so this catch-all documents intent without blocking the
+    //  matches above.)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

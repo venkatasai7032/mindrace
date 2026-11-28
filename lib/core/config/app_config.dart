@@ -1,0 +1,104 @@
+/// Non-secret, build-wide configuration.
+///
+/// Everything a founder might want to change without touching logic lives here:
+/// the app name (rename = 1 line), the consent version (legal bump), pricing
+/// constants and the day-boundary rule.
+class AppConfig {
+  const AppConfig._();
+
+  /// 🔴 The whole product name is referenced from here. Renaming the app should
+  /// never require a find-and-replace across 40 files.
+  static const String appName = 'MindRace';
+
+  static const String appVersion = '1.0.0';
+
+  /// `--dart-define=BUILD_TARGET=prod` for release builds.
+  static const String buildTarget = String.fromEnvironment(
+    'BUILD_TARGET',
+    defaultValue: 'dev',
+  );
+
+  // ---------------------------------------------------------------- legal
+  /// Bump this whenever the consent notice text changes materially. The app
+  /// compares it to `parents/{uid}.consentVersion` and re-asks for consent.
+  static const String consentVersion = '2026-11-28';
+  static const String privacyVersion = '2026-11-28';
+
+  static const String supportEmail = 'support@mindrace.in';
+  static const String grievanceEmail = 'grievance@mindrace.in';
+  static const String grievanceOfficer = 'Grievance Officer, MindRace';
+
+  // ---------------------------------------------------------------- rules
+  /// A "Lap" belongs to the day that started at 04:00 IST. Studying at 00:30
+  /// counts for yesterday, because that is how students actually live.
+  static const int dayBoundaryHourIst = 4;
+
+  static const int minParentAge = 18;
+  static const int maxChildren = 3;
+  static const int minNicknameLength = 2;
+  static const int maxNicknameLength = 16;
+
+  static const List<int> supportedClasses = <int>[6, 7, 8, 9, 10];
+
+  // ---------------------------------------------------------------- parent PIN
+  static const int pinLength = 4;
+  static const int pinMaxAttempts = 3;
+  static const int pinLockSeconds = 60;
+
+  /// Not a security secret: the PIN is hashed and stored on-device only, and the
+  /// real protection for purchases is Google Play re-authentication. This value
+  /// just makes the local hash non-trivial to rainbow-table.
+  static const String pinPepper = 'mindrace-pin-v1';
+
+  // ---------------------------------------------------------------- economy
+  /// Kept here so Phase 2's points engine and Phase 6's level screen agree.
+  static const int lapBonusXp = 25;
+  static const int lapBonusCoins = 25;
+  static const int taskXp = 10;
+  static const int taskCoins = 5;
+  static const int gameXp = 15;
+  static const int gameCoins = 10;
+  static const int streakBonusXpPerDay = 5;
+  static const int streakBonusMaxDays = 7;
+
+  /// Cumulative XP thresholds. Index + 1 == level number.
+  static const List<int> levelThresholds = <int>[0, 1000, 3000, 8000, 20000];
+  static const List<String> levelNames = <String>[
+    'Rookie',
+    'Driver',
+    'Racer',
+    'Champion',
+    'Legend',
+  ];
+
+  /// Returns the level (1-5) for a lifetime XP total.
+  static int levelForXp(int xp) {
+    var level = 1;
+    for (var i = 0; i < levelThresholds.length; i++) {
+      if (xp >= levelThresholds[i]) level = i + 1;
+    }
+    return level;
+  }
+
+  /// Progress (0.0-1.0) towards the next level. Legend returns 1.0.
+  static double levelProgress(int xp) {
+    final level = levelForXp(xp);
+    if (level >= levelThresholds.length) return 1;
+    final floor = levelThresholds[level - 1];
+    final ceiling = levelThresholds[level];
+    if (ceiling <= floor) return 1;
+    return ((xp - floor) / (ceiling - floor)).clamp(0.0, 1.0);
+  }
+
+  static int xpToNextLevel(int xp) {
+    final level = levelForXp(xp);
+    if (level >= levelThresholds.length) return 0;
+    return levelThresholds[level] - xp;
+  }
+
+  static String levelName(int level) {
+    if (level < 1) return levelNames.first;
+    if (level > levelNames.length) return levelNames.last;
+    return levelNames[level - 1];
+  }
+}
