@@ -15,6 +15,7 @@ LapState openLap() => const LapState(
       classLevel: 7,
       medium: 'te',
       taskIds: <String>['t1', 't2', 't3'],
+      completedTaskIds: <String>[],
     );
 
 ChildProgress childWith({

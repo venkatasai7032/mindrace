@@ -105,7 +105,7 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
         content: Text(
           signInAgain
               ? l10n.deleteAccountSignInAgain
-              : failureText(failure),
+              : l10n.failureText(failure),
         ),
       ),
     );

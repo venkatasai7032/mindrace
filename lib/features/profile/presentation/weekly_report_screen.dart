@@ -75,7 +75,7 @@ class _ChildWeekCard extends ConsumerWidget {
                 ),
               ),
               error: (Object error, StackTrace _) => ErrorBanner(
-                message: failureText(error),
+                message: l10n.failureText(error),
               ),
               data: (WeeklyReport week) => _ReportBody(week: week),
             ),

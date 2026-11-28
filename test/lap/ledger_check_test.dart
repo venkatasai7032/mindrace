@@ -12,14 +12,16 @@ void main() {
         LapAward.lapBonus(),
         LapAward.streakBonus(15),
       ];
+      // 3 tasks (10 each) + lap bonus 25 + streak bonus 15 = 70 XP, and
+      // 3 tasks (5 each) + lap bonus 25 = 40 coins, per the earn table.
       final LedgerCheck check = LedgerCheck.of(
         awards: awards,
-        lapXp: 85,
+        lapXp: 70,
         lapCoins: 40,
       );
 
       expect(check.rows, 5);
-      expect(check.ledgerXp, 85);
+      expect(check.ledgerXp, 70);
       expect(check.ledgerCoins, 40);
       expect(check.ok, isTrue);
       expect(check.describe(), startsWith('ok'));

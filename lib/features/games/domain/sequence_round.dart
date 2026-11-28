@@ -34,11 +34,23 @@ class SequenceRound {
   final int lives;
 
   static const int pads = 4;
+
+  /// Levels run 1..12; the sequence starts at 3 steps and stops growing at 12
+  /// (docs/PHASE4-GAMES.md: "4 pads, 3 → 12 steps"). Levels 11–12 are therefore
+  /// the same 12 steps again — the cap is the game, not a bug.
   static const int maxLevel = 12;
+  static const int firstSteps = 3;
+  static const int maxSteps = 12;
+
+  /// Sequence length for a 1-based level: 3, 4, 5 … 12, then 12.
+  static int stepsFor(int level) {
+    final int wanted = level + firstSteps - 1;
+    return wanted > maxSteps ? maxSteps : wanted;
+  }
 
   factory SequenceRound.start({required int seed}) {
     return SequenceRound(
-      sequence: _build(seed, 1),
+      sequence: _build(seed, stepsFor(1)),
       cursor: 0,
       level: 1,
       failed: false,
@@ -78,7 +90,7 @@ class SequenceRound {
     if (!completed) return this;
     final int level_ = level >= maxLevel ? maxLevel : level + 1;
     return SequenceRound(
-      sequence: _build(_seedOf(sequence, level_), level_),
+      sequence: _build(_seedOf(sequence, level_), stepsFor(level_)),
       cursor: 0,
       level: level_,
       failed: false,

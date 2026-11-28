@@ -94,7 +94,10 @@ class LadderState {
 
   bool get isActive => status == LadderStatus.active;
 
-  int get bank => LadderRules.bankAfter(answers.length);
+  // NOTE: there used to be a getter `bank` here (LadderRules.bankAfter). It had
+  // no call sites and clashed with the `bank()` action below; the pit-stop
+  // preview shows `score`, which is what the ledger actually pays. The rule
+  // itself (50 at Q5, 150 at Q10) stays in LadderRules and is unit-tested.
 
   /// The last answer given, or `null` before the first one. Drives the
   /// explanation card that appears after each answer.

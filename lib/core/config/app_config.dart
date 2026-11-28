@@ -93,6 +93,11 @@ class AppConfig {
   /// task completes a lap = task 10 + lap bonus 25 + streak bonus 35.
   static const int maxXpPerLapWrite = 70;
 
+  /// Largest coin increase when the last task completes a lap in one
+  /// transaction: task 5 + lap bonus 25 = 30. (`firestore.rules` allows 40, a
+  /// deliberately looser bound that also covers the quiz settle of 35.)
+  static const int maxCoinsPerLapWrite = 30;
+
   /// Largest coin award in one transaction: quiz settle pays 15 + 20 = 35.
   static const int maxCoinsPerAwardWrite = 40;
 

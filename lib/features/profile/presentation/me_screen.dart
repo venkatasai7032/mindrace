@@ -14,8 +14,6 @@ import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
 import 'weekly_report_screen.dart';
 import '../../auth/presentation/session_provider.dart';
-import '../../progress/domain/badge.dart';
-import '../../progress/domain/pit_stop_pass.dart';
 import '../../progress/presentation/progress_providers.dart';
 import 'widgets/badge_grid.dart';
 import 'widgets/pit_stop_pass_card.dart';

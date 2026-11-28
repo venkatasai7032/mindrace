@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+// `hide Badge`: Flutter 3.x ships a Material `Badge` widget that collides
+// with our domain model of the same name.
+import 'package:flutter/material.dart' hide Badge;
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
