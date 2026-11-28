@@ -18,7 +18,7 @@ import 'premium_gateway.dart';
 /// ⚠️ KNOWN RISK — this file has **never been run against Play**, because the
 /// build sandbox has no Play Services and no Android device. Treat the first
 /// run on a licence-tester account as the review of this file, not as a rubber
-/// stamp (docs/PHASE11-BILLING.md §6 has the exact test script).
+/// stamp (docs/PHASE11-BILLING.md §4 has the exact 13-step script).
 class PlayPremiumGateway implements PremiumGateway {
   PlayPremiumGateway({InAppPurchase? iap}) : _iap = iap ?? InAppPurchase.instance;
 

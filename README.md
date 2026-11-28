@@ -211,6 +211,26 @@ data migration**.
 
 ---
 
+## What Phase 11 actually contains
+
+Scope was A + B + C. Phase 7b (Cloud Functions) is **not** started — there is no
+Blaze plan, and receipt verification needs a server.
+
+| Area | Built |
+|---|---|
+| **Premium (A)** | ₹79/month, ₹649/year as config constants; `in_app_purchase` behind a `PremiumGateway` interface; `AppConfig.premiumEnabled = false` so no store call, no price and no button exist today |
+| **Where the money is** | every purchase path is behind the parent PIN (`openPremium`); a child never sees a buy button; no coin is ever sold for rupees (spec §7.2) |
+| **Gates (spec §9)** | children 1 → 3, new cards/day 5 → 20, deeper weekly report. Quiz/game day ceilings stay in `firestore.rules` — lifting them from the client would be coin farming, so they wait for the Phase 7b allowance |
+| **Why it is a no-op today** | flag false ⇒ `PremiumLimits` returns the generous values, and the paywall says "not on sale yet". A beta family loses nothing for a product that does not exist |
+| **KNOWN RISK** | entitlement is client-side: nothing verifies a Play receipt, so a modified client can show Premium for free. `serverVerified` exists as a field precisely so Phase 7b can flip it |
+| **Teacher (B)** | `TeacherClassReport` (pure, 4 cases) + a read-only screen behind `teacherEnabled = false`; aliases and a week of habit only. No route, no rule |
+| **Why the teacher view stays off** | a teacher seeing a child's week is a *second purpose* under DPDP and needs fresh per-child consent; `docs/PHASE11-TEACHER.md` carries the model, the rules sketch (deliberately not in `firestore.rules`) and the questions for a lawyer |
+| **Billing runbook (C)** | [`docs/PHASE11-BILLING.md`](docs/PHASE11-BILLING.md) — payments profile, products + 7-day trial, licence testers, a 13-step test plan, cancel/refund flow, 8 risks |
+| **Tests** | 37 new cases (`test/premium`, `test/teacher`): ₹649/12 = ₹54/month, 31% saving rounded down, expiry boundary belongs to free, corrupt cache degrades to free, flight mode never downgrades a paid period, sign-out clears the tier |
+| **Guard** | `tool/check_project.py` now fails if `in_app_purchase` appears outside `lib/features/premium/` |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -235,6 +255,8 @@ data migration**.
 | — | [`docs/PHASE9-RELEASE.md`](docs/PHASE9-RELEASE.md) | **Play blockers, Data Safety answers, store listing, release train, hand-test** |
 | — | [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) | **The hosted privacy policy (English + Telugu summary)** |
 | — | [`docs/PHASE10-GROWTH.md`](docs/PHASE10-GROWTH.md) | **Launch checklist, growth loops, metrics gates, first 30 days** |
+| — | [`docs/PHASE11-BILLING.md`](docs/PHASE11-BILLING.md) | **Play Console setup, licence testers, 13-step billing test plan, refund/cancel flow, 8 risks** |
+| — | [`docs/PHASE11-TEACHER.md`](docs/PHASE11-TEACHER.md) | **Design only: class report data model, DPDP consent problem, rules sketch (not deployed)** |
 | — | [`docs/SAMPLE-QUIZ-NO-ACCOUNT.md`](docs/SAMPLE-QUIZ-NO-ACCOUNT.md) | **Design (no code): try 3 questions before sign-up while collecting nothing, + legal risk note** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
@@ -272,14 +294,15 @@ lib/
 │   ├── progress/              # Phase 6 + 10: badges, Pit Stop Pass, weekly report
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
 │   ├── profile/               # Phase 9: settings, privacy, delete_account.dart
-│   ├── learn|quiz|games/
+│   ├── premium/               # Phase 11: plans, entitlement cache, PIN-gated paywall
+│   ├── teacher/               # Phase 11: class report model + screen (flag off)
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 reviewed + 100 draft questions, Telugu + English
 assets/content/flashcards.json # 24 study cards, Telugu + English
 assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
-test/                          # 29 test files, 247 cases
+test/                          # 34 test files, 284 cases
 test/rules/                    # 25 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
 tool/build_content.py          # content validator + manifest writer

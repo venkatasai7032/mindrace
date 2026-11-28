@@ -95,7 +95,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             const SizedBox(height: AppSpacing.md),
             if (!AppConfig.premiumEnabled) ...<Widget>[
               AppCard(
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                backgroundColor: theme.colorScheme.surface,
                 child: Text(l10n.premiumComingSoon, style: theme.textTheme.bodyMedium),
               ),
               const SizedBox(height: AppSpacing.md),

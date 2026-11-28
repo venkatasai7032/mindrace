@@ -100,7 +100,7 @@ the product exists would take something away from a beta family for nothing.
 | 12 | Sign out, sign in as another parent on the same phone | Free tier — the cache is cleared on sign-out |
 | 13 | A child taps around the Me tab | No purchase entry point anywhere (only Settings → Premium, behind the PIN) |
 
-Automated: `flutter test test/premium` (32 cases: plan maths, expiry boundaries,
+Automated: `flutter test test/premium test/teacher` (37 cases, 5 files: plan maths, expiry boundaries,
 corrupt cache, sign-out, gate limits). Billing itself cannot be unit-tested — Play's
 sandbox is the only test for §4 steps 2–8.
 

@@ -137,7 +137,7 @@ can do.
 
 ```bash
 flutter test test/analytics test/lap/ledger_check_test.dart   # 14 cases
-flutter test                                                  # all 247
+flutter test                                                  # all 284
 python tool/check_project.py                                  # now includes the ledger-kind guard
 ```
 
