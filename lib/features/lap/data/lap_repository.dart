@@ -97,7 +97,7 @@ class LapRepository {
             LapEngine.completeTask(lap: day.lap, child: day.child, taskId: taskId);
         if (!transition.changed) return transition;
 
-        await _commit(
+        final PayResult paid = await _commit(
           transaction: transaction,
           creating: day.creating,
           lapRef: lapRef,
@@ -110,7 +110,12 @@ class LapRepository {
           awards: transition.awards,
           completedNow: transition.completedNow,
         );
-        return transition;
+        return LapTransition(
+          lap: paid.lap,
+          child: paid.child,
+          awards: paid.written,
+          completedNow: transition.completedNow && paid.written.isNotEmpty,
+        );
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
@@ -172,7 +177,7 @@ class LapRepository {
             .adding(xp: award.xp, coins: award.coins)
             .withLastActive(dateKey);
 
-        await _commit(
+        final PayResult paid = await _commit(
           transaction: transaction,
           creating: day.creating,
           lapRef: lapRef,
@@ -185,8 +190,7 @@ class LapRepository {
           awards: <LapAward>[award],
           completedNow: false,
         );
-
-        return LedgerWrite(lap: next, child: child, awards: <LapAward>[award]);
+        return LedgerWrite(lap: paid.lap, child: paid.child, awards: paid.written);
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
@@ -255,7 +259,7 @@ class LapRepository {
             .withQuizCompleted()
             .withLastActive(dateKey);
 
-        await _commit(
+        final PayResult paid = await _commit(
           transaction: transaction,
           creating: day.creating,
           lapRef: lapRef,
@@ -268,8 +272,7 @@ class LapRepository {
           awards: awards,
           completedNow: false,
         );
-
-        return LedgerWrite(lap: next, child: child, awards: awards);
+        return LedgerWrite(lap: paid.lap, child: paid.child, awards: paid.written);
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
@@ -344,7 +347,7 @@ class LapRepository {
             .withGamePlayed()
             .withLastActive(dateKey);
 
-        await _commit(
+        final PayResult paid = await _commit(
           transaction: transaction,
           creating: day.creating,
           lapRef: lapRef,
@@ -357,8 +360,7 @@ class LapRepository {
           awards: awards,
           completedNow: false,
         );
-
-        return LedgerWrite(lap: next, child: child, awards: awards);
+        return LedgerWrite(lap: paid.lap, child: paid.child, awards: paid.written);
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
@@ -411,7 +413,7 @@ class LapRepository {
             .adding(xp: award.xp)
             .withLastActive(dateKey);
 
-        await _commit(
+        final PayResult paid = await _commit(
           transaction: transaction,
           creating: day.creating,
           lapRef: lapRef,
@@ -424,8 +426,7 @@ class LapRepository {
           awards: <LapAward>[award],
           completedNow: false,
         );
-
-        return LedgerWrite(lap: next, child: child, awards: <LapAward>[award]);
+        return LedgerWrite(lap: paid.lap, child: paid.child, awards: paid.written);
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);
@@ -530,7 +531,14 @@ class LapRepository {
 
   /// Writes ledger lines + lap + child. **Every read happens before this call**,
   /// because Firestore transactions forbid a read after the first write.
-  Future<void> _commit({
+  /// Write the ledger, the lap and the child — paying only for awards the
+  /// ledger does not already hold.
+  ///
+  /// Returns the **effective** state: when a line already existed (a retried
+  /// write, or a lap that was deleted and replayed) its points are removed from
+  /// the child and the lap counters, so a duplicate can never mint XP without a
+  /// ledger line to prove it.
+  Future<PayResult> _commit({
     required Transaction transaction,
     required bool creating,
     required DocumentReference<Map<String, dynamic>> lapRef,
@@ -556,34 +564,48 @@ class LapRepository {
       eventExists[eventId] = (await transaction.get(ref)).exists;
     }
 
-    for (final LapAward award in awards) {
+    final PayResult paid = LapEngine.payOnlyNew(
+      lap: lap,
+      child: child,
+      awards: awards,
+      existingEventIds: <String>{
+        for (final MapEntry<String, bool> entry in eventExists.entries)
+          if (entry.value) entry.key,
+      },
+      childId: childId,
+      dateKey: dateKey,
+    );
+
+    for (final LapAward award in paid.written) {
       final String eventId = award.eventId(childId, dateKey);
-      if (eventExists[eventId] ?? true) continue;
       final Map<String, dynamic> event = award.toMap(
         parentUid: parentUid,
         childId: childId,
         dateKey: dateKey,
-        streakDay: child.streakCurrent,
+        streakDay: paid.child.streakCurrent,
       );
       event['createdAt'] = FieldValue.serverTimestamp();
       transaction.set(eventRefs[eventId]!, event);
     }
 
-    final Map<String, dynamic> lapData = lap.toMap();
+    final bool stampCompleted = completedNow && paid.written.isNotEmpty;
+    final Map<String, dynamic> lapData = paid.lap.toMap();
     lapData['updatedAt'] = FieldValue.serverTimestamp();
     if (creating) {
       lapData['createdAt'] = FieldValue.serverTimestamp();
     }
-    if (completedNow) {
+    if (stampCompleted) {
       lapData['completedAt'] = FieldValue.serverTimestamp();
     }
     // merge: true keeps `createdAt` (and anything a later phase adds) intact
     // when this is an update instead of a create.
     transaction.set(lapRef, lapData, SetOptions(merge: true));
 
-    final Map<String, dynamic> childData = child.toMap();
+    final Map<String, dynamic> childData = paid.child.toMap();
     childData['updatedAt'] = FieldValue.serverTimestamp();
     transaction.update(childRef, childData);
+
+    return paid;
   }
 
   static int _atLeast(int a, int b) => a > b ? a : b;

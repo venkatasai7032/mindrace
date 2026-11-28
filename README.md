@@ -27,7 +27,7 @@ Families policy and India's DPDP Act, 2023.
 | **6** | Levels, badges, Pit Stop Pass (leaderboard, Weekly Grand Race and FCM moved to Phase 7 — they need a server to be trustworthy) | ✅ **Done — code in repo** |
 | **7** | Analytics contract, error funnel, ledger reconciliation, executable rules tests (server-dependent items listed as **7b**, they need Cloud Functions) | ✅ **Done — code in repo** |
 | **8** | Content pipeline: validator + manifest + safe remote refresh (**authoring** 500 questions / 30 habits is editorial work, see the doc) | ✅ **Done — code in repo** |
-| 9 | Beta, Play listing, privacy policy, Data Safety form | ⏳ |
+| **9** | In-app + web account deletion, hosted privacy policy, Data Safety answers, release runbook | ✅ **Done — code + docs in repo** |
 | 10 | Launch + growth | ⏳ |
 | 11 | Premium (Play Billing), ads (maybe), teacher dashboard | ⏳ |
 
@@ -184,6 +184,20 @@ data migration**.
 
 ---
 
+## What Phase 9 actually contains
+
+| Area | Built |
+|---|---|
+| **Delete account** | `AccountDeletion` walks the tree in batches (SRS → laps → pointEvents → children → parent → Auth user **last**), behind the parent PIN, with a progress sheet nobody can dismiss mid-delete |
+| **Erasure in the rules** | owners may now delete their own laps, ledger lines, children and profile — the DPDP right to erasure, and a Play requirement |
+| **Anti-cheat after erasure** | deleting a record and replaying it pays **nothing**: `LapEngine.payOnlyNew` drops any award whose deterministic ledger id already exists |
+| **Privacy policy** | [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) — hostable, Telugu summary, matches what the code does, names what is *kept* (consent record, tax records) |
+| **Release runbook** | [`docs/PHASE9-RELEASE.md`](docs/PHASE9-RELEASE.md) — the 6 Play blockers, Data Safety answers line by line, content rating, store copy (te + en), release train, 30-minute hand-test |
+| **Tests** | 4 more Dart cases (`payOnlyNew`) + 4 rules cases (deletion permissions) |
+| **Still missing** | web `/delete` form, legal entity details, Telugu review of the policy — listed in the runbook §8, not hidden |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -204,6 +218,8 @@ data migration**.
 | — | [`docs/PHASE6-PROGRESS.md`](docs/PHASE6-PROGRESS.md) | **Rank, badges, Pit Stop Pass, the ledger-kind bug, why the leaderboard waits** |
 | — | [`docs/PHASE7-HARDENING.md`](docs/PHASE7-HARDENING.md) | **Analytics contract, error funnel, reconciliation, rules tests, what needs Functions** |
 | — | [`docs/PHASE8-CONTENT.md`](docs/PHASE8-CONTENT.md) | **Content validation, manifest, safe CDN refresh, what is left to author** |
+| — | [`docs/PHASE9-RELEASE.md`](docs/PHASE9-RELEASE.md) | **Play blockers, Data Safety answers, store listing, release train, hand-test** |
+| — | [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) | **The hosted privacy policy (English + Telugu summary)** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -237,20 +253,21 @@ lib/
 │   ├── quiz/                  # Phase 3: question model, ladder rules + state, bank, screen
 │   ├── games/                 # Phase 4: memory / sequence / quick maths + paid-session rules
 │   ├── learn/                 # Phase 5: flashcards, SM-2-lite scheduler, revision queue
-│   ├── progress/               # Phase 6: badges, Pit Stop Pass, shop providers
+│   ├── progress/              # Phase 6: badges, Pit Stop Pass, shop providers
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
-│   ├── learn|quiz|games|profile/
+│   ├── profile/               # Phase 9: settings, privacy, delete_account.dart
+│   ├── learn|quiz|games/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
 assets/content/flashcards.json # 24 study cards, Telugu + English
 assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
-test/                          # 27 test files, 231 cases
-test/rules/                    # 22 Firestore rules cases (Node + emulator, not run here)
+test/                          # 28 test files, 235 cases
+test/rules/                    # 25 Firestore rules cases (Node + emulator, not run here)
 tool/check_project.py          # static checks without the Flutter SDK
 tool/build_content.py          # content validator + manifest writer
-firestore.rules                # Phase 1–7 access control (Functions-ready, see PHASE7 §6)
+firestore.rules                # Phase 1–9 access control (Functions-ready, see PHASE7 §6)
 ```
 
 **Principles that the code enforces (not just documents):**

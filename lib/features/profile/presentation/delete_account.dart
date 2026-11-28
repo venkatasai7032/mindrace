@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/theme/app_spacing.dart';
+import '../../../core/errors/app_failure.dart';
+import '../../../core/utils/failure_text.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../auth/domain/app_session.dart';
+import '../../auth/domain/child_profile.dart';
+import '../../auth/presentation/parent_gate.dart';
+import '../../auth/presentation/session_provider.dart';
+import '../data/account_deletion.dart';
+
+/// Ask once, plainly, then do it.
+///
+/// Returns true when the account was deleted (the caller should not keep
+/// navigating — the session is gone anyway).
+Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
+  final AppLocalizations l10n = AppLocalizations.of(context);
+  final List<ChildProfile> children =
+      ref.read(childrenProvider).value ?? const <ChildProfile>[];
+
+  final bool? sure = await showDialog<bool>(
+    context: context,
+    builder: (BuildContext dialogContext) => AlertDialog(
+      title: Text(l10n.deleteAccountTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(l10n.deleteAccountBody),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.deleteAccountKept,
+              style: Theme.of(dialogContext).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l10n.deleteAccountCancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(dialogContext).colorScheme.error,
+          ),
+          child: Text(l10n.deleteAccountConfirm),
+        ),
+      ],
+    ),
+  );
+
+  if (sure != true || !context.mounted) return false;
+
+  // A non-dismissible sheet: closing it mid-delete would leave a half-deleted
+  // family, which is worse than waiting ten seconds.
+  final BuildContext sheetContext = context;
+  showDialog<void>(
+    context: sheetContext,
+    barrierDismissible: false,
+    builder: (BuildContext progressContext) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: <Widget>[
+            const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(child: Text(l10n.deleteAccountWorking)),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  // The session provider signs the user out; capture the ids before that happens.
+  final AppSession? session = ref.read(sessionProvider).value;
+  final String parentUid = session?.user?.uid ?? '';
+  final List<String> childIds = <String>[
+    for (final ChildProfile child in children) child.childId,
+  ];
+
+  try {
+    await AccountDeletion().deleteEverything(
+      parentUid: parentUid,
+      childIds: childIds,
+    );
+    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    if (context.mounted) context.go('/welcome');
+    return true;
+  } on AppFailure catch (failure) {
+    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    if (!context.mounted) return false;
+    final bool signInAgain = failure.debugCode == 'requires-recent-login';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          signInAgain
+              ? l10n.deleteAccountSignInAgain
+              : failureText(failure),
+        ),
+      ),
+    );
+    return false;
+  } catch (_) {
+    if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+    if (!context.mounted) return false;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.deleteAccountFailed)),
+    );
+    return false;
+  }
+}
+
+/// A red row for the settings card.
+class DeleteAccountTile extends ConsumerWidget {
+  const DeleteAccountTile({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ColorScheme colors = Theme.of(context).colorScheme;
+
+    return ListTile(
+      leading: Icon(Icons.delete_forever_outlined, color: colors.error),
+      title: Text(
+        l10n.settingsDeleteAccount,
+        style: TextStyle(color: colors.error),
+      ),
+      // The PIN first: a child tapping around must never reach this row.
+      onTap: () async {
+        final bool ok = await showParentGate(context);
+        if (!context.mounted || !ok) return;
+        await runDeleteAccountFlow(context, ref);
+      },
+    );
+  }
+}

@@ -20,6 +20,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
+import 'delete_account.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -75,6 +76,9 @@ class SettingsScreen extends ConsumerWidget {
                       context.go('/me/privacy');
                     },
                   ),
+                  const Divider(height: 1),
+                  // Behind the PIN, like everything else that touches the family.
+                  const DeleteAccountTile(),
                 ],
               ),
             ),

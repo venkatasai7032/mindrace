@@ -598,5 +598,14 @@
   "welcomeGetStarted": "Get started",
   "welcomeHaveAccount": "I already have an account",
   "welcomeParentNote": "MindRace is set up by a parent or guardian.",
-  "welcomeTitle": "Learn daily. Race your mind. Win big."
+  "welcomeTitle": "Learn daily. Race your mind. Win big.",
+  "settingsDeleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Every child profile, all laps, points, coins, streaks, badges and study progress will be deleted, and you will be signed out for good.",
+  "deleteAccountKept": "We keep only the record that a parent gave consent (version and date), because the law requires us to prove it.",
+  "deleteAccountConfirm": "Delete everything",
+  "deleteAccountCancel": "Keep my account",
+  "deleteAccountWorking": "Deleting…",
+  "deleteAccountFailed": "Not everything was deleted. Check your connection and try again.",
+  "deleteAccountSignInAgain": "Please sign in again, then delete the account."
 }

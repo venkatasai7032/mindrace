@@ -19,7 +19,7 @@ This phase also records, in plain language, the four features that are
 | Error funnel | `lib/core/analytics/error_reporter.dart` | `FlutterError.onError` installed in `bootstrap()` |
 | Event call sites | quiz settle, three games, revision, pass purchase | 6 real emissions |
 | Ledger check | `lib/features/lap/domain/ledger_check.dart` | pure, 5 unit tests |
-| Rules tests | `test/rules/` (Node + emulator) | 22 cases, written not yet run |
+| Rules tests | `test/rules/` (Node + emulator) | 21 cases (Phase 7) + 4 deletion cases (Phase 9), written not yet run |
 | Ledger-kind guard | `tool/check_project.py` §7 | catches the Phase 6 class of bug forever |
 | Tests | `test/analytics/*`, `test/lap/ledger_check_test.dart` | 14 cases |
 

@@ -108,7 +108,10 @@ service cloud.firestore {
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.email == resource.data.email;
 
-      allow delete: if false;
+      // Account deletion (Phase 9, DPDP right to erasure). The client deletes the
+      // subtree first and the Auth user last; see features/profile/data/
+      // account_deletion.dart.
+      allow delete: if isSelf(uid);
 
       // ------------------------------------------------------------- child profile
       match /children/{childId} {
@@ -165,7 +168,7 @@ service cloud.firestore {
           && request.resource.data.streak.current <= resource.data.streak.current + 1
           && request.resource.data.streak.longest <= resource.data.streak.longest + 1;
 
-        allow delete: if false;
+        allow delete: if isSelf(uid);
       }
     }
 
@@ -201,7 +204,7 @@ service cloud.firestore {
         && request.resource.data.dueDateKey is string
         && request.resource.data.dueDateKey.size() == 8;
 
-      allow delete: if false;
+      allow delete: if isSelf(uid);
     }
 
     // --------------------------------------------------------- consent (DPDP)
@@ -327,7 +330,10 @@ service cloud.firestore {
             || (request.resource.data.bonusAwarded == true
                 && request.resource.data.status == 'complete'));
 
-      allow delete: if false;
+      // Erasure only: a parent may delete their own child's lap. Replays are
+      // still safe — LapEngine.payOnlyNew pays nothing for a line that already
+      // exists, and the day ceilings in this file bound what one date can earn.
+      allow delete: if signedIn() && resource.data.parentUid == request.auth.uid;
     }
 
     // ---------------------------------------------------------- pointEvents
@@ -362,7 +368,10 @@ service cloud.firestore {
              'xp', 'coins', 'source', 'createdAt'
            ]);
 
-      allow update, delete: if false;
+      // Never updated. Deletable only by the owning parent, and only as part of
+      // account/data deletion — the app's own flow never deletes a line.
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.parentUid == request.auth.uid;
     }
 
     // Everything else is closed until the phase that needs it opens it explicitly.

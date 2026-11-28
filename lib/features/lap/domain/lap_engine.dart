@@ -4,6 +4,21 @@ import 'child_progress.dart';
 import 'lap_state.dart';
 import 'streak_rules.dart';
 
+/// The result of "pay only what is not already in the ledger".
+///
+/// `awards` is what the engine *wants* to pay; [written] is what the ledger is
+/// still missing. If a line already exists (a retried write, or a lap document
+/// that was deleted and replayed), its XP and coins are taken back out of the
+/// child totals and the lap counters — otherwise a delete-and-retry loop would
+/// mint points with no ledger line to prove it.
+class PayResult {
+  const PayResult({required this.lap, required this.child, required this.written});
+
+  final LapState lap;
+  final ChildProgress child;
+  final List<LapAward> written;
+}
+
 /// One line in the append-only points ledger (`pointEvents/{eventId}`).
 ///
 /// The ledger exists so that a disputed day can be replayed line by line
@@ -308,6 +323,48 @@ class LapEngine {
       child: nextChild,
       awards: awards,
       completedNow: completedNow,
+    );
+  }
+
+  /// Keep only the awards the ledger does not already hold, and take the
+  /// duplicates back out of the counters.
+  ///
+  /// This is the belt to the ledger's braces: even if a lap document is deleted
+  /// and re-created (Phase 9 gives parents a real delete), replaying the same
+  /// task or the same quiz answer pays **nothing**, because its deterministic
+  /// event id already exists.
+  static PayResult payOnlyNew({
+    required LapState lap,
+    required ChildProgress child,
+    required List<LapAward> awards,
+    required Set<String> existingEventIds,
+    required String childId,
+    required String dateKey,
+  }) {
+    int duplicateXp = 0;
+    int duplicateCoins = 0;
+    final List<LapAward> written = <LapAward>[];
+
+    for (final LapAward award in awards) {
+      if (existingEventIds.contains(award.eventId(childId, dateKey))) {
+        duplicateXp += award.xp;
+        duplicateCoins += award.coins;
+      } else {
+        written.add(award);
+      }
+    }
+
+    if (duplicateXp == 0 && duplicateCoins == 0) {
+      return PayResult(lap: lap, child: child, written: written);
+    }
+
+    return PayResult(
+      lap: lap.copyWith(
+        xpEarned: lap.xpEarned - duplicateXp,
+        coinsEarned: lap.coinsEarned - duplicateCoins,
+      ),
+      child: child.adding(xp: -duplicateXp, coins: -duplicateCoins),
+      written: written,
     );
   }
 }

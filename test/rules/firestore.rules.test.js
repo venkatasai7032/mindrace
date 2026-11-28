@@ -26,6 +26,7 @@ const {
   setDoc,
   updateDoc,
   getDoc,
+  deleteDoc,
   serverTimestamp,
 } = require('firebase/firestore');
 
@@ -383,5 +384,32 @@ describe('reads', () => {
 
     const other = testEnv.authenticatedContext('someone_else').firestore();
     await assertFails(getDoc(childRef(other)));
+  });
+});
+
+describe('deletion (DPDP erasure / Play requirement)', () => {
+  it('lets the owning parent delete their own lap', async () => {
+    const db = testEnv.authenticatedContext(PARENT).firestore();
+    await assertSucceeds(deleteDoc(lapRef(db)));
+  });
+
+  it('refuses deletion by a different signed-in user', async () => {
+    const other = testEnv.authenticatedContext('someone_else').firestore();
+    await assertFails(deleteDoc(doc(other, 'laps', LAP_ID)));
+    await assertFails(deleteDoc(doc(other, 'pointEvents', `${CHILD}_${DATE}_task_t1`)));
+    await assertFails(deleteDoc(doc(other, 'parents', PARENT)));
+    await assertFails(deleteDoc(doc(other, 'parents', PARENT, 'children', CHILD)));
+  });
+
+  it('still refuses deletion to a signed-out user', async () => {
+    const anon = testEnv.unauthenticatedContext().firestore();
+    await assertFails(deleteDoc(doc(anon, 'laps', LAP_ID)));
+    await assertFails(deleteDoc(doc(anon, 'parents', PARENT)));
+  });
+
+  it('never allows updating a ledger line, even for the owner', async () => {
+    const db = testEnv.authenticatedContext(PARENT).firestore();
+    const ref = doc(db, 'pointEvents', `${CHILD}_${DATE}_task_t1`);
+    await assertFails(updateDoc(ref, { xp: 999 }));
   });
 });
