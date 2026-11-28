@@ -57,8 +57,11 @@ class PremiumLimits {
   static bool fullWeeklyReport({required bool premiumActive, bool? enforced}) =>
       !PremiumLimits.enforced(enforced: enforced) || premiumActive;
 
-  /// What the paywall advertises. Kept as strings so the copy can live in the
-  /// plan cards without a second list drifting out of sync.
+  /// The comparison the paywall advertises, as English values for the tests to
+  /// assert against the gates above. The screen itself prints the translated
+  /// labels and the same `AppConfig` numbers — this list exists so a claim like
+  /// "3 children" that the code no longer honours fails a test instead of
+  /// shipping.
   static List<PremiumBenefit> get benefits => <PremiumBenefit>[
         PremiumBenefit(
           id: 'children',
