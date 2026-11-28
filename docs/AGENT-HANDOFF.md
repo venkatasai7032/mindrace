@@ -1,0 +1,245 @@
+# AGENT-HANDOFF — read this first, in a new chat
+
+> Purpose: everything a fresh agent needs to continue MindRace **without re-reading 5,700 lines
+> of docs**. Written 28 Nov 2026 at commit `dc5ea1a` (Phases 0–11). If reality disagrees with this
+> file, **reality wins** — fix this file in the same commit.
+
+---
+
+## 0. The one-paragraph brief
+
+Nenu "MindRace" ane Flutter app build chesthunnanu (school students 6-10th class, Telugu+English,
+parent-managed accounts, Firebase, DPDP/Play Families compliance). A child opens the app each day
+and runs one **Lap**: 3 healthy-habit tasks + a 15-question quiz ladder + a brain game, earning XP,
+coins, streaks, levels and badges. A parent owns the account and sees a weekly habit report.
+Phase 7b (Cloud Functions) is **not started** — there is no Blaze plan.
+
+---
+
+## 1. Repo, branches, what is where
+
+| Thing | Value |
+|---|---|
+| Repo | `github.com/venkatasai7032/mindrace` (public) |
+| `main` | `0b3ae0b` — empty placeholder (`# mindrace` README only) |
+| Work branch | `arena/caf24fa8-mindrace` → `dc5ea1a`, **PR #1 open** |
+| All phases 0–11 | in `dc5ea1a`, fast-forward of `main` (no merge base divergence) |
+| `android/` | **deliberately not in git** — created on the laptop with `flutter create .` (see `docs/RUN-ON-PHONE.md` §3) |
+| Secrets | `google-services.json`, `lib/firebase_options.dart`, `.firebaserc`, keystores are gitignored — never commit them |
+
+> ⚠️ **Branch reality check.** The Arena session branch (`arena/c4e34b0f-mindrace`) is often **not**
+> the branch that holds the code. Always `git fetch origin`, then check where `dc5ea1a` (or newer)
+> lives before writing anything. If the session branch sits on `main`'s empty commit, fast-forward
+> it from the work branch **before** making changes, or the "fix" lands in a repo with no app in it.
+
+Status of each phase: see the table at the top of [`README.md`](../README.md). Everything through 11
+is "code in repo"; **nothing has ever been compiled** (see §4).
+
+---
+
+## 2. Actually read these (in this order)
+
+| # | File | Why |
+|---|---|---|
+| 1 | [`README.md`](../README.md) | phase-by-phase "what actually shipped", architecture, ground rules |
+| 2 | [`docs/00-product-spec.md`](00-product-spec.md) | the Lap, economy §7, gates §9, metrics |
+| 3 | [`docs/07-open-decisions.md`](07-open-decisions.md) | 14 decisions; D2/D4/D7/D8 applied as defaults; 12 assumptions; 5 honest risks |
+| 4 | [`docs/PHASE2-LAP-ENGINE.md`](PHASE2-LAP-ENGINE.md) | **the core**: 04:00 IST day, earn table, transaction, rules, Functions migration path |
+| 5 | [`docs/PHASE3-QUIZ-ENGINE.md`](PHASE3-QUIZ-ENGINE.md) | ladder, pit stops, lifelines, deterministic draw, `correctIndex` honesty gap |
+| 6 | [`docs/PHASE4-GAMES.md`](PHASE4-GAMES.md) · [`PHASE5`](PHASE5-LEARN-SRS.md) · [`PHASE6`](PHASE6-PROGRESS.md) | games, SRS, badges/Pit Stop Pass + the ledger-kind bug that shipped |
+| 7 | [`docs/PHASE7-HARDENING.md`](PHASE7-HARDENING.md) | analytics contract, error funnel, **what needs Functions (7b)** |
+| 8 | [`docs/PHASE8-CONTENT.md`](PHASE8-CONTENT.md) · [`PHASE9`](PHASE9-RELEASE.md) · [`PHASE10`](PHASE10-GROWTH.md) | content pipeline, Play blockers + Data Safety, launch runbook |
+| 9 | [`docs/PHASE11-BILLING.md`](PHASE11-BILLING.md) · [`PHASE11-TEACHER.md`](PHASE11-TEACHER.md) | premium (flag off) and teacher (flag off, needs legal answer) |
+| 10 | [`docs/RUN-ON-PHONE.md`](RUN-ON-PHONE.md) | Windows → Firebase → USB → `flutter run`, Spark plan only |
+
+`docs/01`–`06` are the Phase 0 set (flows, screens, data model, brand, compliance, metrics). Read
+`03-data-model.md` before touching Firestore; read `05-compliance-and-safety.md` before touching
+anything a child can see.
+
+---
+
+## 3. Working rules for the agent (from the founder, verbatim in spirit)
+
+1. **You cannot compile Flutter here.** Write compile-safe code. If in doubt, **do not add `const`**.
+   Never `const BorderRadius.circular(...)`, never `const EdgeInsets.zero`.
+2. No duplicate member names in a class. No clashing with Flutter built-ins (`Badge`, `Card`,
+   `Chip`, `Text`…). When a constructor signature changes, **update every caller before pushing**.
+3. No deprecated APIs — `withOpacity` → `withValues`, etc.
+4. When fixing, decide **"code is wrong" or "test is wrong"** and say which. **Never change a test
+   just to make it pass.**
+5. **Do not change** `firestore.rules`, the earn table (`AppConfig` amounts / `EarnTable`), or the
+   consent flow as a side effect of an unrelated fix. Those three are the product's spine.
+6. Info lints (`trailing_commas`, `prefer_const_constructors`, unused ARB keys) are **ignored**.
+   Errors and warnings are not.
+7. Every deliverable ends with: **what changed, what was NOT verified, known risks.**
+8. Push one deliverable at a time (tool-call limits are irrelevant; context is the limit).
+
+---
+
+## 4. The hard truth about verification
+
+**No Flutter SDK exists in the agent sandbox.** `which flutter` is empty. Therefore:
+
+| Command | Runs here? | Last known result |
+|---|---|---|
+| `python3 tool/check_project.py` | ✅ | **passes** (imports, ARB te/en parity, bracket balance, ledger-kind ↔ rules cross-check, `in_app_purchase` containment) |
+| `python3 tool/build_content.py --check` | ✅ | **passes** — 10 tasks · 145 questions (45 reviewed + 100 draft) · 24 cards |
+| `node test/rules` (Firestore emulator) | ❌ (no Java) | **never run** — 25 rules cases written |
+| `flutter pub get` / `analyze` / `test` | ❌ | **never run on this code** |
+
+So: **`flutter analyze` output is the source of truth for compile errors**, and the founder pastes it
+in. Treat the first analyze run as a code review, not a formality. Expected first-failure surface,
+in order of likelihood:
+
+1. **i18n key drift** — a widget calls `l10n.someKey` that `lib/l10n/app_en.arb` lacks (the static
+   checker only finds *unused* keys, not missing ones).
+2. **`const` misuse** on `BorderRadius`/`EdgeInsets`/theme-derived values.
+3. **Constructor drift** across `AppButton`, `AppCard`, `AppTextField`, `SectionHeader` callers.
+4. **Strict-mode complaints** — `analysis_options.yaml` enables `strict-casts`, `strict-inference`,
+   `strict-raw-types`, plus `unawaited_futures` and `use_build_context_synchronously` (the last one
+   bites in every `await` → `context` sequence).
+5. Only then: real logic. The domain layer is pure Dart with ~284 cases against it, so logic
+   failures are less likely than wiring failures.
+
+**Documented vs actual numbers:** the docs say "34 test files, 284 cases". A raw grep today counts
+**281 `test(` + 3 `testWidgets(` = 284**, across 35 dart files in `test/`. Consistent — but nobody
+has ever seen them execute.
+
+---
+
+## 5. Architecture in 12 lines
+
+```
+main.dart → bootstrap.dart (Firebase, App Check optional, error funnel) → app.dart (MaterialApp.router)
+router.dart  — ONE pure redirect function = the whole onboarding state machine (unit-tested)
+core/        config, constants, analytics (closed event enum), content (manifest + safe refresh),
+             errors, providers, services (prefs, Keystore PIN), utils, widgets
+features/    auth · onboarding · shell(5 tabs) · lap · quiz · games · learn · progress · track ·
+             profile · premium · teacher · settings
+Firestore    parents/{uid} · parents/{uid}/children/{cid} · parents/{uid}/children/{cid}/srs/{cardId}
+             laps/{childId}_{dateKey} · pointEvents/{childId}_{dateKey}_{kind}_{refId}
+assets/      content/{daily_tasks,questions,flashcards,manifest}.json   (content is DATA not code)
+tool/        check_project.py (static gate) · build_content.py (validator + manifest)
+```
+
+**Five principles the code actually enforces** (not just documents):
+
+1. **Rules are the source of truth.** No client mints progress: amounts come from the earn table,
+   ledger ids are deterministic (a retry is a no-op), the ledger is append-only.
+2. **Consent before collection.** No child document, token or event exists before `consents/*`.
+3. **One redirect function** decides the whole onboarding state machine.
+4. **No `Ref` in actions or repositories** — dependencies are plain objects, hence testable.
+5. **Every string is translated**, and the checker fails the build on te/en drift.
+
+---
+
+## 6. Firepower: the economy and its referee
+
+| Action | XP | Coins | Cap / rule |
+|---|---|---|---|
+| Daily task | 10 | 5 | 3 per lap, each task id once |
+| Lap complete | 25 | 25 | `bonusAwarded` flips once |
+| Streak bonus | `5 × min(streak,7)` | 0 | paid once, on the transition to complete |
+| Quiz answer (easy/med/hard) | 10 / 20 / 40 | 2 | ≤ 15 answers |
+| Quiz finish / perfect | +10 / +50 | +15 / +20 | `quiz.settled` latch = one paid ladder a day |
+| Game (first 2 distinct kinds) | 15 | 10 | 3rd+ game = practice, no ledger line |
+| Flashcard review | 2 | 0 | 40 XP/day practice cap |
+| Pit Stop Pass | 0 | **−150** | max hold 2; the only negative ledger row |
+
+Day ceilings in `firestore.rules`: **600 XP / 130 coins** per lap document, matching
+`AppConfig.maxXpPerDayLap` / `maxCoinsPerDayLap`. `tool/check_project.py` cross-checks every
+`LapAward.kind*` constant against the rules whitelist — that guard exists because Phase 6 actually
+shipped a build where quiz/game/practice ledger writes were `permission-denied` in production while
+every unit test passed. **Never remove that check.**
+
+Known, accepted cheat vectors (documented, not bugs to "fix" casually):
+
+| Vector | Status |
+|---|---|
+| Device clock change farms lap days | detectable via `createdAt = request.time`; real fix = Phase 7b |
+| Modified APK loops the transaction | rules bound each write, not rate; real fix = Functions |
+| `correctIndex` ships in the bundle | Phase 7b `gradeQuizAnswer` callable; plan in PHASE3 §8 |
+| Premium entitlement is client-side | `serverVerified` field exists for Phase 7b |
+| Erasure replay (delete a lap, redo it) | `LapEngine.payOnlyNew` pays nothing for an existing ledger id |
+
+---
+
+## 7. The three off switches (do not flip casually)
+
+| Flag | Value | What flipping it means |
+|---|---|---|
+| `AppConfig.premiumEnabled` | `false` | Needs Play Console products + payments KYC + the 13-step test plan in PHASE11-BILLING §4. While false, `PremiumLimits` is a no-op and no price or buy button exists. |
+| `AppConfig.teacherEnabled` | `false` | Needs **a lawyer's answer** on who is the Data Fiduciary + per-child consent toggle. Enabling before that is a DPDP breach, not a feature. See PHASE11-TEACHER §3/§7. |
+| `AppConfig.analyticsEnabled` | `false` | Off until a real sink (`firebase_analytics` or first-party) is added and verified on a device. |
+
+Also inert by design: `lapRequiresQuizAndGame = false` (Phase 2 semantics — flipping it to `true`
+requires resetting beta streaks once, see PHASE2 §3), `showDraftQuestions = false` (100 authored
+questions are hidden until a Telugu-speaking teacher marks them `reviewed`), `contentBaseUrl = ''`
+(offline-only today).
+
+---
+
+## 8. Compliance is not decoration
+
+- **DPDP:** consent record before any child data (`consents/{id}`, append-only), erasure via in-app
+  delete (Auth user deleted **last**), grievance officer named in `AppConfig`, data in
+  `asia-south1` (Mumbai).
+- **Play Families:** no ads SDK, no AAID, no Google Sign-In (email+password only), no chat/UGC ever,
+  no coin sales for money, parent PIN gates every purchase and every parent view.
+- **Before any Play submission:** re-run the release gate in
+  [`docs/05-compliance-and-safety.md`](05-compliance-and-safety.md) §13, and keep the Data Safety
+  answers in PHASE9 §4 in sync with §7 of `05` **in the same commit**.
+- Privacy policy wording lives in `docs/PRIVACY-POLICY.md` **and** `lib/core/constants/legal_texts.dart`.
+  They must agree; both still need a native Telugu review.
+
+---
+
+## 9. Content: 45 reviewed, 100 drafts, 355 to write
+
+The pipeline is done; the *questions* are the bottleneck. `python3 tool/build_content.py` validates
+(4 distinct options, both languages, tier minimums) and writes `assets/content/manifest.json` with a
+version + sha256. Drafts are parsed, validated, then **dropped** before a child sees them.
+
+Honest framing from `07-open-decisions.md` risk #4: *a solo founder + AI tools can ship this UI in
+10 weeks, but cannot ship 500 reviewed questions in 10 weeks.* Start content hiring in parallel with
+code; do not list "500 questions" anywhere until `tool/build_content.py` prints it.
+
+---
+
+## 10. What the next chat should do, in order
+
+1. `git fetch origin` → confirm where `dc5ea1a`+ lives → get the session branch onto it (§1 warning).
+2. Run the two sandbox checks (`check_project.py`, `build_content.py --check`) to confirm a clean base.
+3. **Wait for the founder's `flutter analyze` output** (Windows, Flutter 3.38.9). Do not guess.
+4. Triage analyze output: group by file, decide code-vs-config, fix in small pushes with a one-line
+   reason each. Then `flutter test` output arrives — triage the same way, and **never** edit a test to
+   make it pass without saying why the test was wrong.
+5. Only after `analyze` + `test` are green: Phase 7b (Functions) or content growth. Not before —
+   Phase 7b is a Blaze-plan decision, and the roadmap explicitly gates wider launch on D7 retention.
+
+### Honest TODO list (nothing here is hidden in a doc)
+
+- [ ] `flutter analyze` / `flutter test` have **never** run → first real signal pending
+- [ ] Firestore rules tests written, never executed (needs Java + emulator)
+- [ ] `android/` folder does not exist in git (created per machine by `flutter create .`)
+- [ ] Web `/delete` form + legal entity/address/grievance phone → Play blockers (PHASE9 §8)
+- [ ] Phase 7b: server grading, leaderboard, Weekly Grand Race, FCM — all need Blaze
+- [ ] Premium receipt verification (R1–R3 in PHASE11-BILLING §5)
+- [ ] Teacher dashboard: blocked on legal answer, not on code
+- [ ] Telugu review of policy, `legal_texts.dart`, and every store listing string
+- [ ] No brand fonts bundled yet (`pubspec.yaml` fonts block is commented out) → Telugu may render
+      with the system font; device check needed
+- [ ] Real-device profile run on a low-end phone (Redmi 9A class) before beta
+
+---
+
+## 11. Ready-made prompt for the next chat
+
+```
+MindRace (Flutter, classes 6-10, te+en, Firebase, DPDP/Play Families). Read docs/AGENT-HANDOFF.md
+first, then README.md and the PHASE docs it lists. Code is at commit dc5ea1a on branch
+arena/caf24fa8-mindrace (PR #1). You cannot compile Flutter — write compile-safe code, no extra
+const, no deprecated APIs, never change firestore.rules / the earn table / the consent flow, and
+never edit a test just to make it pass. Below is my flutter analyze output; group it, say which are
+code vs config, fix in small pushes.
+```

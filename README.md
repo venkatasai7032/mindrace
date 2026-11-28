@@ -235,6 +235,7 @@ Blaze plan, and receipt verification needs a server.
 
 | # | File | What's inside |
 |---|---|---|
+| — | [`docs/AGENT-HANDOFF.md`](docs/AGENT-HANDOFF.md) | **Start here in a new chat**: branch map, what has never been compiled, the earn table, the three off switches, the TODO list |
 | 00 | [`docs/00-product-spec.md`](docs/00-product-spec.md) | Vision, personas, the Lap, economy, features, metrics, risks, roadmap |
 | 01 | [`docs/01-user-flows.md`](docs/01-user-flows.md) | Onboarding/consent, daily loop, quiz, games, SRS, paywall, deletion |
 | 02 | [`docs/02-screen-inventory.md`](docs/02-screen-inventory.md) | 43 screens: purpose, states, priority, phase |
