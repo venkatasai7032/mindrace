@@ -25,6 +25,7 @@ class LapAward {
   static const String kindQuizFinish = 'quiz_finish';
   static const String kindQuizPerfect = 'quiz_perfect';
   static const String kindGamePlayed = 'game_played';
+  static const String kindPractice = 'practice';
 
   /// `task` | `lap_bonus` | `streak_bonus` (quiz/game kinds arrive in Phase 3/4).
   final String kind;
@@ -90,6 +91,14 @@ class LapAward {
         xp: xp,
         coins: AppConfig.gameCoins,
       );
+
+  /// One spaced-repetition card (Phase 5): 25% of a correct answer = 2 XP,
+  /// never coins, capped at `AppConfig.practiceXpPerDay` by the lap document.
+  const LapAward.practice(String cardId)
+      : kind = kindPractice,
+        refId = cardId,
+        xp = AppConfig.practiceXpPerCard,
+        coins = 0;
 
   /// Deterministic id (data-model decision D2) — a retried write hits the same
   /// document instead of paying twice.

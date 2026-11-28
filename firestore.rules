@@ -70,7 +70,9 @@ service cloud.firestore {
         || (d.kind == 'quiz_finish' && d.xp == 10 && d.coins == 15)
         || (d.kind == 'quiz_perfect' && d.xp == 50 && d.coins == 20)
         // Phase 4 games: 15 XP / 10 coins, at most two paid kinds a day
-        || (d.kind == 'game_played' && d.xp == 15 && d.coins == 10);
+        || (d.kind == 'game_played' && d.xp == 15 && d.coins == 10)
+        // Phase 5 practice: 25% of a task (2 XP), never coins
+        || (d.kind == 'practice' && d.xp == 2 && d.coins == 0);
     }
 
     // ------------------------------------------------------------ parent account
@@ -158,6 +160,41 @@ service cloud.firestore {
       }
     }
 
+    // ------------------------------------------------- spaced repetition (SRS)
+    // parents/{uid}/children/{childId}/srs/{cardId} — Phase 5.
+    // One document per card the child has actually studied. No money here, so
+    // the bounds are about shape, not about anti-minting: reps only ever grow
+    // by one, the ease factor stays inside SM-2's range, and an interval can
+    // never exceed 120 days.
+    match /parents/{uid}/children/{childId}/srs/{cardId} {
+      allow read: if isSelf(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.cardId == cardId
+        && request.resource.data.reps == 1
+        && request.resource.data.lapses is int
+        && request.resource.data.lapses <= 1
+        && request.resource.data.ease >= 1.3
+        && request.resource.data.ease <= 2.8
+        && request.resource.data.intervalDays >= 1
+        && request.resource.data.intervalDays <= 120
+        && request.resource.data.dueDateKey is string
+        && request.resource.data.dueDateKey.size() == 8;
+
+      allow update: if isSelf(uid)
+        && request.resource.data.cardId == resource.data.cardId
+        && request.resource.data.reps == resource.data.reps + 1
+        && request.resource.data.lapses >= resource.data.lapses
+        && request.resource.data.ease >= 1.3
+        && request.resource.data.ease <= 2.8
+        && request.resource.data.intervalDays >= 1
+        && request.resource.data.intervalDays <= 120
+        && request.resource.data.dueDateKey is string
+        && request.resource.data.dueDateKey.size() == 8;
+
+      allow delete: if false;
+    }
+
     // --------------------------------------------------------- consent (DPDP)
     // Append-only audit trail. Withdrawal writes a NEW document; the original is
     // never mutated, so we can always prove what was agreed to and when.
@@ -207,6 +244,7 @@ service cloud.firestore {
         && request.resource.data.coinsEarned == 0
         && request.resource.data.quiz.settled == false
         && request.resource.data.quiz.score == 0
+        && request.resource.data.practiceXp == 0
         && request.resource.data.game.sessions == 0
         && request.resource.data.game.paidKinds.size() == 0
         && request.resource.data.createdAt == request.time
@@ -223,7 +261,7 @@ service cloud.firestore {
         && request.resource.data.lapId == resource.data.lapId
         && hasOnlyChanged([
              'tasks', 'quiz', 'game', 'status', 'bonusAwarded',
-             'xpEarned', 'coinsEarned', 'completedAt', 'updatedAt'
+             'xpEarned', 'coinsEarned', 'practiceXp', 'completedAt', 'updatedAt'
            ])
         // the day's task list is fixed at creation
         && request.resource.data.tasks.ids == resource.data.tasks.ids
@@ -256,6 +294,10 @@ service cloud.firestore {
         && (request.resource.data.quiz.settled == resource.data.quiz.settled
             || (request.resource.data.quiz.settled == true
                 && request.resource.data.quiz.status == 'finished'))
+        // ---- Phase 5 practice: 2 XP per card, 40 XP a day
+        && request.resource.data.practiceXp
+             <= resource.data.practiceXp + 2
+        && request.resource.data.practiceXp <= 40
         // ---- Phase 4 games: one more session per write, two paid kinds a day
         && request.resource.data.game.sessions
              <= resource.data.game.sessions + 1

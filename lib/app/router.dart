@@ -11,6 +11,7 @@ import '../features/games/presentation/play/memory_game_screen.dart';
 import '../features/games/presentation/play/quick_maths_screen.dart';
 import '../features/games/presentation/play/sequence_game_screen.dart';
 import '../features/learn/presentation/learn_screen.dart';
+import '../features/learn/presentation/revision_screen.dart';
 import '../features/onboarding/presentation/add_child_screen.dart';
 import '../features/onboarding/presentation/adult_check_screen.dart';
 import '../features/onboarding/presentation/audience_gate_screen.dart';
@@ -128,7 +129,16 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(path: routeLearn, builder: (context, state) => const LearnScreen()),
+              GoRoute(
+                path: routeLearn,
+                builder: (context, state) => const LearnScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'revision',
+                    builder: (context, state) => const RevisionScreen(),
+                  ),
+                ],
+              ),
             ],
           ),
           StatefulShellBranch(

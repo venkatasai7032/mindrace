@@ -102,6 +102,12 @@ class AppConfig {
   static const int maxXpPerDayLap = 600;
   static const int maxCoinsPerDayLap = 130;
 
+  // --------------------------------------------------------- practice (SRS)
+  /// Earn table row "Practice quiz": 25% of a correct answer, coins 0,
+  /// capped at 40 XP a day. A card review is therefore 2 XP.
+  static const int practiceXpPerCard = 2;
+  static const int practiceXpPerDay = 40;
+
   // ---------------------------------------------------------------- economy
   /// Kept here so Phase 2's points engine and Phase 6's level screen agree.
   static const int lapBonusXp = 25;

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/config/app_config.dart';
 import '../../games/domain/game_rules.dart';
 import '../domain/child_progress.dart';
 import '../domain/lap_engine.dart';
@@ -357,6 +358,73 @@ class LapRepository {
         );
 
         return LedgerWrite(lap: next, child: child, awards: awards);
+      });
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
+  // --------------------------------------------------------------- practice
+
+  /// One spaced-repetition card (Phase 5): 2 XP, no coins, at most
+  /// `AppConfig.practiceXpPerDay` a day. The ledger id contains the card id, so
+  /// re-reviewing the same card the same day pays once.
+  Future<LedgerWrite> awardPractice({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+    required List<String> taskIds,
+    required int classLevel,
+    required String medium,
+    required String cardId,
+  }) async {
+    final DocumentReference<Map<String, dynamic>> lapRef = _lapRef(childId, dateKey);
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
+
+    try {
+      return await _db.runTransaction<LedgerWrite>((Transaction transaction) async {
+        final LapDaySnapshot day = await _read(
+          transaction: transaction,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          taskIds: taskIds,
+          classLevel: classLevel,
+          medium: medium,
+        );
+
+        if (day.lap.practiceXp >= AppConfig.practiceXpPerDay) {
+          return LedgerWrite(
+            lap: day.lap,
+            child: day.child,
+            awards: const <LapAward>[],
+          );
+        }
+
+        final LapAward award = LapAward.practice(cardId);
+        final LapState next = day.lap.copyWith(
+          practiceXp: day.lap.practiceXp + award.xp,
+          xpEarned: day.lap.xpEarned + award.xp,
+        );
+        final ChildProgress child = day.child
+            .adding(xp: award.xp)
+            .withLastActive(dateKey);
+
+        await _commit(
+          transaction: transaction,
+          creating: day.creating,
+          lapRef: lapRef,
+          childRef: childRef,
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          lap: next,
+          child: child,
+          awards: <LapAward>[award],
+          completedNow: false,
+        );
+
+        return LedgerWrite(lap: next, child: child, awards: <LapAward>[award]);
       });
     } on FirebaseException catch (error) {
       throw AppFailure.fromFirestore(error);

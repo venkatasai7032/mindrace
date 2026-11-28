@@ -206,6 +206,57 @@
   "howTitle": "How MindRace works",
   "lapGame": "Brain game",
   "lapQuiz": "15-question quiz",
+  "learnDeckSize": "{n} cards in your deck",
+  "@learnDeckSize": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNewToday": "{n} new cards today",
+  "@learnNewToday": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNoCards": "Nothing due today — come back tomorrow",
+  "learnPracticeLeft": "Practice XP left today: {xp}",
+  "@learnPracticeLeft": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionBody": "{due} due · {fresh} new",
+  "@learnRevisionBody": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionTitle": "Today's revision",
+  "learnStartRevision": "Start revision",
+  "learnSubjectsTitle": "Your subjects",
+  "learnTechnique1Body": "Say the answer out loud before you flip the card. Saying it is what makes it stick.",
+  "learnTechnique1Title": "Say it out loud",
+  "learnTechnique2Body": "Three short sessions beat one long one. 10 minutes a day is enough.",
+  "learnTechnique2Title": "Little and often",
+  "learnTechnique3Body": "Come back tomorrow — the app schedules each card for the day you are about to forget it.",
+  "learnTechnique3Title": "Trust the spacing",
+  "learnTechniquesTitle": "Study techniques",
+  "learnTitle": "Learn",
   "meClassMedium": "Class {classLevel} · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (en)",
@@ -367,6 +418,26 @@
   "quizWonTitle": "You won the ladder!",
   "quizWrongTitle": "Not this time",
   "resetSent": "Password reset link sent to your email.",
+  "revisionAgain": "Again",
+  "revisionDoneBody": "Cards scheduled. Practice XP is capped at 40 a day.",
+  "revisionDoneTitle": "Revision done",
+  "revisionEasy": "Easy",
+  "revisionFinish": "Finish",
+  "revisionFlipHint": "Think, then flip",
+  "revisionGood": "Good",
+  "revisionProgress": "Card {current} of {total}",
+  "@revisionProgress": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionShowAnswer": "Show answer",
   "savePinAction": "Save PIN",
   "sendResetAction": "Send link",
   "settingsAbout": "About",

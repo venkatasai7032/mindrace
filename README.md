@@ -23,7 +23,7 @@ Families policy and India's DPDP Act, 2023.
 | **2** | Track + Daily Tasks + streak + points engine (Firestore transaction + rules, **no Cloud Functions**) | ✅ **Done — code in repo** |
 | **3** | Koteswarudu-style quiz engine (15-question ladder, pit stops, lifelines, **no Cloud Functions**) | ✅ **Done — code in repo** |
 | **4** | Games (memory, sequence, quick maths), 2 paid sessions/day, **no Cloud Functions** | ✅ **Done — code in repo** |
-| 5 | Learn + flashcards + spaced revision | ⏳ |
+| **5** | Learn + flashcards + spaced revision (SM-2-lite, 40 XP practice cap) | ✅ **Done — code in repo** |
 | 6 | Levels, badges, leaderboard, Weekly Grand Race | ⏳ |
 | 7 | Analytics, Crashlytics, performance, rules hardening | ⏳ |
 | 8 | Content pipeline (500 questions, 30 tasks, 100 tips) | ⏳ |
@@ -71,7 +71,7 @@ python3 tool/check_project.py
 | **Security** | Rules that scope every read/write to the owning parent and **refuse a child created with non-zero XP/coins** |
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
-| **i18n** | 236 strings in English + Telugu, no hardcoded UI text |
+| **i18n** | 261 strings in English + Telugu, no hardcoded UI text |
 | **Testing** | 13 test files, 120 cases: validators, PIN hashing, level maths, **router gate**, button widget, the Phase 2 lap engine (47 cases) and the Phase 3 quiz ladder (42 cases) — plus a static checker that runs without the Flutter SDK |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
 
@@ -128,6 +128,20 @@ data migration**.
 
 ---
 
+## What Phase 5 actually contains
+
+| Area | Built |
+|---|---|
+| **Deck** | 24 cards in Telugu + English (`assets/content/flashcards.json`) — maths 6, science 6, social 6, english 6, each with a one-line answer |
+| **Scheduler** | SM-2-lite with three honest buttons: Again → tomorrow, Good → `interval × ease`, Easy → `interval × ease × 1.3`; ease clamped 1.3–2.8, interval 1–120 days |
+| **Queue** | due cards first (most overdue wins), then up to 5 new cards for the child's class, 20 cards per session max |
+| **Rewards** | 2 XP per card (25% of a task), **no coins**, hard-capped at 40 XP a day by the lap document — ledger kind `practice` |
+| **Storage** | `parents/{uid}/children/{cid}/srs/{cardId}` per card, shape-bounded by rules (reps +1, ease 1.3–2.8, interval 1–120) |
+| **Screens** | Learn tab (queue summary, practice XP left, subject counts, three study techniques) + revision screen (flip, rate, progress) |
+| **Honesty** | the app says "practice XP left today" instead of silently paying nothing |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -144,6 +158,7 @@ data migration**.
 | — | [`docs/PHASE2-LAP-ENGINE.md`](docs/PHASE2-LAP-ENGINE.md) | **Lap engine, earn table, rules model, tests, Functions migration path** |
 | — | [`docs/PHASE3-QUIZ-ENGINE.md`](docs/PHASE3-QUIZ-ENGINE.md) | **Quiz ladder, pit stops, lifelines, timers, quiz rules, server-grading plan** |
 | — | [`docs/PHASE4-GAMES.md`](docs/PHASE4-GAMES.md) | **Three games, paid-session cap, game rules, practice honesty** |
+| — | [`docs/PHASE5-LEARN-SRS.md`](docs/PHASE5-LEARN-SRS.md) | **Flashcards, SM-2-lite spacing, queue rules, practice XP cap** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -174,15 +189,17 @@ lib/
 │   ├── lap/                   # Phase 2: day maths, streak, engine, repository, providers
 │   ├── quiz/                  # Phase 3: question model, ladder rules + state, bank, screen
 │   ├── games/                 # Phase 4: memory / sequence / quick maths + paid-session rules
+│   ├── learn/                 # Phase 5: flashcards, SM-2-lite scheduler, revision queue
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
 │   ├── learn|quiz|games|profile/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
-test/                          # 17 test files, 153 cases
+assets/content/flashcards.json # 24 study cards, Telugu + English (CDN in Phase 8)
+test/                          # 20 test files, 182 cases
 tool/check_project.py          # static checks without the Flutter SDK
-firestore.rules                # Phase 1–4 access control (Functions-ready in Phase 7)
+firestore.rules                # Phase 1–5 access control (Functions-ready in Phase 7)
 ```
 
 **Principles that the code enforces (not just documents):**

@@ -182,6 +182,14 @@ prevent "client says lap complete" exploits.
 > `xpEarned <= 600` / `coinsEarned <= 130` to fit tasks + quiz + games +
 > practice. See `docs/PHASE4-GAMES.md` §4.
 
+> **Phase 5 amendment (spaced repetition).** `laps` gained `practiceXp` (int,
+> +2 per card, ≤ 40 a day). New subcollection
+> `parents/{uid}/children/{childId}/srs/{cardId}` holds
+> `{cardId, dueDateKey, intervalDays, reps, lapses, ease}` — one document per
+> studied card rather than per deck, so two devices reviewing different cards
+> never contend. Ledger kind `practice` is fixed at 2 XP / 0 coins.
+> See `docs/PHASE5-LEARN-SRS.md` §4.
+
 ---
 
 ## 5. `pointEvents/{eventId}` — the append-only ledger

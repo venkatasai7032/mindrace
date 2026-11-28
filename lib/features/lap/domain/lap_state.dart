@@ -27,6 +27,7 @@ class LapState {
     this.quizCorrectCount = 0,
     this.quizSettled = false,
     this.gameDone = false,
+    this.practiceXp = 0,
     this.gameSessions = 0,
     this.gamePaidKinds = const <String>[],
     this.gameBestScore = 0,
@@ -63,6 +64,10 @@ class LapState {
   final bool quizSettled;
 
   final bool gameDone;
+
+  /// Practice XP earned today from spaced repetition (capped at
+  /// `AppConfig.practiceXpPerDay`).
+  final int practiceXp;
   final int gameSessions;
 
   /// Game kinds already paid today (`memory` | `sequence` | `quick_maths`):
@@ -153,6 +158,7 @@ class LapState {
       quizCorrectCount: _asInt(quiz['correctCount']),
       quizSettled: _asBool(quiz['settled']),
       gameDone: _asString(game['status']) == 'done',
+      practiceXp: _asInt(data['practiceXp']),
       gameSessions: _asInt(game['sessions']),
       gamePaidKinds: _asStringList(game['paidKinds']),
       gameBestScore: _asInt(game['bestScore']),
@@ -184,7 +190,8 @@ class LapState {
           'correctCount': quizCorrectCount,
           'settled': quizSettled,
         },
-        'game': <String, dynamic>{
+        'practiceXp': practiceXp,
+      'game': <String, dynamic>{
           'status': gameDone ? 'done' : 'not_started',
           'sessions': gameSessions,
           'paidKinds': gamePaidKinds,
@@ -203,6 +210,7 @@ class LapState {
     int? quizCorrectCount,
     bool? quizSettled,
     bool? gameDone,
+    int? practiceXp,
     int? gameSessions,
     List<String>? gamePaidKinds,
     int? gameBestScore,
@@ -224,6 +232,7 @@ class LapState {
         quizCorrectCount: quizCorrectCount ?? this.quizCorrectCount,
         quizSettled: quizSettled ?? this.quizSettled,
         gameDone: gameDone ?? this.gameDone,
+        practiceXp: practiceXp ?? this.practiceXp,
         gameSessions: gameSessions ?? this.gameSessions,
         gamePaidKinds: gamePaidKinds ?? this.gamePaidKinds,
         gameBestScore: gameBestScore ?? this.gameBestScore,

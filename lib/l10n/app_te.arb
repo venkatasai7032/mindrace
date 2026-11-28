@@ -206,6 +206,57 @@
   "howTitle": "MindRace ఎలా పనిచేస్తుంది",
   "lapGame": "Brain game",
   "lapQuiz": "15 ప్రశ్నల quiz",
+  "learnDeckSize": "మీ డెక్‌లో {n} కార్డులు",
+  "@learnDeckSize": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNewToday": "ఈరోజు {n} కొత్త కార్డులు",
+  "@learnNewToday": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "learnNoCards": "ఈరోజు ఏమీ లేదు — రేపు రా",
+  "learnPracticeLeft": "ఈరోజు మిగిలిన ప్రాక్టీస్ XP: {xp}",
+  "@learnPracticeLeft": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionBody": "{due} పునశ్చరణ · {fresh} కొత్తవి",
+  "@learnRevisionBody": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRevisionTitle": "ఈరోజు పునశ్చరణ",
+  "learnStartRevision": "పునశ్చరణ ప్రారంభించు",
+  "learnSubjectsTitle": "మీ సబ్జెక్టులు",
+  "learnTechnique1Body": "కార్డ్ తిప్పే ముందు జవాబును బయటకు చెప్పు. చెప్పడం వల్లే గుర్తుంటుంది.",
+  "learnTechnique1Title": "బయటకు చెప్పు",
+  "learnTechnique2Body": "మూడు చిన్న సెషన్లు ఒక పెద్ద సెషన్ కంటే మేలు. రోజుకు 10 నిమిషాలు చాలు.",
+  "learnTechnique2Title": "కొంచెం కానీ తరచుగా",
+  "learnTechnique3Body": "రేపు తిరిగి రా — మర్చిపోయే రోజు కోసం యాప్ ప్రతి కార్డును షెడ్యూల్ చేస్తుంది.",
+  "learnTechnique3Title": "స్పేసింగ్ నమ్ము",
+  "learnTechniquesTitle": "చదువు పద్ధతులు",
+  "learnTitle": "నేర్చుకో",
   "meClassMedium": "{classLevel}వ తరగతి · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (te)",
@@ -367,6 +418,26 @@
   "quizWonTitle": "మీరు ల్యాడర్ గెలిచారు!",
   "quizWrongTitle": "ఈసారి కుదరలేదు",
   "resetSent": "Password reset లింక్ మీ email కి పంపాము.",
+  "revisionAgain": "మళ్లీ",
+  "revisionDoneBody": "కార్డులు షెడ్యూల్ అయ్యాయి. ప్రాక్టీస్ XP రోజుకు 40 వరకు మాత్రమే.",
+  "revisionDoneTitle": "పునశ్చరణ పూర్తయింది",
+  "revisionEasy": "సులభం",
+  "revisionFinish": "ముగించు",
+  "revisionFlipHint": "ఆలోచించి తర్వాత తిప్పు",
+  "revisionGood": "బాగుంది",
+  "revisionProgress": "కార్డ్ {current} / {total}",
+  "@revisionProgress": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionShowAnswer": "జవాబు చూపించు",
   "savePinAction": "PIN సేవ్ చేయండి",
   "sendResetAction": "లింక్ పంపండి",
   "settingsAbout": "గురించి",
