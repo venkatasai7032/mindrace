@@ -72,7 +72,7 @@ python3 tool/check_project.py
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
 | **i18n** | 184 strings in English + Telugu, no hardcoded UI text |
-| **Testing** | 9 test files: validators, PIN hashing, level maths, **router gate (11 cases)**, button widget, and the Phase 2 lap engine (33 cases) — plus a static checker that runs without Flutter |
+| **Testing** | 9 test files: validators, PIN hashing, level maths, **router gate (11 cases)**, button widget, and the Phase 2 lap engine (47 cases) — plus a static checker that runs without Flutter |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
 
 ---
@@ -143,7 +143,7 @@ lib/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
-test/                          # 9 test files, 64 cases
+test/                          # 9 test files, 78 cases
 tool/check_project.py          # static checks without the Flutter SDK
 firestore.rules                # Phase 1–2 access control (Functions-ready in Phase 7)
 ```

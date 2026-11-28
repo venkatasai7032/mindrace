@@ -15,9 +15,9 @@ explains exactly how this moves to Functions later without touching client data.
 
 | Piece | Where | Notes |
 |---|---|---|
-| Lap day maths (04:00 IST, dateKey) | `lib/features/lap/domain/lap_day.dart` | pure Dart, 15 unit tests |
+| Lap day maths (04:00 IST, dateKey) | `lib/features/lap/domain/lap_day.dart` | pure Dart, 14 unit tests |
 | Streak state machine | `lib/features/lap/domain/streak_rules.dart` | pure Dart |
-| Earn table + caps + ledger lines | `lib/features/lap/domain/lap_engine.dart` | pure Dart, 18 unit tests |
+| Earn table + caps + ledger lines | `lib/features/lap/domain/lap_engine.dart` | pure Dart, 15 unit tests |
 | Lap document model | `lib/features/lap/domain/lap_state.dart` | pure Dart, defensive parsing |
 | Child totals model | `lib/features/lap/domain/child_progress.dart` | pure Dart |
 | Habit content (10 tasks, te + en) | `assets/content/daily_tasks.json` | content, not UI strings |
@@ -29,7 +29,7 @@ explains exactly how this moves to Functions later without touching client data.
 | Ring widget | `lib/features/track/presentation/widgets/lap_progress_ring.dart` | hand-painted, no chart package |
 | Task tile widget | `lib/features/track/presentation/widgets/task_tile.dart` | shared by both screens |
 | Rules | `firestore.rules` → `laps`, `pointEvents`, child counters | see §4 |
-| Tests | `test/lap/*.dart` (4 files, 33 cases) | run with `flutter test` |
+| Tests | `test/lap/*.dart` (4 files, 47 cases) | run with `flutter test` |
 
 **Deliberately not in Phase 2** (each has a home):
 quiz + game components (Phase 3/4), badges (Phase 6), leaderboard (Phase 6),
@@ -195,7 +195,7 @@ and the Phase 7 reconciliation already treats the ledger as truth.
 ```bash
 flutter pub get
 flutter analyze          # expect: No issues found
-flutter test             # expect: 31 old + 33 new = 64 passing
+flutter test             # expect: 31 old + 47 new = 78 passing
 python3 tool/check_project.py
 ```
 
