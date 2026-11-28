@@ -1,4 +1,5 @@
 import '../../../core/config/app_config.dart';
+import '../../progress/domain/pit_stop_pass.dart';
 import 'child_progress.dart';
 import 'lap_state.dart';
 import 'streak_rules.dart';
@@ -26,6 +27,7 @@ class LapAward {
   static const String kindQuizPerfect = 'quiz_perfect';
   static const String kindGamePlayed = 'game_played';
   static const String kindPractice = 'practice';
+  static const String kindPassPurchase = 'pass_purchase';
 
   /// `task` | `lap_bonus` | `streak_bonus` (quiz/game kinds arrive in Phase 3/4).
   final String kind;
@@ -99,6 +101,15 @@ class LapAward {
         refId = cardId,
         xp = AppConfig.practiceXpPerCard,
         coins = 0;
+
+  /// Coin sink (Phase 6): a Pit Stop Pass costs 150 coins, so the ledger line
+  /// is negative. Nothing else in the app may lower `child.coins`, and
+  /// `firestore.rules` says the same thing.
+  const LapAward.passPurchase()
+      : kind = kindPassPurchase,
+        refId = 'pitstop',
+        xp = 0,
+        coins = -150;
 
   /// Deterministic id (data-model decision D2) — a retried write hits the same
   /// document instead of paying twice.
@@ -260,13 +271,19 @@ class LapEngine {
         longest: nextChild.streakLongest,
         lastLapDateKey: nextChild.lastLapDateKey,
         lapDateKey: lap.dateKey,
+        passes: nextChild.passes,
       );
       if (streak.incremented) {
+        // A 7-day streak hands over a free Pit Stop Pass (max 2 held).
+        final int passesAfter = PitStopPass.earnsFreePass(streak.current)
+            ? PitStopPass.capHeld(streak.passes + 1)
+            : streak.passes;
         nextChild = nextChild
             .withStreak(
               current: streak.current,
               longest: streak.longest,
               lastLapDateKey: streak.lastLapDateKey,
+              passes: passesAfter,
             )
             .withLapCounted();
 

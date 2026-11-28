@@ -13,6 +13,12 @@ import '../../auth/domain/child_profile.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
 import '../../auth/presentation/session_provider.dart';
+import '../../progress/domain/badge.dart';
+import '../../progress/domain/pit_stop_pass.dart';
+import '../../progress/presentation/progress_providers.dart';
+import 'widgets/badge_grid.dart';
+import 'widgets/pit_stop_pass_card.dart';
+import 'widgets/rank_card.dart';
 
 /// Me tab: identity + the two adult-protected destinations that exist today.
 /// Parent zone (report), badges and leaderboard arrive in Phase 6 — they are not
@@ -83,6 +89,19 @@ class MeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            RankCard(l10n: l10n, xp: child.xp, level: level),
+            const SizedBox(height: AppSpacing.sm),
+            BadgeGrid(
+              l10n: l10n,
+              snapshot: ref.watch(badgeSnapshotProvider),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            PitStopPassCard(
+              l10n: l10n,
+              held: child.passes,
+              coins: child.coins,
             ),
             const SizedBox(height: AppSpacing.lg),
             AppCard(

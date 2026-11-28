@@ -101,19 +101,25 @@ class ChildProgress {
     required int current,
     required int longest,
     required String? lastLapDateKey,
+    int? passes,
   }) =>
       _copyWith(
         streakCurrent: current,
         streakLongest: longest,
         lastLapDateKey: lastLapDateKey,
+        passes: passes ?? this.passes,
       );
+
+  /// Pit Stop Passes held (Phase 6 shop / streak freeze).
+  ChildProgress withPasses(int passes) => _copyWith(passes: passes);
 
   ChildProgress withLapCounted() => _copyWith(lapCount: lapCount + 1);
 
-  /// One rewarded quiz ladder finished (Phase 3). Called once per lap day,
-  /// guarded by `laps.{...}.quiz.settled`.
+  /// One finished game session (Phase 4), paid or practice.
   ChildProgress withGamePlayed() => _copyWith(gamesPlayed: gamesPlayed + 1);
 
+  /// One rewarded quiz ladder finished (Phase 3). Called once per lap day,
+  /// guarded by `laps.{...}.quiz.settled`.
   ChildProgress withQuizCompleted() =>
       _copyWith(quizzesCompleted: quizzesCompleted + 1);
 
@@ -128,6 +134,7 @@ class ChildProgress {
     int? lapCount,
     int? quizzesCompleted,
     int? gamesPlayed,
+    int? passes,
     String? lastActiveDateKey,
   }) =>
       ChildProgress(
@@ -136,7 +143,7 @@ class ChildProgress {
         streakCurrent: streakCurrent ?? this.streakCurrent,
         streakLongest: streakLongest ?? this.streakLongest,
         lastLapDateKey: lastLapDateKey ?? this.lastLapDateKey,
-        passes: passes,
+        passes: passes ?? this.passes,
         lapCount: lapCount ?? this.lapCount,
         quizzesCompleted: quizzesCompleted ?? this.quizzesCompleted,
         gamesPlayed: gamesPlayed ?? this.gamesPlayed,

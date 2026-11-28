@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/config/app_config.dart';
 import '../../games/domain/game_rules.dart';
+import '../../progress/domain/pit_stop_pass.dart';
 import '../domain/child_progress.dart';
 import '../domain/lap_engine.dart';
 import '../domain/lap_state.dart';
@@ -431,6 +432,65 @@ class LapRepository {
     }
   }
 
+  // ------------------------------------------------------------ coin sink
+
+  /// Buy one Pit Stop Pass: 150 coins, max two held (Phase 6, the only
+  /// functional coin sink in the game). One transaction, one ledger line, and a
+  /// second tap on the same day cannot buy twice.
+  Future<PassPurchase> buyPitStopPass({
+    required String parentUid,
+    required String childId,
+    required String dateKey,
+  }) async {
+    final DocumentReference<Map<String, dynamic>> childRef = _childRef(parentUid, childId);
+    final LapAward award = const LapAward.passPurchase();
+    final DocumentReference<Map<String, dynamic>> eventRef =
+        _db.collection('pointEvents').doc(award.eventId(childId, dateKey));
+
+    try {
+      return await _db.runTransaction<PassPurchase>((Transaction transaction) async {
+        final DocumentSnapshot<Map<String, dynamic>> childSnap =
+            await transaction.get(childRef);
+        final DocumentSnapshot<Map<String, dynamic>> eventSnap =
+            await transaction.get(eventRef);
+
+        if (!childSnap.exists) {
+          throw const AppFailure(FailureKind.unknown, debugCode: 'child-missing');
+        }
+
+        final ChildProgress child =
+            ChildProgress.fromMap(childSnap.data() ?? <String, dynamic>{});
+
+        if (eventSnap.exists ||
+            !PitStopPass.canBuy(coins: child.coins, held: child.passes)) {
+          return PassPurchase(child: child, bought: false);
+        }
+
+        final ChildProgress next = child
+            .adding(coins: -PitStopPass.priceCoins)
+            .withPasses(child.passes + 1)
+            .withLastActive(dateKey);
+
+        final Map<String, dynamic> event = award.toMap(
+          parentUid: parentUid,
+          childId: childId,
+          dateKey: dateKey,
+          streakDay: child.streakCurrent,
+        );
+        event['createdAt'] = FieldValue.serverTimestamp();
+        transaction.set(eventRef, event);
+
+        final Map<String, dynamic> childData = next.toMap();
+        childData['updatedAt'] = FieldValue.serverTimestamp();
+        transaction.update(childRef, childData);
+
+        return PassPurchase(child: next, bought: true);
+      });
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
   // ------------------------------------------------------------------ shared
 
   /// Reads both documents the transaction needs and rebuilds the day.
@@ -527,6 +587,14 @@ class LapRepository {
   }
 
   static int _atLeast(int a, int b) => a > b ? a : b;
+}
+
+/// Result of a shop purchase: the updated child and whether it went through.
+class PassPurchase {
+  const PassPurchase({required this.child, required this.bought});
+
+  final ChildProgress child;
+  final bool bought;
 }
 
 /// The two documents one transaction works with, plus whether the lap exists.

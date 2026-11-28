@@ -195,6 +195,48 @@ def check_markers(files: list[Path]) -> None:
                 warnings.append(f"{path.relative_to(ROOT)}:{idx}: {line.strip()[:80]}")
 
 
+# ------------------------------------------------- 7. ledger kinds ↔ rules
+KIND_RE = re.compile(r"static const String kind\w+ = '([a-z_]+)';")
+
+
+def check_ledger_kinds() -> None:
+    """Every `LapAward.kind*` constant must be whitelisted in firestore.rules.
+
+    Phase 6 caught a real production bug this way: the quiz/game/practice kinds
+    were added to the engine but the rules still listed only the Phase 2 three,
+    so every quiz answer would have been `permission-denied` at runtime while
+    every unit test passed.
+    """
+    engine = ROOT / "lib/features/lap/domain/lap_engine.dart"
+    rules_path = ROOT / "firestore.rules"
+    if not engine.exists() or not rules_path.exists():
+        return
+
+    kinds = set(KIND_RE.findall(engine.read_text(encoding="utf-8")))
+    rules = rules_path.read_text(encoding="utf-8")
+
+    # the `kind in [...]` whitelist on pointEvents create
+    match = re.search(r"request\.resource\.data\.kind in \[(.*?)\]", rules, re.S)
+    if match is None:
+        errors.append("firestore.rules: no pointEvents `kind in [...]` whitelist found")
+        return
+    listed = set(re.findall(r"'([a-z_]+)'", match.group(1)))
+
+    for kind in sorted(kinds - listed):
+        errors.append(
+            f"firestore.rules: ledger kind '{kind}' is written by the app but "
+            "missing from the pointEvents whitelist"
+        )
+    for kind in sorted(listed - kinds):
+        warnings.append(
+            f"firestore.rules: ledger kind '{kind}' is whitelisted but no longer used"
+        )
+
+    # the earn-table function must judge every kind
+    if "function awardIsFromEarnTable" not in rules:
+        errors.append("firestore.rules: awardIsFromEarnTable() is missing")
+
+
 def main() -> int:
     files = dart_files()
     if not files:
@@ -206,6 +248,7 @@ def main() -> int:
     check_l10n_usage(files, en_keys)
     check_brackets(files)
     check_markers(files)
+    check_ledger_kinds()
 
     print(f"Checked {len(files)} Dart files, {len(en_keys)} localised strings.")
 

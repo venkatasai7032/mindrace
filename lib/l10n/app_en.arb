@@ -31,6 +31,17 @@
       }
     }
   },
+  "badgeTitleFirstLap": "First lap",
+  "badgeTitleGame10": "10 games",
+  "badgeTitleLap30": "30 laps",
+  "badgeTitleLap7": "7 laps",
+  "badgeTitleQuiz10": "10 ladders",
+  "badgeTitleQuiz50": "50 ladders",
+  "badgeTitleStreak3": "3-day streak",
+  "badgeTitleStreak30": "30-day streak",
+  "badgeTitleStreak7": "7-day streak",
+  "badgeTitleXp1000": "Driver",
+  "badgeTitleXp5000": "Champion",
   "birthYearHint": "e.g. 1988",
   "birthYearLabel": "Year of birth",
   "childLimitReached": "You already have 3 children on this account.",
@@ -257,6 +268,19 @@
   "learnTechnique3Title": "Trust the spacing",
   "learnTechniquesTitle": "Study techniques",
   "learnTitle": "Learn",
+  "meBadges": "Badges",
+  "meBadgesCount": "{earned} of {total} earned",
+  "@meBadgesCount": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "meClassMedium": "Class {classLevel} · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (en)",
@@ -272,6 +296,20 @@
   "meLevel": "Level",
   "mePrivacy": "Privacy & data",
   "mePrivacySubtitle": "See what we hold, contact the grievance officer",
+  "meRank": "Rank",
+  "meRankToNext": "{xp} XP to {next}",
+  "@meRankToNext": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "meRankTop": "Top rank — Legend. Nothing left to climb.",
   "meSettings": "Settings",
   "meSignOut": "Sign out",
   "mediumBi": "Bilingual",
@@ -286,6 +324,20 @@
   "nicknameHint": "e.g. SpeedyPuli42",
   "nicknameLabel": "Racer nickname",
   "noAccountCreate": "New here? Create an account",
+  "passBought": "Pit Stop Pass bought",
+  "passBuy": "Buy a pass · 150 coins",
+  "passHeld": "{held} of 2 held",
+  "@passHeld": {
+    "description": "MindRace UI string (en)",
+    "placeholders": {
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "passNotEnough": "Not enough coins yet",
+  "passTitle": "Pit Stop Pass",
+  "passWhatItDoes": "Misses one day? A pass freezes your streak. You also get one free every 7-day streak.",
   "passwordHint": "At least 8 characters",
   "passwordLabel": "Password",
   "phaseInProgress": "In progress",

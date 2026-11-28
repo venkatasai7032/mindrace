@@ -31,6 +31,17 @@
       }
     }
   },
+  "badgeTitleFirstLap": "మొదటి ల్యాప్",
+  "badgeTitleGame10": "10 ఆటలు",
+  "badgeTitleLap30": "30 ల్యాప్‌లు",
+  "badgeTitleLap7": "7 ల్యాప్‌లు",
+  "badgeTitleQuiz10": "10 ల్యాడర్లు",
+  "badgeTitleQuiz50": "50 ల్యాడర్లు",
+  "badgeTitleStreak3": "3 రోజుల స్ట్రీక్",
+  "badgeTitleStreak30": "30 రోజుల స్ట్రీక్",
+  "badgeTitleStreak7": "7 రోజుల స్ట్రీక్",
+  "badgeTitleXp1000": "డ్రైవర్",
+  "badgeTitleXp5000": "ఛాంపియన్",
   "birthYearHint": "ఉదా. 1988",
   "birthYearLabel": "పుట్టిన సంవత్సరం",
   "childLimitReached": "ఈ ఖాతాలో ఇప్పటికే 3 మంది పిల్లలు ఉన్నారు.",
@@ -257,6 +268,19 @@
   "learnTechnique3Title": "స్పేసింగ్ నమ్ము",
   "learnTechniquesTitle": "చదువు పద్ధతులు",
   "learnTitle": "నేర్చుకో",
+  "meBadges": "బ్యాడ్జ్‌లు",
+  "meBadgesCount": "{total} లో {earned} సాధించారు",
+  "@meBadgesCount": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "meClassMedium": "{classLevel}వ తరగతి · {medium}",
   "@meClassMedium": {
     "description": "MindRace UI string (te)",
@@ -272,6 +296,20 @@
   "meLevel": "Level",
   "mePrivacy": "Privacy & డేటా",
   "mePrivacySubtitle": "మేము ఏమి ఉంచుతున్నామో చూడండి, గ్రీవెన్స్ ఆఫీసర్‌ను సంప్రదించండి",
+  "meRank": "ర్యాంక్",
+  "meRankToNext": "{next} కి {xp} XP",
+  "@meRankToNext": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "meRankTop": "అత్యున్నత ర్యాంక్ — లెజెండ్. ఇంకా ఏమీ మిగలలేదు.",
   "meSettings": "Settings",
   "meSignOut": "Sign out",
   "mediumBi": "రెండూ",
@@ -286,6 +324,20 @@
   "nicknameHint": "ఉదా. SpeedyPuli42",
   "nicknameLabel": "Racer nickname",
   "noAccountCreate": "కొత్తవారా? ఖాతా సృష్టించండి",
+  "passBought": "పిట్ స్టాప్ పాస్ కొన్నారు",
+  "passBuy": "పాస్ కొను · 150 కాయిన్లు",
+  "passHeld": "2 లో {held} ఉన్నాయి",
+  "@passHeld": {
+    "description": "MindRace UI string (te)",
+    "placeholders": {
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "passNotEnough": "ఇంకా సరిపడా కాయిన్లు లేవు",
+  "passTitle": "పిట్ స్టాప్ పాస్",
+  "passWhatItDoes": "ఒక రోజు ఆగిపోయిందా? పాస్ మీ స్ట్రీక్‌ను కాపాడుతుంది. ప్రతి 7 రోజుల స్ట్రీక్‌కు ఒకటి ఉచితం.",
   "passwordHint": "కనీసం 8 అక్షరాలు",
   "passwordLabel": "Password",
   "phaseInProgress": "పని జరుగుతోంది",

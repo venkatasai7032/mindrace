@@ -8,6 +8,8 @@ class StreakOutcome {
     required this.longest,
     required this.lastLapDateKey,
     required this.incremented,
+    this.passConsumed = false,
+    this.passes = 0,
   });
 
   /// Streak length after this lap (0 is impossible once a lap is counted).
@@ -21,6 +23,12 @@ class StreakOutcome {
 
   /// False when the same lap day was already counted (a retried write).
   final bool incremented;
+
+  /// True when a Pit Stop Pass was spent to cover exactly one missed day.
+  final bool passConsumed;
+
+  /// Passes still held after this lap.
+  final int passes;
 }
 
 /// The streak state machine, as a pure function.
@@ -31,9 +39,10 @@ class StreakOutcome {
 /// * a missed day → `current` restarts at 1
 /// * `longest` never goes down
 ///
-/// **Not** implemented in Phase 2 (deliberately, documented in the phase doc):
-/// Pit Stop Passes (streak freeze) and the Comeback Bonus. Both need the coin
-/// shop (Phase 6) and the "yesterday's XP" read model, so they land there.
+/// Phase 6 added Pit Stop Passes: an exact one-day miss is covered by a pass
+/// instead of resetting the streak. A longer break is not — a pass is a pit
+/// stop, not a time machine. The Comeback Bonus still waits for the analytics
+/// read model (Phase 7).
 class StreakRules {
   const StreakRules._();
 
@@ -42,6 +51,7 @@ class StreakRules {
     required int longest,
     required String? lastLapDateKey,
     required String lapDateKey,
+    int passes = 0,
   }) {
     if (lastLapDateKey == lapDateKey) {
       return StreakOutcome(
@@ -49,19 +59,48 @@ class StreakRules {
         longest: longest,
         lastLapDateKey: lastLapDateKey,
         incremented: false,
+        passes: passes,
       );
     }
 
     final bool continues =
         lastLapDateKey != null && LapDay.isNextDay(lastLapDateKey, lapDateKey);
-    final int next = continues ? current + 1 : 1;
-    final int longestNext = next > longest ? next : longest;
+
+    if (continues) {
+      final int next = current + 1;
+      final int longestNext = next > longest ? next : longest;
+      return StreakOutcome(
+        current: next,
+        longest: longestNext,
+        lastLapDateKey: lapDateKey,
+        incremented: true,
+        passes: passes,
+      );
+    }
+
+    // A gap of exactly one missed day can be frozen with a Pit Stop Pass.
+    final int missed = lastLapDateKey == null
+        ? -1
+        : LapDay.daysBetween(lastLapDateKey, lapDateKey) - 1;
+    if (lastLapDateKey != null && missed == 1 && passes > 0) {
+      final int next = current + 1;
+      final int longestNext = next > longest ? next : longest;
+      return StreakOutcome(
+        current: next,
+        longest: longestNext,
+        lastLapDateKey: lapDateKey,
+        incremented: true,
+        passConsumed: true,
+        passes: passes - 1,
+      );
+    }
 
     return StreakOutcome(
-      current: next,
-      longest: longestNext,
+      current: 1,
+      longest: longest > 0 ? longest : 1,
       lastLapDateKey: lapDateKey,
       incremented: true,
+      passes: passes,
     );
   }
 

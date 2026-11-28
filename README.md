@@ -24,8 +24,8 @@ Families policy and India's DPDP Act, 2023.
 | **3** | Koteswarudu-style quiz engine (15-question ladder, pit stops, lifelines, **no Cloud Functions**) | ✅ **Done — code in repo** |
 | **4** | Games (memory, sequence, quick maths), 2 paid sessions/day, **no Cloud Functions** | ✅ **Done — code in repo** |
 | **5** | Learn + flashcards + spaced revision (SM-2-lite, 40 XP practice cap) | ✅ **Done — code in repo** |
-| 6 | Levels, badges, leaderboard, Weekly Grand Race | ⏳ |
-| 7 | Analytics, Crashlytics, performance, rules hardening | ⏳ |
+| **6** | Levels, badges, Pit Stop Pass (leaderboard, Weekly Grand Race and FCM moved to Phase 7 — they need a server to be trustworthy) | ✅ **Done — code in repo** |
+| 7 | Analytics, Crashlytics, performance, **leaderboard + Weekly Grand Race + FCM**, rules hardening, server-side quiz grading | ⏳ Next |
 | 8 | Content pipeline (500 questions, 30 tasks, 100 tips) | ⏳ |
 | 9 | Beta, Play listing, privacy policy, Data Safety form | ⏳ |
 | 10 | Launch + growth | ⏳ |
@@ -71,7 +71,7 @@ python3 tool/check_project.py
 | **Security** | Rules that scope every read/write to the owning parent and **refuse a child created with non-zero XP/coins** |
 | **Shell** | 5 tabs (Track · Learn · Race · Play · Me), per-tab navigation stacks |
 | **Theme** | Full token set: indigo/orange/gold palette, Telugu-aware type scale (+15% line height), buttons/cards/fields/avatars |
-| **i18n** | 261 strings in English + Telugu, no hardcoded UI text |
+| **i18n** | 283 strings in English + Telugu, no hardcoded UI text |
 | **Testing** | 13 test files, 120 cases: validators, PIN hashing, level maths, **router gate**, button widget, the Phase 2 lap engine (47 cases) and the Phase 3 quiz ladder (42 cases) — plus a static checker that runs without the Flutter SDK |
 | **Not built (on purpose)** | Lap engine, quiz, games, badges, leaderboard, delete-account UI, ads, billing — each labelled in-app with its phase |
 
@@ -142,6 +142,20 @@ data migration**.
 
 ---
 
+## What Phase 6 actually contains
+
+| Area | Built |
+|---|---|
+| **Rank** | level name, progress bar and XP-to-next on the Me tab — levels are derived from lifetime XP, so they are never lost |
+| **Badges** | 11 badges (laps, longest streak, ladders, games, XP) **derived** from counters already stored — no `badges` collection, nothing to forge |
+| **Pit Stop Pass** | the only functional coin sink: 150 coins, hold max 2, freezes **exactly one** missed day, plus one free pass every 7-day streak |
+| **Streak freeze** | `StreakRules` spends a pass on a one-day gap and leaves a longer break alone — tested for both |
+| **Rules** | child coins may burn only `−150` and only with `passes + 1`; ledger kind `pass_purchase` is the only negative row |
+| **Caught a real bug** | the `pointEvents` kind whitelist still listed only the Phase 2 kinds — quiz, game and practice writes would have been `permission-denied` in production. Fixed, and `tool/check_project.py` now cross-checks every `LapAward.kind*` against the rules |
+| **Honest scope** | leaderboard, Weekly Grand Race and FCM are **not** faked in: a client-written leaderboard is spoofable and a children's ranking needs an opt-in + lawyer check. They move to Phase 7 with the callable |
+
+---
+
 ## Documents
 
 | # | File | What's inside |
@@ -159,6 +173,7 @@ data migration**.
 | — | [`docs/PHASE3-QUIZ-ENGINE.md`](docs/PHASE3-QUIZ-ENGINE.md) | **Quiz ladder, pit stops, lifelines, timers, quiz rules, server-grading plan** |
 | — | [`docs/PHASE4-GAMES.md`](docs/PHASE4-GAMES.md) | **Three games, paid-session cap, game rules, practice honesty** |
 | — | [`docs/PHASE5-LEARN-SRS.md`](docs/PHASE5-LEARN-SRS.md) | **Flashcards, SM-2-lite spacing, queue rules, practice XP cap** |
+| — | [`docs/PHASE6-PROGRESS.md`](docs/PHASE6-PROGRESS.md) | **Rank, badges, Pit Stop Pass, the ledger-kind bug, why the leaderboard waits** |
 | — | [`docs/design-tokens.json`](docs/design-tokens.json) | Machine-readable tokens (feeds the theme) |
 | — | [`docs/assets/puli-concept.png`](docs/assets/puli-concept.png) | Mascot concept reference (not final art) |
 
@@ -190,6 +205,7 @@ lib/
 │   ├── quiz/                  # Phase 3: question model, ladder rules + state, bank, screen
 │   ├── games/                 # Phase 4: memory / sequence / quick maths + paid-session rules
 │   ├── learn/                 # Phase 5: flashcards, SM-2-lite scheduler, revision queue
+│   ├── progress/               # Phase 6: badges, Pit Stop Pass, shop providers
 │   ├── track/                 # Track (home) + Daily Tasks + ring/tile widgets
 │   ├── learn|quiz|games|profile/
 │   └── settings/              # locale provider
@@ -197,9 +213,9 @@ lib/
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
 assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
 assets/content/flashcards.json # 24 study cards, Telugu + English (CDN in Phase 8)
-test/                          # 20 test files, 182 cases
+test/                          # 23 test files, 205 cases
 tool/check_project.py          # static checks without the Flutter SDK
-firestore.rules                # Phase 1–5 access control (Functions-ready in Phase 7)
+firestore.rules                # Phase 1–6 access control (Functions-ready in Phase 7)
 ```
 
 **Principles that the code enforces (not just documents):**

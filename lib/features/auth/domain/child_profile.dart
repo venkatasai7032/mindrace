@@ -19,6 +19,9 @@ class ChildProfile {
     this.streakLongest = 0,
     this.streakLastLapDateKey,
     this.laps = 0,
+    this.quizzesCompleted = 0,
+    this.gamesPlayed = 0,
+    this.passes = 0,
   });
 
   final String childId;
@@ -40,6 +43,13 @@ class ChildProfile {
   final String? streakLastLapDateKey;
 
   final int laps;
+
+  /// Phase 3/4/5 counters, used by the badge grid and the Pit Stop Pass card.
+  final int quizzesCompleted;
+  final int gamesPlayed;
+
+  /// Pit Stop Passes held (max 2).
+  final int passes;
 
   String get mediumLabelKey => medium;
 
@@ -66,6 +76,9 @@ class ChildProfile {
       streakLongest: (streak['longest'] as num?)?.toInt() ?? 0,
       streakLastLapDateKey: streak['lastLapDateKey'] as String?,
       laps: (stats['laps'] as num?)?.toInt() ?? 0,
+      quizzesCompleted: (stats['quizzesCompleted'] as num?)?.toInt() ?? 0,
+      gamesPlayed: (stats['gamesPlayed'] as num?)?.toInt() ?? 0,
+      passes: (streak['passes'] as num?)?.toInt() ?? 0,
     );
   }
 }
