@@ -86,7 +86,7 @@ class MeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppCard(
-              padding: const EdgeInsets.zero,
+              padding: EdgeInsets.zero,
               child: Column(
                 children: <Widget>[
                   ListTile(

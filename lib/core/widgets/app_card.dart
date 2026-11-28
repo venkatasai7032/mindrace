@@ -23,7 +23,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    const BorderRadius radius = BorderRadius.circular(AppSpacing.radiusLg);
+    final BorderRadius radius = BorderRadius.circular(AppSpacing.radiusLg);
     final Color bg = backgroundColor ?? theme.colorScheme.surface;
 
     return Material(

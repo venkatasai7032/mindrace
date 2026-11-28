@@ -91,7 +91,7 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: isDark ? AppColors.surfaceAltDark : AppColors.ink,
         contentTextStyle: text.bodyMedium?.copyWith(color: Colors.white),
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
       ),

@@ -30,8 +30,8 @@ class WelcomeScreen extends ConsumerWidget {
                 child: Container(
                   height: 120,
                   width: 120,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
                       colors: <Color>[AppColors.primary, Color(0xFF4B3BFF)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,

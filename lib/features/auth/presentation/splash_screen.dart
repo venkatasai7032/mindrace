@@ -30,7 +30,7 @@ class SplashScreen extends ConsumerWidget {
                 Container(
                   height: 96,
                   width: 96,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(28),
                   ),
