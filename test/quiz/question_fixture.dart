@@ -10,6 +10,7 @@ Question fakeQuestion({
   int classLevel = 6,
   int correctIndex = 0,
   String subject = 'maths',
+  bool isDraft = false,
 }) {
   return Question(
     id: id,
@@ -26,6 +27,7 @@ Question fakeQuestion({
     explanationTe: 'ఎందుకంటే $id.',
     hintEn: 'Think about $id.',
     hintTe: '$id గురించి ఆలోచించు.',
+    isDraft: isDraft,
   );
 }
 

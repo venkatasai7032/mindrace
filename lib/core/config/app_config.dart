@@ -64,6 +64,19 @@ class AppConfig {
   /// before the flip were tasks-only, so beta streaks should be reset once.
   static const bool lapRequiresQuizAndGame = false;
 
+  // ------------------------------------------------------------------ content
+  /// Serve questions whose `reviewStatus` is `draft`?
+  ///
+  /// **false in the app.** A draft has not been checked by a Telugu-speaking
+  /// subject teacher, so it is validated by `tool/build_content.py` and then
+  /// dropped by `QuizBank` before a child can see it. Flipping this to `true`
+  /// is a content-review action, not a feature flag — the label on the question
+  /// is a promise to the parent, not a build setting.
+  ///
+  /// Phase 11 can turn this into an entitlement (teacher review previews), but
+  /// only with a review workflow behind it.
+  static const bool showDraftQuestions = false;
+
   // ---------------------------------------------------------------- quiz ladder
   /// 15 questions in 3 segments of 5 (docs/00-product-spec.md §7.3).
   /// `firestore.rules` caps `laps.quiz.score` at 15 × 40 = 600.

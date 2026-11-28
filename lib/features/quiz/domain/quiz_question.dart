@@ -23,6 +23,7 @@ class Question {
     required this.explanationTe,
     required this.hintEn,
     required this.hintTe,
+    this.isDraft = false,
   });
 
   final String id;
@@ -46,6 +47,12 @@ class Question {
   final String explanationTe;
   final String hintEn;
   final String hintTe;
+
+  /// `reviewStatus` in the content file. A draft has **not** been checked by a
+  /// subject teacher, so it is parsed, validated and then kept out of the bank
+  /// the app serves (see `AppConfig.showDraftQuestions`). Missing field = a
+  /// reviewed question, so the original 45 files need no edit.
+  final bool isDraft;
 
   String text(String languageCode) => languageCode == 'te' ? textTe : textEn;
 
@@ -93,6 +100,7 @@ class Question {
       explanationTe: _asString(explain['te']),
       hintEn: _asString(hint['en']),
       hintTe: _asString(hint['te']),
+      isDraft: _asString(json['reviewStatus']) == 'draft',
     );
   }
 

@@ -27,10 +27,15 @@ class QuizBank {
       fileName: 'questions.json',
       remote: remote,
       bundle: bundle,
-    ).loadValidated<QuizBank>(fromJsonString);
+    ).loadValidated<QuizBank>(
+      (String raw) => fromJsonString(raw, includeDrafts: AppConfig.showDraftQuestions),
+    );
   }
 
-  static QuizBank fromJsonString(String source) {
+  /// [includeDrafts] is false in the app: a question that no subject teacher has
+  /// checked yet must never reach a child. It stays true in the content tooling
+  /// and in tests, which need to see everything the file contains.
+  static QuizBank fromJsonString(String source, {bool includeDrafts = true}) {
     final Object? decoded = jsonDecode(source);
     if (decoded is! Map<String, dynamic>) {
       throw const FormatException('questions.json: root must be a JSON object');
@@ -49,6 +54,10 @@ class QuizBank {
         throw FormatException('questions.json: duplicate id ${question.id}');
       }
       parsed.add(question);
+    }
+
+    if (!includeDrafts) {
+      parsed.removeWhere((Question q) => q.isDraft);
     }
 
     if (parsed.length < AppConfig.quizLadderSize) {

@@ -83,6 +83,7 @@ def check_questions() -> int:
 
     seen: set[str] = set()
     tiers: dict[int, int] = {}
+    drafts = 0
     for index, q in enumerate(questions):
         where = f"questions.json[{index}]"
         if not isinstance(q, dict):
@@ -117,19 +118,42 @@ def check_questions() -> int:
         if not isinstance(correct, int) or not 0 <= correct <= 3:
             fail(f"{qid}: correct must be 0..3")
 
+        # `reviewStatus` is optional: missing means a reviewed question, so the
+        # original content needs no edit. A draft is validated just as strictly
+        # (a broken draft would still ship in the bundle) but is NOT counted
+        # towards the minimums — the app drops drafts before a child sees them
+        # (AppConfig.showDraftQuestions == false).
+        review = q.get("reviewStatus", "reviewed")
+        if review not in ("draft", "reviewed"):
+            fail(f"{qid}: reviewStatus must be 'draft' or 'reviewed', got {review!r}")
+        is_draft = review == "draft"
+        if is_draft:
+            drafts += 1
+
         difficulty = q.get("difficulty")
         if not isinstance(difficulty, int) or not 1 <= difficulty <= 3:
             fail(f"{qid}: difficulty must be 1..3")
-        else:
+        elif not is_draft:
             tiers[difficulty] = tiers.get(difficulty, 0) + 1
 
         class_level = q.get("classLevel")
         if not isinstance(class_level, int) or not 6 <= class_level <= 10:
             fail(f"{qid}: classLevel must be 6..10")
 
+    reviewed = len(seen) - drafts
+    if reviewed < MIN_QUESTIONS:
+        fail(
+            f"questions.json: only {reviewed} reviewed questions "
+            f"(need {MIN_QUESTIONS}) — drafts do not reach a child"
+        )
     for tier in (1, 2, 3):
         if tiers.get(tier, 0) < 5:
-            fail(f"questions.json: difficulty {tier} needs at least 5 (one segment)")
+            fail(
+                f"questions.json: difficulty {tier} needs at least 5 reviewed "
+                f"questions (one ladder segment), found {tiers.get(tier, 0)}"
+            )
+    if drafts:
+        print(f"  questions: {reviewed} reviewed · {drafts} draft (hidden in the app)")
     return len(questions)
 
 

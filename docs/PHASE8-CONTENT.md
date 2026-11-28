@@ -77,12 +77,37 @@ works in airplane mode, in a school with no wifi, and after a 3-month gap.
 
 ---
 
+## 4b. Drafts: content nobody has checked yet
+
+Every question may carry `reviewStatus`:
+
+| Value | Meaning | Served to a child? |
+|---|---|---|
+| `reviewed` (or the field missing) | a subject teacher has read it | **yes** |
+| `draft` | written, fact-checked by the author only | **no** |
+
+`AppConfig.showDraftQuestions = false` is what enforces that: `QuizBank` parses and
+validates every question (a broken draft would still ship in the bundle) and then
+drops the drafts before the ladder is built. `tool/build_content.py` enforces the
+minimums on **reviewed** questions only — so adding 100 drafts can never make the
+live quiz look healthier than it is.
+
+Today: **45 reviewed + 100 draft**. Marking a question reviewed is a content action,
+not a build flag: replace `"reviewStatus": "draft"` with `"reviewed"` (or delete the
+line), run `python3 tool/build_content.py --bump`, deploy.
+
+Who reviews: a Telugu-speaking teacher of that class band. What they check:
+1. the answer is right (`correct` index),
+2. the Telugu reads naturally, not like a translation,
+3. the explanation teaches something, and the hint does not give the answer away,
+4. the class level matches what the syllabus actually covers.
+
 ## 5. Growing the content (the honest part of the roadmap row)
 
 | Roadmap target | Today | What is needed |
 |---|---|---|
 | 30 daily habits | 10 | write + Telugu review; the picker already handles any pool size ≥ 3 |
-| 500 questions | 45 | authoring per class band (100 each) + reviewer sign-off (the data model already has `reviewedBy`) |
+| 500 questions | 45 reviewed + 100 drafts | drafts exist for classes 6–10 and are hidden until a teacher marks them reviewed; 355 more still to write |
 | 100 tips / techniques | 3 (in-app) | a `tips.json` file + a list screen — the loader pattern is identical |
 
 The **pipeline** is done: adding a question is "edit JSON, run the tool, deploy

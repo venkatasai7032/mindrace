@@ -1532,6 +1532,3506 @@
         "en": "Science, not predictions.",
         "te": "శాస్త్రం, భవిష్యత్తు కాదు."
       }
+    },
+    {
+      "id": "q_d6_01",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "place value",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the place value of 7 in 4,703?",
+        "te": "4,703 లో 7 యొక్క స్థాన విలువ ఎంత?"
+      },
+      "options": {
+        "en": [
+          "700",
+          "70",
+          "7",
+          "7000"
+        ],
+        "te": [
+          "700",
+          "70",
+          "7",
+          "7000"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The 7 sits in the hundreds place, so its value is 700.",
+        "te": "7 వందల స్థానంలో ఉంది, కాబట్టి దాని విలువ 700."
+      },
+      "hint": {
+        "en": "Count places from the right: ones, tens, hundreds.",
+        "te": "కుడి నుంచి లెక్కించండి: ఒకట్లు, పదులు, వందలు."
+      }
+    },
+    {
+      "id": "q_d6_02",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "lcm",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the LCM of 4 and 6?",
+        "te": "4 మరియు 6 ల కసాగు (LCM) ఎంత?"
+      },
+      "options": {
+        "en": [
+          "12",
+          "24",
+          "10",
+          "6"
+        ],
+        "te": [
+          "12",
+          "24",
+          "10",
+          "6"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Multiples of 4: 4, 8, 12… multiples of 6: 6, 12… The first common one is 12.",
+        "te": "4 గుణిజాలు: 4, 8, 12… 6 గుణిజాలు: 6, 12… మొదటి ఉమ్మడి గుణిజం 12."
+      },
+      "hint": {
+        "en": "List the multiples of the bigger number first.",
+        "te": "పెద్ద సంఖ్య గుణిజాలను ముందు రాయండి."
+      }
+    },
+    {
+      "id": "q_d6_03",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "hcf",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the HCF of 12 and 18?",
+        "te": "12 మరియు 18 ల గసాభా (HCF) ఎంత?"
+      },
+      "options": {
+        "en": [
+          "6",
+          "3",
+          "12",
+          "36"
+        ],
+        "te": [
+          "6",
+          "3",
+          "12",
+          "36"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "12 = 2×2×3 and 18 = 2×3×3, so the common factors give 2×3 = 6.",
+        "te": "12 = 2×2×3, 18 = 2×3×3, ఉమ్మడి కారణాంకాలు 2×3 = 6."
+      },
+      "hint": {
+        "en": "Break both numbers into prime factors.",
+        "te": "రెండు సంఖ్యలను ప్రధాన కారణాంకాలుగా విడగొట్టండి."
+      }
+    },
+    {
+      "id": "q_d6_04",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "fractions",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "1/2 + 1/4 = ?",
+        "te": "1/2 + 1/4 = ?"
+      },
+      "options": {
+        "en": [
+          "3/4",
+          "2/6",
+          "1/6",
+          "2/4"
+        ],
+        "te": [
+          "3/4",
+          "2/6",
+          "1/6",
+          "2/4"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Make the denominators equal: 1/2 = 2/4, and 2/4 + 1/4 = 3/4.",
+        "te": "హారాలు సమానం చేయండి: 1/2 = 2/4, 2/4 + 1/4 = 3/4."
+      },
+      "hint": {
+        "en": "Take 4 as the common denominator.",
+        "te": "4 ను ఉమ్మడి హారంగా తీసుకోండి."
+      }
+    },
+    {
+      "id": "q_d6_05",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "perimeter",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The perimeter of a square of side 5 cm is:",
+        "te": "భుజం 5 సెం.మీ ఉన్న చతురస్రం చుట్టుకొలత:"
+      },
+      "options": {
+        "en": [
+          "20 cm",
+          "25 cm",
+          "10 cm",
+          "15 cm"
+        ],
+        "te": [
+          "20 సెం.మీ",
+          "25 సెం.మీ",
+          "10 సెం.మీ",
+          "15 సెం.మీ"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "A square has four equal sides: 4 × 5 = 20 cm.",
+        "te": "చతురస్రానికి నాలుగు సమాన భుజాలు: 4 × 5 = 20 సెం.మీ."
+      },
+      "hint": {
+        "en": "Perimeter is the distance around the shape.",
+        "te": "చుట్టుకొలత అంటే ఆకారం చుట్టూ ఉన్న దూరం."
+      }
+    },
+    {
+      "id": "q_d6_06",
+      "subject": "maths",
+      "classLevel": 6,
+      "difficulty": 3,
+      "topic": "angles",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The three angles of any triangle add up to:",
+        "te": "ఏ త్రిభుజంలోనైనా మూడు కోణాల మొత్తం:"
+      },
+      "options": {
+        "en": [
+          "180°",
+          "90°",
+          "360°",
+          "270°"
+        ],
+        "te": [
+          "180°",
+          "90°",
+          "360°",
+          "270°"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The angle-sum property of a triangle is 180°.",
+        "te": "త్రిభుజ కోణాల మొత్తం ధర్మం 180°."
+      },
+      "hint": {
+        "en": "Think of a right-angled triangle: 90 + 45 + 45.",
+        "te": "లంబ కోణ త్రిభుజం గుర్తు చేసుకోండి: 90 + 45 + 45."
+      }
+    },
+    {
+      "id": "q_d6_07",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "plants",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Plants make their own food by:",
+        "te": "మొక్కలు తమ ఆహారాన్ని ఎలా తయారు చేసుకుంటాయి?"
+      },
+      "options": {
+        "en": [
+          "photosynthesis",
+          "digestion",
+          "respiration",
+          "transpiration"
+        ],
+        "te": [
+          "కిరణజన్య సంయోగక్రియ",
+          "జీర్ణక్రియ",
+          "శ్వాసక్రియ",
+          "బాష్పోత్సేకం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Chlorophyll uses sunlight, water and carbon dioxide to make food.",
+        "te": "క్లోరోఫిల్ సూర్యకాంతి, నీరు, కార్బన్ డై ఆక్సైడ్ తో ఆహారం తయారు చేస్తుంది."
+      },
+      "hint": {
+        "en": "The name starts with 'photo', meaning light.",
+        "te": "పేరు 'ఫోటో' తో మొదలవుతుంది — అంటే కాంతి."
+      }
+    },
+    {
+      "id": "q_d6_08",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "photosynthesis",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which gas do plants release during photosynthesis?",
+        "te": "కిరణజన్య సంయోగక్రియలో మొక్కలు ఏ వాయువును విడుదల చేస్తాయి?"
+      },
+      "options": {
+        "en": [
+          "oxygen",
+          "carbon dioxide",
+          "nitrogen",
+          "hydrogen"
+        ],
+        "te": [
+          "ఆక్సిజన్",
+          "కార్బన్ డై ఆక్సైడ్",
+          "నైట్రోజన్",
+          "హైడ్రోజన్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Plants take in carbon dioxide and give out oxygen.",
+        "te": "మొక్కలు కార్బన్ డై ఆక్సైడ్ తీసుకుని ఆక్సిజన్ ఇస్తాయి."
+      },
+      "hint": {
+        "en": "It is the gas we need to breathe.",
+        "te": "ఇది మనం పీల్చే వాయువు."
+      }
+    },
+    {
+      "id": "q_d6_09",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "water",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "At normal atmospheric pressure, water boils at:",
+        "te": "సాధారణ వాతావరణ పీడనంలో నీరు మరుగుతుంది:"
+      },
+      "options": {
+        "en": [
+          "100 °C",
+          "0 °C",
+          "50 °C",
+          "212 °C"
+        ],
+        "te": [
+          "100 °C",
+          "0 °C",
+          "50 °C",
+          "212 °C"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "At sea-level pressure water boils at 100 °C and freezes at 0 °C.",
+        "te": "సముద్ర మట్టం పీడనంలో నీరు 100 °C కు మరుగుతుంది, 0 °C కు గడ్డకడుతుంది."
+      },
+      "hint": {
+        "en": "The freezing point is 0 °C — boiling is much higher.",
+        "te": "గడ్డకట్టే ఉష్ణోగ్రత 0 °C — మరుగు చాలా ఎక్కువ."
+      }
+    },
+    {
+      "id": "q_d6_10",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "magnets",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A magnet has how many poles?",
+        "te": "ఒక అయస్కాంతానికి ఎన్ని ధ్రువాలు ఉంటాయి?"
+      },
+      "options": {
+        "en": [
+          "Two",
+          "One",
+          "Three",
+          "Four"
+        ],
+        "te": [
+          "రెండు",
+          "ఒకటి",
+          "మూడు",
+          "నాలుగు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Every magnet has a north pole and a south pole.",
+        "te": "ప్రతి అయస్కాంతానికి ఉత్తర మరియు దక్షిణ ధ్రువాలు ఉంటాయి."
+      },
+      "hint": {
+        "en": "Like poles repel, unlike poles attract.",
+        "te": "సజాతి ధ్రువాలు వికర్షిస్తాయి, విజాతి ధ్రువాలు ఆకర్షిస్తాయి."
+      }
+    },
+    {
+      "id": "q_d6_11",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 3,
+      "topic": "units",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The SI unit of length is:",
+        "te": "పొడవు యొక్క SI ప్రమాణం:"
+      },
+      "options": {
+        "en": [
+          "metre",
+          "kilogram",
+          "second",
+          "litre"
+        ],
+        "te": [
+          "మీటర్",
+          "కిలోగ్రామ్",
+          "సెకను",
+          "లీటర్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Metre measures length; kilogram measures mass and second measures time.",
+        "te": "మీటర్ పొడవును, కిలోగ్రామ్ ద్రవ్యరాశిని, సెకను సమయాన్ని కొలుస్తాయి."
+      },
+      "hint": {
+        "en": "Rulers are marked in this unit.",
+        "te": "స్కేల్‌లపై ఈ ప్రమాణం ఉంటుంది."
+      }
+    },
+    {
+      "id": "q_d6_12",
+      "subject": "science",
+      "classLevel": 6,
+      "difficulty": 3,
+      "topic": "roots",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which part of a plant absorbs water from the soil?",
+        "te": "మొక్కలో ఏ భాగం నేల నుంచి నీటిని పీల్చుకుంటుంది?"
+      },
+      "options": {
+        "en": [
+          "Roots",
+          "Leaves",
+          "Flowers",
+          "Fruits"
+        ],
+        "te": [
+          "వేర్లు",
+          "ఆకులు",
+          "పువ్వులు",
+          "పండ్లు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Root hairs increase surface area to absorb water and minerals.",
+        "te": "వేరు రోమాలు వైశాల్యం పెంచి నీరు, ఖనిజాలను పీల్చుకుంటాయి."
+      },
+      "hint": {
+        "en": "It is the part under the ground.",
+        "te": "ఇది నేల కింద ఉండే భాగం."
+      }
+    },
+    {
+      "id": "q_d6_13",
+      "subject": "social",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "india",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the capital of India?",
+        "te": "భారతదేశ రాజధాని ఏది?"
+      },
+      "options": {
+        "en": [
+          "New Delhi",
+          "Mumbai",
+          "Chennai",
+          "Kolkata"
+        ],
+        "te": [
+          "న్యూఢిల్లీ",
+          "ముంబై",
+          "చెన్నై",
+          "కోల్‌కతా"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "New Delhi is the seat of the Union government.",
+        "te": "కేంద్ర ప్రభుత్వం న్యూఢిల్లీలో ఉంటుంది."
+      },
+      "hint": {
+        "en": "It is in the north, beside the Yamuna.",
+        "te": "ఇది ఉత్తరాన, యమునా నది పక్కన ఉంది."
+      }
+    },
+    {
+      "id": "q_d6_14",
+      "subject": "social",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "andhra",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the capital of Andhra Pradesh?",
+        "te": "ఆంధ్రప్రదేశ్ రాజధాని ఏది?"
+      },
+      "options": {
+        "en": [
+          "Amaravati",
+          "Vijayawada",
+          "Tirupati",
+          "Visakhapatnam"
+        ],
+        "te": [
+          "అమరావతి",
+          "విజయవాడ",
+          "తిరుపతి",
+          "విశాఖపట్నం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Amaravati, on the Krishna river, is the capital of Andhra Pradesh.",
+        "te": "కృష్ణా నది ఒడ్డున ఉన్న అమరావతి ఆంధ్రప్రదేశ్ రాజధాని."
+      },
+      "hint": {
+        "en": "It is near Vijayawada, on the Krishna.",
+        "te": "ఇది విజయవాడ దగ్గర, కృష్ణా నది ఒడ్డున."
+      }
+    },
+    {
+      "id": "q_d6_15",
+      "subject": "social",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "national symbols",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which bird is India's national bird?",
+        "te": "భారత జాతీయ పక్షి ఏది?"
+      },
+      "options": {
+        "en": [
+          "Peacock",
+          "Parrot",
+          "Sparrow",
+          "Eagle"
+        ],
+        "te": [
+          "నెమలి",
+          "చిలుక",
+          "పిచ్చుక",
+          "గద్ద"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The Indian peacock was declared the national bird in 1963.",
+        "te": "భారత నెమలిని 1963లో జాతీయ పక్షిగా ప్రకటించారు."
+      },
+      "hint": {
+        "en": "It dances when rain clouds gather.",
+        "te": "వర్ష మేఘాలు వచ్చినప్పుడు ఇది నాట్యం చేస్తుంది."
+      }
+    },
+    {
+      "id": "q_d6_16",
+      "subject": "social",
+      "classLevel": 6,
+      "difficulty": 3,
+      "topic": "continents",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "How many continents are there on Earth?",
+        "te": "భూమిపై ఎన్ని ఖండాలు ఉన్నాయి?"
+      },
+      "options": {
+        "en": [
+          "Seven",
+          "Five",
+          "Six",
+          "Eight"
+        ],
+        "te": [
+          "ఏడు",
+          "ఐదు",
+          "ఆరు",
+          "ఎనిమిది"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Asia, Africa, Europe, North America, South America, Australia and Antarctica.",
+        "te": "ఆసియా, ఆఫ్రికా, ఐరోపా, ఉత్తర అమెరికా, దక్షిణ అమెరికా, ఆస్ట్రేలియా, అంటార్కిటికా."
+      },
+      "hint": {
+        "en": "Asia is the largest of them.",
+        "te": "వాటిలో ఆసియా పెద్దది."
+      }
+    },
+    {
+      "id": "q_d6_17",
+      "subject": "english",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "articles",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Choose the correct article: I ate ___ apple.",
+        "te": "సరైన ఆర్టికల్ ఎంచుకోండి: I ate ___ apple."
+      },
+      "options": {
+        "en": [
+          "an",
+          "a",
+          "the",
+          "no article"
+        ],
+        "te": [
+          "an",
+          "a",
+          "the",
+          "ఏదీ కాదు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Apple' begins with a vowel sound, so we use 'an'.",
+        "te": "'Apple' అచ్చు శబ్దంతో మొదలవుతుంది, కాబట్టి 'an' వాడతాము."
+      },
+      "hint": {
+        "en": "Listen to the first sound, not the first letter.",
+        "te": "మొదటి అక్షరం కాదు, మొదటి శబ్దం వినండి."
+      }
+    },
+    {
+      "id": "q_d6_18",
+      "subject": "english",
+      "classLevel": 6,
+      "difficulty": 1,
+      "topic": "plurals",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the plural of 'child'?",
+        "te": "'child' యొక్క బహువచనం ఏమిటి?"
+      },
+      "options": {
+        "en": [
+          "children",
+          "childs",
+          "childes",
+          "childrens"
+        ],
+        "te": [
+          "children",
+          "childs",
+          "childes",
+          "childrens"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Child' is an irregular noun; its plural is 'children'.",
+        "te": "'Child' అసాధారణ నామవాచకం; బహువచనం 'children'."
+      },
+      "hint": {
+        "en": "It does not take an -s.",
+        "te": "దీనికి -s చేరదు."
+      }
+    },
+    {
+      "id": "q_d6_19",
+      "subject": "english",
+      "classLevel": 6,
+      "difficulty": 2,
+      "topic": "verbs",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "What is the past tense of 'go'?",
+        "te": "'go' యొక్క భూతకాల రూపం ఏమిటి?"
+      },
+      "options": {
+        "en": [
+          "went",
+          "goed",
+          "gone",
+          "going"
+        ],
+        "te": [
+          "went",
+          "goed",
+          "gone",
+          "going"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Go' is irregular: go → went → gone.",
+        "te": "'Go' అసాధారణ క్రియ: go → went → gone."
+      },
+      "hint": {
+        "en": "'Gone' needs 'has/have'; the simple past is different.",
+        "te": "'Gone' కు has/have కావాలి; సాధారణ భూతకాలం వేరు."
+      }
+    },
+    {
+      "id": "q_d6_20",
+      "subject": "english",
+      "classLevel": 6,
+      "difficulty": 3,
+      "topic": "opposites",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Choose the opposite of 'ancient'.",
+        "te": "'ancient' కు వ్యతిరేక పదం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "modern",
+          "old",
+          "past",
+          "historic"
+        ],
+        "te": [
+          "modern",
+          "old",
+          "past",
+          "historic"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Ancient means very old; its opposite is modern.",
+        "te": "Ancient అంటే చాలా పాతది; వ్యతిరేకం modern."
+      },
+      "hint": {
+        "en": "Think of 'ancient history' versus today.",
+        "te": "'ancient history' కు వ్యతిరేకం ఈనాటిది."
+      }
+    },
+    {
+      "id": "q_d7_01",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "integers",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "(-3) + 5 = ?",
+        "te": "(-3) + 5 = ?"
+      },
+      "options": {
+        "en": [
+          "2",
+          "-2",
+          "8",
+          "-8"
+        ],
+        "te": [
+          "2",
+          "-2",
+          "8",
+          "-8"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Start at -3 and move 5 steps right: -2, -1, 0, 1, 2.",
+        "te": "-3 నుంచి 5 అడుగులు కుడివైపు: -2, -1, 0, 1, 2."
+      },
+      "hint": {
+        "en": "Use a number line.",
+        "te": "సంఖ్యా రేఖ వాడండి."
+      }
+    },
+    {
+      "id": "q_d7_02",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "simple interest",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Simple interest on ₹1000 at 10% per year for 2 years is:",
+        "te": "₹1000 పై సంవత్సరానికి 10% చొప్పున 2 సంవత్సరాలకు సాధారణ వడ్డీ:"
+      },
+      "options": {
+        "en": [
+          "₹200",
+          "₹100",
+          "₹210",
+          "₹20"
+        ],
+        "te": [
+          "₹200",
+          "₹100",
+          "₹210",
+          "₹20"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "SI = P × R × T / 100 = 1000 × 10 × 2 / 100 = 200.",
+        "te": "SI = 1000 × 10 × 2 / 100 = 200."
+      },
+      "hint": {
+        "en": "One year pays 10% of 1000.",
+        "te": "ఒక సంవత్సరానికి 1000లో 10%."
+      }
+    },
+    {
+      "id": "q_d7_03",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "area",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Area of a triangle with base 8 cm and height 5 cm is:",
+        "te": "భూమి 8 సెం.మీ, ఎత్తు 5 సెం.మీ ఉన్న త్రిభుజ వైశాల్యం:"
+      },
+      "options": {
+        "en": [
+          "20 cm²",
+          "40 cm²",
+          "13 cm²",
+          "10 cm²"
+        ],
+        "te": [
+          "20 చ.సెం.మీ",
+          "40 చ.సెం.మీ",
+          "13 చ.సెం.మీ",
+          "10 చ.సెం.మీ"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Area = ½ × base × height = ½ × 8 × 5 = 20 cm².",
+        "te": "వైశాల్యం = ½ × 8 × 5 = 20 చ.సెం.మీ."
+      },
+      "hint": {
+        "en": "Do not forget the half.",
+        "te": "సగం మర్చిపోవద్దు."
+      }
+    },
+    {
+      "id": "q_d7_04",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "average",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The average of 2, 4 and 6 is:",
+        "te": "2, 4, 6 ల సగటు:"
+      },
+      "options": {
+        "en": [
+          "4",
+          "3",
+          "6",
+          "12"
+        ],
+        "te": [
+          "4",
+          "3",
+          "6",
+          "12"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Sum = 12, count = 3, average = 4.",
+        "te": "మొత్తం 12, సంఖ్యలు 3, సగటు 4."
+      },
+      "hint": {
+        "en": "Add, then divide by how many numbers.",
+        "te": "కూడి, ఎన్ని సంఖ్యలో భాగించండి."
+      }
+    },
+    {
+      "id": "q_d7_05",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "exponents",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "2³ = ?",
+        "te": "2³ = ?"
+      },
+      "options": {
+        "en": [
+          "8",
+          "6",
+          "9",
+          "23"
+        ],
+        "te": [
+          "8",
+          "6",
+          "9",
+          "23"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "2³ means 2 × 2 × 2 = 8.",
+        "te": "2³ అంటే 2 × 2 × 2 = 8."
+      },
+      "hint": {
+        "en": "The small 3 is how many times to multiply.",
+        "te": "చిన్న 3 అంటే ఎన్నిసార్లు గుణించాలో."
+      }
+    },
+    {
+      "id": "q_d7_06",
+      "subject": "maths",
+      "classLevel": 7,
+      "difficulty": 3,
+      "topic": "ratio",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Divide ₹60 in the ratio 1 : 2. The bigger share is:",
+        "te": "₹60 ను 1 : 2 నిష్పత్తిలో పంచితే పెద్ద వాటా:"
+      },
+      "options": {
+        "en": [
+          "₹40",
+          "₹30",
+          "₹20",
+          "₹45"
+        ],
+        "te": [
+          "₹40",
+          "₹30",
+          "₹20",
+          "₹45"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Total parts = 3, so one part = ₹20 and two parts = ₹40.",
+        "te": "మొత్తం భాగాలు 3, ఒక భాగం ₹20, రెండు భాగాలు ₹40."
+      },
+      "hint": {
+        "en": "Add the ratio numbers to get total parts.",
+        "te": "నిష్పత్తి సంఖ్యలను కలిపి మొత్తం భాగాలు తీసుకోండి."
+      }
+    },
+    {
+      "id": "q_d7_07",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "respiration",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which gas do we take in when we breathe?",
+        "te": "మనం శ్వాస తీసుకునేటప్పుడు ఏ వాయువు లోపలికి వెళ్తుంది?"
+      },
+      "options": {
+        "en": [
+          "oxygen",
+          "carbon dioxide",
+          "nitrogen",
+          "hydrogen"
+        ],
+        "te": [
+          "ఆక్సిజన్",
+          "కార్బన్ డై ఆక్సైడ్",
+          "నైట్రోజన్",
+          "హైడ్రోజన్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "We inhale oxygen and exhale carbon dioxide.",
+        "te": "మనం ఆక్సిజన్ పీల్చి, కార్బన్ డై ఆక్సైడ్ విడుదల చేస్తాము."
+      },
+      "hint": {
+        "en": "It is the gas plants release.",
+        "te": "ఇది మొక్కలు విడుదల చేసే వాయువు."
+      }
+    },
+    {
+      "id": "q_d7_08",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "heart",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which organ pumps blood around the body?",
+        "te": "శరీరం అంతటా రక్తాన్ని పంప్ చేసే అవయవం ఏది?"
+      },
+      "options": {
+        "en": [
+          "Heart",
+          "Liver",
+          "Lungs",
+          "Kidney"
+        ],
+        "te": [
+          "గుండె",
+          "కాలేయం",
+          "ఊపిరితిత్తులు",
+          "మూత్రపిండం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The heart is a muscular pump with four chambers.",
+        "te": "గుండె నాలుగు గదులతో ఉన్న కండర పంపు."
+      },
+      "hint": {
+        "en": "You can feel it beat in your chest.",
+        "te": "ఛాతీలో దాని కదలిక అనిపిస్తుంది."
+      }
+    },
+    {
+      "id": "q_d7_09",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "chlorophyll",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The green colour of leaves is due to:",
+        "te": "ఆకుల ఆకుపచ్చ రంగుకు కారణం:"
+      },
+      "options": {
+        "en": [
+          "chlorophyll",
+          "haemoglobin",
+          "melanin",
+          "keratin"
+        ],
+        "te": [
+          "క్లోరోఫిల్",
+          "హీమోగ్లోబిన్",
+          "మెలనిన్",
+          "కెరటిన్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Chlorophyll traps sunlight for photosynthesis.",
+        "te": "క్లోరోఫిల్ కిరణజన్య సంయోగక్రియ కోసం సూర్యకాంతిని పట్టుకుంటుంది."
+      },
+      "hint": {
+        "en": "The name means 'green leaf'.",
+        "te": "పేరులో 'పచ్చని ఆకు' అనే అర్థం ఉంది."
+      }
+    },
+    {
+      "id": "q_d7_10",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "heat",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A clinical thermometer measures:",
+        "te": "క్లినికల్ థర్మామీటర్ ఏమి కొలుస్తుంది?"
+      },
+      "options": {
+        "en": [
+          "body temperature",
+          "air pressure",
+          "humidity",
+          "wind speed"
+        ],
+        "te": [
+          "శరీర ఉష్ణోగ్రత",
+          "గాలి పీడనం",
+          "తేమ",
+          "గాలి వేగం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Its scale runs from about 35 °C to 42 °C, the human range.",
+        "te": "దాని స్కేల్ సుమారు 35 °C నుంచి 42 °C వరకు, మనుషుల పరిధి."
+      },
+      "hint": {
+        "en": "It has a kink to hold the reading.",
+        "te": "రీడింగ్ నిలిచేలా దానిలో ఒక మలుపు ఉంటుంది."
+      }
+    },
+    {
+      "id": "q_d7_11",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 3,
+      "topic": "soil",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which type of soil holds the most water?",
+        "te": "ఏ రకమైన నేల ఎక్కువ నీటిని నిల్వ చేసుకుంటుంది?"
+      },
+      "options": {
+        "en": [
+          "Clayey soil",
+          "Sandy soil",
+          "Gravel",
+          "Loam"
+        ],
+        "te": [
+          "బంకమట్టి నేల",
+          "ఇసుక నేల",
+          "గులకరాళ్లు",
+          "లోమ్ నేల"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Clay particles are tiny and tightly packed, so water drains slowly.",
+        "te": "బంక కణాలు చాలా చిన్నవి, గట్టిగా ఉంటాయి — నీరు నెమ్మదిగా ఇంకుతుంది."
+      },
+      "hint": {
+        "en": "Think of sticky soil after rain.",
+        "te": "వర్షం తర్వాత అంటుకునే నేల గుర్తు చేసుకోండి."
+      }
+    },
+    {
+      "id": "q_d7_12",
+      "subject": "science",
+      "classLevel": 7,
+      "difficulty": 3,
+      "topic": "units",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Force is measured in:",
+        "te": "బలాన్ని ఏ ప్రమాణంలో కొలుస్తారు?"
+      },
+      "options": {
+        "en": [
+          "newton",
+          "joule",
+          "watt",
+          "pascal"
+        ],
+        "te": [
+          "న్యూటన్",
+          "జౌల్",
+          "వాట్",
+          "పాస్కల్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The newton (N) is the SI unit of force; the joule is energy.",
+        "te": "న్యూటన్ (N) బలం యొక్క SI ప్రమాణం; జౌల్ శక్తి."
+      },
+      "hint": {
+        "en": "Named after the scientist of the three laws of motion.",
+        "te": "మూడు చలన నియమాల శాస్త్రవేత్త పేరు మీద."
+      }
+    },
+    {
+      "id": "q_d7_13",
+      "subject": "social",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "constitution",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The Constitution of India came into force on:",
+        "te": "భారత రాజ్యాంగం అమల్లోకి వచ్చిన తేదీ:"
+      },
+      "options": {
+        "en": [
+          "26 January 1950",
+          "15 August 1947",
+          "26 November 1949",
+          "2 October 1950"
+        ],
+        "te": [
+          "26 జనవరి 1950",
+          "15 ఆగస్టు 1947",
+          "26 నవంబర్ 1949",
+          "2 అక్టోబర్ 1950"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "It was adopted on 26 November 1949 and enforced on 26 January 1950.",
+        "te": "1949 నవంబర్ 26న ఆమోదించబడి, 1950 జనవరి 26న అమల్లోకి వచ్చింది."
+      },
+      "hint": {
+        "en": "It is the day we celebrate Republic Day.",
+        "te": "ఆ రోజే గణతంత్ర దినోత్సవం."
+      }
+    },
+    {
+      "id": "q_d7_14",
+      "subject": "social",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "independence",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "India became independent on:",
+        "te": "భారతదేశం స్వాతంత్ర్యం పొందిన తేదీ:"
+      },
+      "options": {
+        "en": [
+          "15 August 1947",
+          "26 January 1950",
+          "26 November 1949",
+          "15 August 1950"
+        ],
+        "te": [
+          "15 ఆగస్టు 1947",
+          "26 జనవరి 1950",
+          "26 నవంబర్ 1949",
+          "15 ఆగస్టు 1950"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Independence came on 15 August 1947; the Constitution came later.",
+        "te": "స్వాతంత్ర్యం 1947 ఆగస్టు 15న; రాజ్యాంగం తర్వాత."
+      },
+      "hint": {
+        "en": "It is Independence Day.",
+        "te": "అదే స్వాతంత్ర్య దినోత్సవం."
+      }
+    },
+    {
+      "id": "q_d7_15",
+      "subject": "social",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "rivers",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which river flows through Vijayawada?",
+        "te": "విజయవాడ గుండా ప్రవహించే నది ఏది?"
+      },
+      "options": {
+        "en": [
+          "Krishna",
+          "Godavari",
+          "Penna",
+          "Tungabhadra"
+        ],
+        "te": [
+          "కృష్ణా",
+          "గోదావరి",
+          "పెన్నా",
+          "తుంగభద్ర"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The Krishna river passes through Vijayawada before reaching the sea.",
+        "te": "కృష్ణా నది విజయవాడ గుండా సముద్రంలో కలుస్తుంది."
+      },
+      "hint": {
+        "en": "A big barrage there is named after it.",
+        "te": "అక్కడ దాని పేరుతో పెద్ద బ్యారేజ్ ఉంది."
+      }
+    },
+    {
+      "id": "q_d7_16",
+      "subject": "social",
+      "classLevel": 7,
+      "difficulty": 3,
+      "topic": "panchayat",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The local self-government body at village level is the:",
+        "te": "గ్రామ స్థాయిలో స్థానిక స్వపరిపాలన సంస్థ:"
+      },
+      "options": {
+        "en": [
+          "Gram Panchayat",
+          "Municipal Corporation",
+          "Zilla Parishad",
+          "Legislative Assembly"
+        ],
+        "te": [
+          "గ్రామ పంచాయతీ",
+          "మున్సిపల్ కార్పొరేషన్",
+          "జిల్లా పరిషత్",
+          "శాసనసభ"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The Gram Panchayat is the first tier of Panchayati Raj.",
+        "te": "గ్రామ పంచాయతీ పంచాయతీ రాజ్ మొదటి స్థాయి."
+      },
+      "hint": {
+        "en": "It runs the village, elected by villagers.",
+        "te": "గ్రామ ప్రజలు ఎన్నుకునే సంస్థ."
+      }
+    },
+    {
+      "id": "q_d7_17",
+      "subject": "english",
+      "classLevel": 7,
+      "difficulty": 1,
+      "topic": "prepositions",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Choose the correct word: She is good ___ mathematics.",
+        "te": "సరైన పదం ఎంచుకోండి: She is good ___ mathematics."
+      },
+      "options": {
+        "en": [
+          "at",
+          "in",
+          "on",
+          "with"
+        ],
+        "te": [
+          "at",
+          "in",
+          "on",
+          "with"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Good at' is the fixed phrase for a skill.",
+        "te": "నైపుణ్యానికి 'good at' అని వాడతాము."
+      },
+      "hint": {
+        "en": "It is not about a place, so not 'in'.",
+        "te": "ఇది స్థలం గురించి కాదు, కాబట్టి 'in' కాదు."
+      }
+    },
+    {
+      "id": "q_d7_18",
+      "subject": "english",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "much many",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "We have ___ homework today. (much / many)",
+        "te": "ఈరోజు ___ హోంవర్క్ ఉంది. (much / many)"
+      },
+      "options": {
+        "en": [
+          "much",
+          "many",
+          "a many",
+          "much of"
+        ],
+        "te": [
+          "much",
+          "many",
+          "a many",
+          "much of"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Homework' is uncountable, so it takes 'much'.",
+        "te": "'Homework' లెక్కించలేనిది, కాబట్టి 'much'."
+      },
+      "hint": {
+        "en": "Can you count homeworks as 1, 2, 3?",
+        "te": "హోంవర్క్‌లను 1, 2, 3 అని లెక్కించగలమా?"
+      }
+    },
+    {
+      "id": "q_d7_19",
+      "subject": "english",
+      "classLevel": 7,
+      "difficulty": 2,
+      "topic": "tenses",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "I ___ in Nandyal since 2019.",
+        "te": "నేను 2019 నుంచి నంద్యాలలో ___ ."
+      },
+      "options": {
+        "en": [
+          "have lived",
+          "live",
+          "lived",
+          "am living"
+        ],
+        "te": [
+          "have lived",
+          "live",
+          "lived",
+          "am living"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Since 2019' means the action started in the past and continues — present perfect.",
+        "te": "'Since 2019' అంటే గతంలో మొదలై ఇంకా కొనసాగుతోంది — present perfect."
+      },
+      "hint": {
+        "en": "Look for the word 'since'.",
+        "te": "'since' పదాన్ని గమనించండి."
+      }
+    },
+    {
+      "id": "q_d7_20",
+      "subject": "english",
+      "classLevel": 7,
+      "difficulty": 3,
+      "topic": "synonyms",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Choose the word closest in meaning to 'brave'.",
+        "te": "'brave' కు దగ్గర అర్థమిచ్చే పదం:"
+      },
+      "options": {
+        "en": [
+          "courageous",
+          "afraid",
+          "weak",
+          "careless"
+        ],
+        "te": [
+          "courageous",
+          "afraid",
+          "weak",
+          "careless"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Brave and courageous both mean showing courage.",
+        "te": "Brave, courageous రెండూ ధైర్యాన్ని సూచిస్తాయి."
+      },
+      "hint": {
+        "en": "Which one would you want for a hero?",
+        "te": "హీరోకి ఏది సరిపోతుంది?"
+      }
+    },
+    {
+      "id": "q_d8_01",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "squares",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "13² = ?",
+        "te": "13² = ?"
+      },
+      "options": {
+        "en": [
+          "169",
+          "139",
+          "196",
+          "163"
+        ],
+        "te": [
+          "169",
+          "139",
+          "196",
+          "163"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "13 × 13 = 169.",
+        "te": "13 × 13 = 169."
+      },
+      "hint": {
+        "en": "13 × 13 = 13 × 10 + 13 × 3.",
+        "te": "13 × 13 = 130 + 39."
+      }
+    },
+    {
+      "id": "q_d8_02",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "square root",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "√144 = ?",
+        "te": "√144 = ?"
+      },
+      "options": {
+        "en": [
+          "12",
+          "14",
+          "24",
+          "144"
+        ],
+        "te": [
+          "12",
+          "14",
+          "24",
+          "144"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "12 × 12 = 144, so the square root is 12.",
+        "te": "12 × 12 = 144, కాబట్టి వర్గమూలం 12."
+      },
+      "hint": {
+        "en": "Which number times itself gives 144?",
+        "te": "ఏ సంఖ్యను దానితో గుణిస్తే 144 వస్తుంది?"
+      }
+    },
+    {
+      "id": "q_d8_03",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "percentage",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "20% of 250 = ?",
+        "te": "250లో 20% = ?"
+      },
+      "options": {
+        "en": [
+          "50",
+          "25",
+          "60",
+          "40"
+        ],
+        "te": [
+          "50",
+          "25",
+          "60",
+          "40"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "20% means 20/100, and 250 × 20 / 100 = 50.",
+        "te": "20% అంటే 20/100, 250 × 20 / 100 = 50."
+      },
+      "hint": {
+        "en": "Find 10% first, then double it.",
+        "te": "ముందు 10% కనుక్కోండి, తర్వాత రెట్టింపు చేయండి."
+      }
+    },
+    {
+      "id": "q_d8_04",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "linear equations",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "If 3x + 4 = 19, then x = ?",
+        "te": "3x + 4 = 19 అయితే x = ?"
+      },
+      "options": {
+        "en": [
+          "5",
+          "7",
+          "4",
+          "6"
+        ],
+        "te": [
+          "5",
+          "7",
+          "4",
+          "6"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "3x = 19 - 4 = 15, so x = 5.",
+        "te": "3x = 15, కాబట్టి x = 5."
+      },
+      "hint": {
+        "en": "Move 4 to the other side first.",
+        "te": "ముందు 4 ను ఆవలి వైపు తరలించండి."
+      }
+    },
+    {
+      "id": "q_d8_05",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "cubes",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "3³ = ?",
+        "te": "3³ = ?"
+      },
+      "options": {
+        "en": [
+          "27",
+          "9",
+          "18",
+          "81"
+        ],
+        "te": [
+          "27",
+          "9",
+          "18",
+          "81"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "3 × 3 × 3 = 27.",
+        "te": "3 × 3 × 3 = 27."
+      },
+      "hint": {
+        "en": "It is not 3 × 3.",
+        "te": "ఇది 3 × 3 కాదు."
+      }
+    },
+    {
+      "id": "q_d8_06",
+      "subject": "maths",
+      "classLevel": 8,
+      "difficulty": 3,
+      "topic": "pythagoras",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A right triangle has legs 3 cm and 4 cm. Its hypotenuse is:",
+        "te": "లంబ త్రిభుజ భుజాలు 3 సెం.మీ, 4 సెం.మీ. కర్ణం:"
+      },
+      "options": {
+        "en": [
+          "5 cm",
+          "7 cm",
+          "6 cm",
+          "12 cm"
+        ],
+        "te": [
+          "5 సెం.మీ",
+          "7 సెం.మీ",
+          "6 సెం.మీ",
+          "12 సెం.మీ"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "3² + 4² = 9 + 16 = 25, and √25 = 5.",
+        "te": "3² + 4² = 25, √25 = 5."
+      },
+      "hint": {
+        "en": "Use a² + b² = c².",
+        "te": "a² + b² = c² వాడండి."
+      }
+    },
+    {
+      "id": "q_d8_07",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "force",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The SI unit of force is:",
+        "te": "బలం యొక్క SI ప్రమాణం:"
+      },
+      "options": {
+        "en": [
+          "newton",
+          "joule",
+          "pascal",
+          "watt"
+        ],
+        "te": [
+          "న్యూటన్",
+          "జౌల్",
+          "పాస్కల్",
+          "వాట్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Force is measured in newtons; pressure in pascals.",
+        "te": "బలం న్యూటన్‌లలో, పీడనం పాస్కల్‌లలో."
+      },
+      "hint": {
+        "en": "It is named after Newton.",
+        "te": "న్యూటన్ పేరు మీద."
+      }
+    },
+    {
+      "id": "q_d8_08",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "sound",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Sound travels fastest through:",
+        "te": "ధ్వని ఏ మాధ్యమంలో వేగంగా ప్రయాణిస్తుంది?"
+      },
+      "options": {
+        "en": [
+          "solids",
+          "liquids",
+          "gases",
+          "vacuum"
+        ],
+        "te": [
+          "ఘన పదార్థాలు",
+          "ద్రవాలు",
+          "వాయువులు",
+          "శూన్యం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Particles are closest in solids, so sound passes fastest there; it cannot travel in vacuum.",
+        "te": "ఘన పదార్థాల్లో కణాలు దగ్గరగా ఉంటాయి, కాబట్టి ధ్వని వేగంగా వెళ్తుంది; శూన్యంలో వెళ్లదు."
+      },
+      "hint": {
+        "en": "Think of a rail track: you hear a train early.",
+        "te": "రైలు పట్టాల గురించి ఆలోచించండి."
+      }
+    },
+    {
+      "id": "q_d8_09",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "electricity",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Electric current is measured in:",
+        "te": "విద్యుత్ ప్రవాహాన్ని ఏ ప్రమాణంలో కొలుస్తారు?"
+      },
+      "options": {
+        "en": [
+          "ampere",
+          "volt",
+          "ohm",
+          "watt"
+        ],
+        "te": [
+          "ఆంపియర్",
+          "వోల్ట్",
+          "ఓమ్",
+          "వాట్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Ampere measures current, volt measures potential difference, ohm measures resistance.",
+        "te": "ఆంపియర్ ప్రవాహం, వోల్ట్ పొటెన్షియల్ భేదం, ఓమ్ నిరోధం."
+      },
+      "hint": {
+        "en": "The meter is called an ammeter.",
+        "te": "దాని మీటర్ పేరు అమ్మీటర్."
+      }
+    },
+    {
+      "id": "q_d8_10",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "friction",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Friction always acts:",
+        "te": "ఘర్షణ ఎప్పుడూ ఎలా పనిచేస్తుంది?"
+      },
+      "options": {
+        "en": [
+          "opposite to motion",
+          "in the direction of motion",
+          "upwards only",
+          "only in water"
+        ],
+        "te": [
+          "చలనానికి వ్యతిరేక దిశలో",
+          "చలన దిశలో",
+          "పైకి మాత్రమే",
+          "నీటిలో మాత్రమే"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Friction opposes relative motion between surfaces, which is why things slow down.",
+        "te": "ఘర్షణ ఉపరితలాల మధ్య చలనాన్ని వ్యతిరేకిస్తుంది, అందుకే వస్తువులు నెమ్మదిస్తాయి."
+      },
+      "hint": {
+        "en": "Why does a ball stop rolling?",
+        "te": "బంతి ఎందుకు ఆగిపోతుంది?"
+      }
+    },
+    {
+      "id": "q_d8_11",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 3,
+      "topic": "metals",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which of these is the best conductor of heat?",
+        "te": "వీటిలో ఉష్ణానికి మంచి వాహకం ఏది?"
+      },
+      "options": {
+        "en": [
+          "Copper",
+          "Wood",
+          "Glass",
+          "Plastic"
+        ],
+        "te": [
+          "రాగి",
+          "కర్ర",
+          "గాజు",
+          "ప్లాస్టిక్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Metals such as copper and aluminium conduct heat well; wood and plastic do not.",
+        "te": "రాగి, అల్యూమినియం వంటి లోహాలు ఉష్ణాన్ని బాగా ప్రసరిస్తాయి."
+      },
+      "hint": {
+        "en": "Which one is used for cooking vessels?",
+        "te": "వంట పాత్రలకు ఏది వాడతారు?"
+      }
+    },
+    {
+      "id": "q_d8_12",
+      "subject": "science",
+      "classLevel": 8,
+      "difficulty": 3,
+      "topic": "cells",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The basic structural unit of all living things is the:",
+        "te": "అన్ని జీవుల ప్రాథమిక నిర్మాణ ప్రమాణం:"
+      },
+      "options": {
+        "en": [
+          "cell",
+          "tissue",
+          "organ",
+          "atom"
+        ],
+        "te": [
+          "కణం",
+          "కణజాలం",
+          "అవయవం",
+          "పరమాణువు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "All living organisms are made of cells; tissues are groups of cells.",
+        "te": "అన్ని జీవులు కణాలతో నిర్మితమవుతాయి; కణజాలం కణాల సమూహం."
+      },
+      "hint": {
+        "en": "It was discovered by Robert Hooke.",
+        "te": "దీనిని రాబర్ట్ హుక్ కనుగొన్నాడు."
+      }
+    },
+    {
+      "id": "q_d8_13",
+      "subject": "social",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "congress",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The Indian National Congress was founded in:",
+        "te": "భారత జాతీయ కాంగ్రెస్ స్థాపించబడిన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "1885",
+          "1857",
+          "1905",
+          "1919"
+        ],
+        "te": [
+          "1885",
+          "1857",
+          "1905",
+          "1919"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "It was founded in 1885, with W. C. Bonnerjee as first president.",
+        "te": "1885లో స్థాపించబడింది; మొదటి అధ్యక్షుడు డబ్ల్యూ.సి. బెనర్జీ."
+      },
+      "hint": {
+        "en": "It is in the last part of the 19th century.",
+        "te": "19వ శతాబ్దం చివర్లో."
+      }
+    },
+    {
+      "id": "q_d8_14",
+      "subject": "social",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "dandi",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Gandhi's Dandi March took place in:",
+        "te": "గాంధీజీ దండి యాత్ర జరిగిన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "1930",
+          "1919",
+          "1942",
+          "1920"
+        ],
+        "te": [
+          "1930",
+          "1919",
+          "1942",
+          "1920"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "In 1930 Gandhi walked to Dandi to make salt and protest the salt tax.",
+        "te": "1930లో గాంధీజీ ఉప్పు చట్టాన్ని వ్యతిరేకిస్తూ దండి వరకు నడిచారు."
+      },
+      "hint": {
+        "en": "It was 12 March of that year.",
+        "te": "ఆ సంవత్సరం మార్చి 12న."
+      }
+    },
+    {
+      "id": "q_d8_15",
+      "subject": "social",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "rights",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Fundamental Rights are listed in which part of the Constitution?",
+        "te": "ప్రాథమిక హక్కులు రాజ్యాంగంలోని ఏ భాగంలో ఉన్నాయి?"
+      },
+      "options": {
+        "en": [
+          "Part III",
+          "Part I",
+          "Part II",
+          "Part IV"
+        ],
+        "te": [
+          "భాగం III",
+          "భాగం I",
+          "భాగం II",
+          "భాగం IV"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Fundamental Rights are in Part III (articles 12–35).",
+        "te": "ప్రాథమిక హక్కులు భాగం III (అనుచ్ఛేదాలు 12–35) లో."
+      },
+      "hint": {
+        "en": "Part III is the famous one.",
+        "te": "భాగం III ప్రసిద్ధమైనది."
+      }
+    },
+    {
+      "id": "q_d8_16",
+      "subject": "social",
+      "classLevel": 8,
+      "difficulty": 3,
+      "topic": "parliament",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The lower house of India's Parliament is the:",
+        "te": "భారత పార్లమెంటు దిగువ సభ:"
+      },
+      "options": {
+        "en": [
+          "Lok Sabha",
+          "Rajya Sabha",
+          "Vidhan Parishad",
+          "Supreme Court"
+        ],
+        "te": [
+          "లోక్ సభ",
+          "రాజ్య సభ",
+          "విధాన పరిషత్",
+          "సుప్రీంకోర్టు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Lok Sabha is the House of the People; Rajya Sabha is the Council of States.",
+        "te": "లోక్ సభ ప్రజల సభ; రాజ్య సభ రాష్ట్రాల మండలి."
+      },
+      "hint": {
+        "en": "It is the one whose members we vote for directly.",
+        "te": "ప్రత్యక్షంగా ఓటు వేసే సభ."
+      }
+    },
+    {
+      "id": "q_d8_17",
+      "subject": "english",
+      "classLevel": 8,
+      "difficulty": 1,
+      "topic": "articles",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "She plays ___ piano every evening.",
+        "te": "ఆమె ప్రతి సాయంత్రం ___ పియానో వాయిస్తుంది."
+      },
+      "options": {
+        "en": [
+          "the",
+          "a",
+          "an",
+          "no article"
+        ],
+        "te": [
+          "the",
+          "a",
+          "an",
+          "ఏదీ కాదు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Musical instruments take 'the': play the piano, the guitar.",
+        "te": "సంగీత పరికరాలతో 'the' వాడతాము: play the piano."
+      },
+      "hint": {
+        "en": "It is a specific instrument, not any one.",
+        "te": "ఇది నిర్దిష్ట పరికరం."
+      }
+    },
+    {
+      "id": "q_d8_18",
+      "subject": "english",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "passive",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Change to passive: 'They built the bridge.'",
+        "te": "కర్మణి వాక్యంగా మార్చండి: 'They built the bridge.'"
+      },
+      "options": {
+        "en": [
+          "The bridge was built.",
+          "The bridge is built.",
+          "The bridge has built.",
+          "The bridge built."
+        ],
+        "te": [
+          "The bridge was built.",
+          "The bridge is built.",
+          "The bridge has built.",
+          "The bridge built."
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Past simple active → past simple passive: was/were + past participle.",
+        "te": "భూతకాల కర్తరి → was/were + past participle."
+      },
+      "hint": {
+        "en": "Keep the tense: past stays past.",
+        "te": "కాలం మారకూడదు."
+      }
+    },
+    {
+      "id": "q_d8_19",
+      "subject": "english",
+      "classLevel": 8,
+      "difficulty": 2,
+      "topic": "reported speech",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Report this sentence: He said, \"I am tired.\"",
+        "te": "ఇలా చెప్పండి: He said, \"I am tired.\""
+      },
+      "options": {
+        "en": [
+          "He said that he was tired.",
+          "He said that he is tired.",
+          "He says that he was tired.",
+          "He said that I am tired."
+        ],
+        "te": [
+          "He said that he was tired.",
+          "He said that he is tired.",
+          "He says that he was tired.",
+          "He said that I am tired."
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "In reported speech the present becomes past and 'I' becomes 'he'.",
+        "te": "పరోక్ష వాక్యంలో వర్తమానం భూతంగా, 'I' → 'he'."
+      },
+      "hint": {
+        "en": "Change the pronoun and the tense.",
+        "te": "సర్వనామం, కాలం రెండూ మారాలి."
+      }
+    },
+    {
+      "id": "q_d8_20",
+      "subject": "english",
+      "classLevel": 8,
+      "difficulty": 3,
+      "topic": "conjunctions",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Choose the correct conjunction: He was ill, ___ he came to school.",
+        "te": "సరైన సంధాయక పదం: He was ill, ___ he came to school."
+      },
+      "options": {
+        "en": [
+          "but",
+          "and",
+          "because",
+          "so"
+        ],
+        "te": [
+          "but",
+          "and",
+          "because",
+          "so"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The two clauses contrast, so 'but' fits.",
+        "te": "రెండు భాగాలు విరుద్ధంగా ఉన్నాయి, కాబట్టి 'but'."
+      },
+      "hint": {
+        "en": "Illness and coming to school pull in opposite directions.",
+        "te": "అనారోగ్యం, పాఠశాలకు రావడం వ్యతిరేకం."
+      }
+    },
+    {
+      "id": "q_d9_01",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "irrational",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which of these numbers is irrational?",
+        "te": "ఈ సంఖ్యల్లో కరణీయ సంఖ్య ఏది?"
+      },
+      "options": {
+        "en": [
+          "√2",
+          "1/2",
+          "0.25",
+          "√9"
+        ],
+        "te": [
+          "√2",
+          "1/2",
+          "0.25",
+          "√9"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "√2 cannot be written as a fraction of integers; √9 = 3 is rational.",
+        "te": "√2 ను భిన్నంగా రాయలేము; √9 = 3 అనేది అకరణీయం."
+      },
+      "hint": {
+        "en": "Which square root never ends or repeats?",
+        "te": "ఏ వర్గమూలం అంతం కాదు, పునరావృతం కాదు?"
+      }
+    },
+    {
+      "id": "q_d9_02",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "polynomials",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The degree of the polynomial 3x² + 2x - 5 is:",
+        "te": "3x² + 2x - 5 బహుపది డిగ్రీ:"
+      },
+      "options": {
+        "en": [
+          "2",
+          "3",
+          "1",
+          "5"
+        ],
+        "te": [
+          "2",
+          "3",
+          "1",
+          "5"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The degree is the highest power of x, which is 2 here.",
+        "te": "డిగ్రీ అంటే x యొక్క అత్యధిక ఘాతం — ఇక్కడ 2."
+      },
+      "hint": {
+        "en": "Look at the highest power.",
+        "te": "అత్యధిక ఘాతాన్ని చూడండి."
+      }
+    },
+    {
+      "id": "q_d9_03",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "heron",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Heron's formula is used to find the area of a:",
+        "te": "హెరాన్ సూత్రం దేని వైశాల్యానికి వాడతారు?"
+      },
+      "options": {
+        "en": [
+          "triangle",
+          "circle",
+          "square",
+          "cylinder"
+        ],
+        "te": [
+          "త్రిభుజం",
+          "వృత్తం",
+          "చతురస్రం",
+          "స్థూపం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Given the three sides, area = √(s(s-a)(s-b)(s-c)).",
+        "te": "మూడు భుజాలు ఇచ్చినప్పుడు వైశాల్యం = √(s(s-a)(s-b)(s-c))."
+      },
+      "hint": {
+        "en": "It needs all three sides, not a height.",
+        "te": "ఎత్తు కాదు, మూడు భుజాలు కావాలి."
+      }
+    },
+    {
+      "id": "q_d9_04",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "surds",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "(√5)² = ?",
+        "te": "(√5)² = ?"
+      },
+      "options": {
+        "en": [
+          "5",
+          "25",
+          "10",
+          "√25"
+        ],
+        "te": [
+          "5",
+          "25",
+          "10",
+          "√25"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The square of a square root gives the number back.",
+        "te": "వర్గమూలానికి వర్గం చేస్తే అసలు సంఖ్య వస్తుంది."
+      },
+      "hint": {
+        "en": "√5 × √5 = ?",
+        "te": "√5 × √5 = ?"
+      }
+    },
+    {
+      "id": "q_d9_05",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "polynomials",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "If p(x) = x² - 4, then p(3) = ?",
+        "te": "p(x) = x² - 4 అయితే p(3) = ?"
+      },
+      "options": {
+        "en": [
+          "5",
+          "9",
+          "-1",
+          "13"
+        ],
+        "te": [
+          "5",
+          "9",
+          "-1",
+          "13"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "p(3) = 3² - 4 = 9 - 4 = 5.",
+        "te": "p(3) = 9 - 4 = 5."
+      },
+      "hint": {
+        "en": "Put 3 in place of every x.",
+        "te": "x స్థానంలో 3 పెట్టండి."
+      }
+    },
+    {
+      "id": "q_d9_06",
+      "subject": "maths",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "statistics",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The most frequent value in a data set is called the:",
+        "te": "అత్యధిక సార్లు వచ్చే విలువను ఏమంటారు?"
+      },
+      "options": {
+        "en": [
+          "mode",
+          "mean",
+          "median",
+          "range"
+        ],
+        "te": [
+          "బహుళకం (mode)",
+          "సగటు (mean)",
+          "మధ్యగతం (median)",
+          "వ్యాప్తి (range)"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Mode is the most repeated value; median is the middle value.",
+        "te": "బహుళకం ఎక్కువసార్లు వచ్చేది; మధ్యగతం మధ్య విలువ."
+      },
+      "hint": {
+        "en": "'Most often' — the fashionable value.",
+        "te": "'ఎక్కువసార్లు' — అందుకే బహుళకం."
+      }
+    },
+    {
+      "id": "q_d9_07",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "motion",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A car covers 100 m in 20 s. Its speed is:",
+        "te": "కారు 20 సెకన్లలో 100 మీ ప్రయాణిస్తుంది. దాని వేగం:"
+      },
+      "options": {
+        "en": [
+          "5 m/s",
+          "20 m/s",
+          "2 m/s",
+          "50 m/s"
+        ],
+        "te": [
+          "5 మీ/సె",
+          "20 మీ/సె",
+          "2 మీ/సె",
+          "50 మీ/సె"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Speed = distance / time = 100 / 20 = 5 m/s.",
+        "te": "వేగం = దూరం / కాలం = 100 / 20 = 5 మీ/సె."
+      },
+      "hint": {
+        "en": "Divide distance by time.",
+        "te": "దూరాన్ని కాలంతో భాగించండి."
+      }
+    },
+    {
+      "id": "q_d9_08",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "matter",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which state of matter has a definite shape and volume?",
+        "te": "ఏ స్థితిలో ఆకారం, ఘనపరిమాణం రెండూ స్థిరంగా ఉంటాయి?"
+      },
+      "options": {
+        "en": [
+          "solid",
+          "liquid",
+          "gas",
+          "plasma"
+        ],
+        "te": [
+          "ఘన",
+          "ద్రవ",
+          "వాయు",
+          "ప్లాస్మా"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Solids have fixed shape and volume; liquids keep volume but take the shape of the container.",
+        "te": "ఘనాలకు ఆకారం, ఘనపరిమాణం స్థిరం; ద్రవాలు పాత్ర ఆకారం తీసుకుంటాయి."
+      },
+      "hint": {
+        "en": "Think of a stone versus water.",
+        "te": "రాయి, నీరు గుర్తు చేసుకోండి."
+      }
+    },
+    {
+      "id": "q_d9_09",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "newton",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "An object keeps moving at constant velocity unless a force acts on it. This is:",
+        "te": "బలం పనిచేయకపోతే వస్తువు స్థిర వేగంతో కదులుతూనే ఉంటుంది. ఇది:"
+      },
+      "options": {
+        "en": [
+          "Newton's first law",
+          "Newton's second law",
+          "Newton's third law",
+          "the law of gravitation"
+        ],
+        "te": [
+          "న్యూటన్ మొదటి నియమం",
+          "న్యూటన్ రెండో నియమం",
+          "న్యూటన్ మూడో నియమం",
+          "గురుత్వాకర్షణ నియమం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The first law is the law of inertia; the second is F = ma.",
+        "te": "మొదటి నియమం జడత్వ నియమం; రెండోది F = ma."
+      },
+      "hint": {
+        "en": "It is about doing nothing — inertia.",
+        "te": "ఏమీ జరగని స్థితి — జడత్వం."
+      }
+    },
+    {
+      "id": "q_d9_10",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "work",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Work done = force × ?",
+        "te": "చేసిన పని = బలం × ?"
+      },
+      "options": {
+        "en": [
+          "displacement",
+          "time",
+          "velocity",
+          "mass"
+        ],
+        "te": [
+          "స్థానభ్రంశం",
+          "కాలం",
+          "వేగం",
+          "ద్రవ్యరాశి"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Work is force times displacement in the direction of the force.",
+        "te": "పని = బలం × బల దిశలో స్థానభ్రంశం."
+      },
+      "hint": {
+        "en": "It is a distance, not a time.",
+        "te": "ఇది దూరం, కాలం కాదు."
+      }
+    },
+    {
+      "id": "q_d9_11",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "formula",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The chemical formula of water is:",
+        "te": "నీటి రసాయన సూత్రం:"
+      },
+      "options": {
+        "en": [
+          "H₂O",
+          "CO₂",
+          "O₂",
+          "NaCl"
+        ],
+        "te": [
+          "H₂O",
+          "CO₂",
+          "O₂",
+          "NaCl"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Water has two hydrogen atoms and one oxygen atom.",
+        "te": "నీటిలో రెండు హైడ్రోజన్, ఒక ఆక్సిజన్ పరమాణువు."
+      },
+      "hint": {
+        "en": "H two, O one.",
+        "te": "H రెండు, O ఒకటి."
+      }
+    },
+    {
+      "id": "q_d9_12",
+      "subject": "science",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "atoms",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which particle carries a negative charge?",
+        "te": "ఏ కణం ఋణ ఆవేశాన్ని కలిగి ఉంటుంది?"
+      },
+      "options": {
+        "en": [
+          "electron",
+          "proton",
+          "neutron",
+          "nucleus"
+        ],
+        "te": [
+          "ఎలక్ట్రాన్",
+          "ప్రోటాన్",
+          "న్యూట్రాన్",
+          "కేంద్రకం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Electrons are negative, protons positive, neutrons neutral.",
+        "te": "ఎలక్ట్రాన్లు ఋణ, ప్రోటాన్లు ధన, న్యూట్రాన్లు తటస్థ."
+      },
+      "hint": {
+        "en": "They orbit the nucleus.",
+        "te": "అవి కేంద్రకం చుట్టూ తిరుగుతాయి."
+      }
+    },
+    {
+      "id": "q_d9_13",
+      "subject": "social",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "french revolution",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The French Revolution began in:",
+        "te": "ఫ్రెంచ్ విప్లవం మొదలైన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "1789",
+          "1857",
+          "1776",
+          "1914"
+        ],
+        "te": [
+          "1789",
+          "1857",
+          "1776",
+          "1914"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "It began in 1789 with the storming of the Bastille.",
+        "te": "1789లో బాస్టిల్ కోటపై దాడితో మొదలైంది."
+      },
+      "hint": {
+        "en": "Before the 19th century.",
+        "te": "19వ శతాబ్దానికి ముందు."
+      }
+    },
+    {
+      "id": "q_d9_14",
+      "subject": "social",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "democracy",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "In a democracy, the final authority rests with:",
+        "te": "ప్రజాస్వామ్యంలో అంతిమ అధికారం ఎవరికి ఉంటుంది?"
+      },
+      "options": {
+        "en": [
+          "the people",
+          "the army",
+          "the courts alone",
+          "one family"
+        ],
+        "te": [
+          "ప్రజలకు",
+          "సైన్యానికి",
+          "కోర్టులకు మాత్రమే",
+          "ఒక కుటుంబానికి"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Popular sovereignty: power comes from the people through elections.",
+        "te": "ప్రజాధికారం: ఎన్నికల ద్వారా ప్రజల నుంచి అధికారం."
+      },
+      "hint": {
+        "en": "'We the people' is the first phrase of the Constitution.",
+        "te": "రాజ్యాంగం 'మేము ప్రజలము' తో మొదలవుతుంది."
+      }
+    },
+    {
+      "id": "q_d9_15",
+      "subject": "social",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "rbi",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which institution issues currency notes in India?",
+        "te": "భారతదేశంలో కరెన్సీ నోట్లను ఎవరు జారీ చేస్తారు?"
+      },
+      "options": {
+        "en": [
+          "Reserve Bank of India",
+          "State Bank of India",
+          "Ministry of Finance",
+          "NITI Aayog"
+        ],
+        "te": [
+          "రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా",
+          "స్టేట్ బ్యాంక్ ఆఫ్ ఇండియా",
+          "ఆర్థిక మంత్రిత్వ శాఖ",
+          "నీతి ఆయోగ్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The RBI is the central bank and sole issuer of notes (coins are minted by the government).",
+        "te": "RBI కేంద్ర బ్యాంకు, నోట్లను ఒక్కటే జారీ చేస్తుంది (నాణేలు ప్రభుత్వం తయారు చేస్తుంది)."
+      },
+      "hint": {
+        "en": "It is the country's central bank.",
+        "te": "దేశ కేంద్ర బ్యాంకు."
+      }
+    },
+    {
+      "id": "q_d9_16",
+      "subject": "social",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "latitude",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The 0° latitude line is called the:",
+        "te": "0° అక్షాంశ రేఖను ఏమంటారు?"
+      },
+      "options": {
+        "en": [
+          "equator",
+          "tropic of cancer",
+          "prime meridian",
+          "pole"
+        ],
+        "te": [
+          "భూమధ్యరేఖ",
+          "కర్కట రేఖ",
+          "ప్రధాన రేఖాంశం",
+          "ధ్రువం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Latitude 0° is the equator; longitude 0° is the prime meridian.",
+        "te": "అక్షాంశం 0° భూమధ్యరేఖ; రేఖాంశం 0° ప్రధాన రేఖాంశం."
+      },
+      "hint": {
+        "en": "It divides Earth into north and south.",
+        "te": "భూమిని ఉత్తర, దక్షిణాలుగా విభజిస్తుంది."
+      }
+    },
+    {
+      "id": "q_d9_17",
+      "subject": "english",
+      "classLevel": 9,
+      "difficulty": 1,
+      "topic": "modals",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "You ___ wear a helmet while riding. (obligation)",
+        "te": "దయచేసి సరైన పదం: You ___ wear a helmet while riding."
+      },
+      "options": {
+        "en": [
+          "must",
+          "may",
+          "can",
+          "might"
+        ],
+        "te": [
+          "must",
+          "may",
+          "can",
+          "might"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Must' expresses strong obligation; 'may' and 'might' express possibility.",
+        "te": "'Must' బలమైన బాధ్యతను సూచిస్తుంది."
+      },
+      "hint": {
+        "en": "It is a rule, not a choice.",
+        "te": "ఇది నియమం, ఎంపిక కాదు."
+      }
+    },
+    {
+      "id": "q_d9_18",
+      "subject": "english",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "clauses",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Identify the subordinate clause: 'I know that he is honest.'",
+        "te": "ఉపవాక్యాన్ని గుర్తించండి: 'I know that he is honest.'"
+      },
+      "options": {
+        "en": [
+          "that he is honest",
+          "I know",
+          "he is",
+          "I know that"
+        ],
+        "te": [
+          "that he is honest",
+          "I know",
+          "he is",
+          "I know that"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "A subordinate clause cannot stand alone; 'that he is honest' depends on 'I know'.",
+        "te": "ఉపవాక్యం ఒంటరిగా నిలబడదు; 'that he is honest' అనేది 'I know' పై ఆధారపడుతుంది."
+      },
+      "hint": {
+        "en": "It begins with 'that'.",
+        "te": "అది 'that' తో మొదలవుతుంది."
+      }
+    },
+    {
+      "id": "q_d9_19",
+      "subject": "english",
+      "classLevel": 9,
+      "difficulty": 2,
+      "topic": "voice",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "'The letter was written by Ram.' This sentence is in:",
+        "te": "'The letter was written by Ram.' ఈ వాక్యం ఏ రూపంలో ఉంది?"
+      },
+      "options": {
+        "en": [
+          "passive voice",
+          "active voice",
+          "imperative",
+          "interrogative"
+        ],
+        "te": [
+          "కర్మణి వాక్యం",
+          "కర్తరి వాక్యం",
+          "ఆదేశ వాక్యం",
+          "ప్రశ్న వాక్యం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The subject (the letter) receives the action, so it is passive.",
+        "te": "కర్త (letter) పనిని స్వీకరిస్తోంది, కాబట్టి కర్మణి."
+      },
+      "hint": {
+        "en": "Look for 'by' before the doer.",
+        "te": "కర్తకు ముందు 'by' ఉందా చూడండి."
+      }
+    },
+    {
+      "id": "q_d9_20",
+      "subject": "english",
+      "classLevel": 9,
+      "difficulty": 3,
+      "topic": "idioms",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "'To let the cat out of the bag' means:",
+        "te": "'Let the cat out of the bag' అంటే:"
+      },
+      "options": {
+        "en": [
+          "to reveal a secret",
+          "to free an animal",
+          "to tell a lie",
+          "to be angry"
+        ],
+        "te": [
+          "రహస్యాన్ని బయటపెట్టడం",
+          "జంతువును విడిచిపెట్టడం",
+          "అబద్ధం చెప్పడం",
+          "కోపపడటం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "It means revealing something that was meant to be kept secret.",
+        "te": "దాచాల్సిన విషయాన్ని బయటపెట్టడం అని అర్థం."
+      },
+      "hint": {
+        "en": "It is an idiom, not about a real cat.",
+        "te": "ఇది నిజమైన పిల్లి గురించి కాదు."
+      }
+    },
+    {
+      "id": "q_d10_01",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "trigonometry",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "sin 30° = ?",
+        "te": "sin 30° = ?"
+      },
+      "options": {
+        "en": [
+          "1/2",
+          "1",
+          "√3/2",
+          "0"
+        ],
+        "te": [
+          "1/2",
+          "1",
+          "√3/2",
+          "0"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "0° : 0, 30° : 1/2, 45° : 1/√2, 60° : √3/2, 90° : 1.",
+        "te": "0° : 0, 30° : 1/2, 45° : 1/√2, 60° : √3/2, 90° : 1."
+      },
+      "hint": {
+        "en": "It is smaller than sin 45°.",
+        "te": "ఇది sin 45° కంటే చిన్నది."
+      }
+    },
+    {
+      "id": "q_d10_02",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "quadratic",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The roots of x² - 5x + 6 = 0 are:",
+        "te": "x² - 5x + 6 = 0 మూలాలు:"
+      },
+      "options": {
+        "en": [
+          "2 and 3",
+          "-2 and -3",
+          "1 and 6",
+          "-1 and -6"
+        ],
+        "te": [
+          "2 మరియు 3",
+          "-2 మరియు -3",
+          "1 మరియు 6",
+          "-1 మరియు -6"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Find two numbers that multiply to 6 and add to 5: 2 and 3.",
+        "te": "గుణించి 6, కలిపి 5 వచ్చే రెండు సంఖ్యలు: 2, 3."
+      },
+      "hint": {
+        "en": "Factorise: (x - 2)(x - 3).",
+        "te": "(x - 2)(x - 3) గా విడగొట్టండి."
+      }
+    },
+    {
+      "id": "q_d10_03",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "discriminant",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "If the discriminant b² - 4ac is zero, the quadratic has:",
+        "te": "b² - 4ac = 0 అయితే వర్గ సమీకరణానికి:"
+      },
+      "options": {
+        "en": [
+          "two equal real roots",
+          "no real roots",
+          "two distinct real roots",
+          "infinitely many roots"
+        ],
+        "te": [
+          "రెండు సమాన వాస్తవ మూలాలు",
+          "వాస్తవ మూలాలు లేవు",
+          "రెండు భిన్న వాస్తవ మూలాలు",
+          "అనంత మూలాలు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "A zero discriminant gives one repeated real root.",
+        "te": "సున్నా విచక్షణి ఒకే పునరావృత మూలాన్ని ఇస్తుంది."
+      },
+      "hint": {
+        "en": "Equal roots means it just touches the x-axis.",
+        "te": "సమాన మూలాలు అంటే x-అక్షాన్ని తాకడం."
+      }
+    },
+    {
+      "id": "q_d10_04",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "circles",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The area of a circle of radius 7 cm is (take π = 22/7):",
+        "te": "వ్యాసార్థం 7 సెం.మీ వృత్త వైశాల్యం (π = 22/7):"
+      },
+      "options": {
+        "en": [
+          "154 cm²",
+          "44 cm²",
+          "49 cm²",
+          "22 cm²"
+        ],
+        "te": [
+          "154 చ.సెం.మీ",
+          "44 చ.సెం.మీ",
+          "49 చ.సెం.మీ",
+          "22 చ.సెం.మీ"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Area = πr² = 22/7 × 49 = 154 cm².",
+        "te": "వైశాల్యం = πr² = 22/7 × 49 = 154."
+      },
+      "hint": {
+        "en": "r² first, then multiply by 22/7.",
+        "te": "ముందు r², తర్వాత 22/7 తో గుణించండి."
+      }
+    },
+    {
+      "id": "q_d10_05",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "probability",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A die is rolled once. P(getting an even number) = ?",
+        "te": "పాచిక ఒకసారి విసిరితే సరి సంఖ్య వచ్చే సంభావ్యత:"
+      },
+      "options": {
+        "en": [
+          "1/2",
+          "1/3",
+          "1/6",
+          "2/3"
+        ],
+        "te": [
+          "1/2",
+          "1/3",
+          "1/6",
+          "2/3"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Even numbers 2, 4, 6 → 3 outcomes out of 6, so 3/6 = 1/2.",
+        "te": "సరి సంఖ్యలు 2, 4, 6 — 6లో 3, కాబట్టి 1/2."
+      },
+      "hint": {
+        "en": "Count the favourable outcomes first.",
+        "te": "అనుకూల ఫలితాలను లెక్కించండి."
+      }
+    },
+    {
+      "id": "q_d10_06",
+      "subject": "maths",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "similar triangles",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Two triangles are similar. Their corresponding sides are:",
+        "te": "రెండు త్రిభుజాలు సరూపాలు. వాటి అనురూప భుజాలు:"
+      },
+      "options": {
+        "en": [
+          "in the same proportion",
+          "always equal",
+          "always double",
+          "unrelated"
+        ],
+        "te": [
+          "ఒకే నిష్పత్తిలో",
+          "ఎప్పుడూ సమానం",
+          "ఎప్పుడూ రెట్టింపు",
+          "సంబంధం లేదు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Similar means same shape: angles equal and sides in proportion.",
+        "te": "సరూపం అంటే ఒకే ఆకారం: కోణాలు సమానం, భుజాలు నిష్పత్తిలో."
+      },
+      "hint": {
+        "en": "Same shape, not necessarily same size.",
+        "te": "ఆకారం ఒకటే, పరిమాణం అవసరం లేదు."
+      }
+    },
+    {
+      "id": "q_d10_07",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "ohm",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Ohm's law states that V = ?",
+        "te": "ఓమ్ నియమం ప్రకారం V = ?"
+      },
+      "options": {
+        "en": [
+          "IR",
+          "I/R",
+          "R/I",
+          "I²R"
+        ],
+        "te": [
+          "IR",
+          "I/R",
+          "R/I",
+          "I²R"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Voltage = current × resistance at constant temperature.",
+        "te": "స్థిర ఉష్ణోగ్రత వద్ద వోల్టేజ్ = కరెంట్ × నిరోధం."
+      },
+      "hint": {
+        "en": "V is voltage, I is current, R is resistance.",
+        "te": "V వోల్టేజ్, I కరెంట్, R నిరోధం."
+      }
+    },
+    {
+      "id": "q_d10_08",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "ph",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "A solution with pH less than 7 is:",
+        "te": "pH 7 కంటే తక్కువ ఉన్న ద్రావణం:"
+      },
+      "options": {
+        "en": [
+          "acidic",
+          "basic",
+          "neutral",
+          "salty"
+        ],
+        "te": [
+          "ఆమ్లం",
+          "క్షారం",
+          "తటస్థం",
+          "ఉప్పు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "pH below 7 is acidic, 7 is neutral, above 7 is basic.",
+        "te": "pH 7 కంటే తక్కువ ఆమ్లం, 7 తటస్థం, ఎక్కువ క్షారం."
+      },
+      "hint": {
+        "en": "Lemon juice is the everyday example.",
+        "te": "నిమ్మరసం ఉదాహరణ."
+      }
+    },
+    {
+      "id": "q_d10_09",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "electric power",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Electric power is measured in:",
+        "te": "విద్యుత్ శక్తి (power) ను ఏ ప్రమాణంలో కొలుస్తారు?"
+      },
+      "options": {
+        "en": [
+          "watt",
+          "joule",
+          "ampere",
+          "coulomb"
+        ],
+        "te": [
+          "వాట్",
+          "జౌల్",
+          "ఆంపియర్",
+          "కూలుంబ్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Power is in watts: P = VI. The joule is energy, not power.",
+        "te": "శక్తి (power) వాట్‌లలో: P = VI. జౌల్ శక్తి."
+      },
+      "hint": {
+        "en": "A bulb is rated in this unit.",
+        "te": "బల్బ్ రేటింగ్ ఈ ప్రమాణంలో ఉంటుంది."
+      }
+    },
+    {
+      "id": "q_d10_10",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "reflection",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The angle of incidence is always equal to the:",
+        "te": "పతన కోణం ఎప్పుడూ దేనికి సమానం?"
+      },
+      "options": {
+        "en": [
+          "angle of reflection",
+          "angle of refraction",
+          "critical angle",
+          "focal length"
+        ],
+        "te": [
+          "పరావర్తన కోణం",
+          "వక్రీభవన కోణం",
+          "క్రాంతిక కోణం",
+          "నాభ్యంతరం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Law of reflection: i = r, measured from the normal.",
+        "te": "పరావర్తన నియమం: i = r, లంబానికి కొలుస్తారు."
+      },
+      "hint": {
+        "en": "It is about a mirror, not a lens.",
+        "te": "ఇది అద్దం గురించి, కటకం కాదు."
+      }
+    },
+    {
+      "id": "q_d10_11",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "photosynthesis equation",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Which gas is used up by plants during photosynthesis?",
+        "te": "కిరణజన్య సంయోగక్రియలో మొక్కలు ఏ వాయువును వాడుకుంటాయి?"
+      },
+      "options": {
+        "en": [
+          "carbon dioxide",
+          "oxygen",
+          "nitrogen",
+          "ozone"
+        ],
+        "te": [
+          "కార్బన్ డై ఆక్సైడ్",
+          "ఆక్సిజన్",
+          "నైట్రోజన్",
+          "ఓజోన్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "6CO₂ + 6H₂O in sunlight gives glucose and oxygen.",
+        "te": "సూర్యకాంతిలో 6CO₂ + 6H₂O → గ్లూకోజ్ + ఆక్సిజన్."
+      },
+      "hint": {
+        "en": "It is the gas we breathe out.",
+        "te": "మనం గాలిలో వదిలే వాయువు."
+      }
+    },
+    {
+      "id": "q_d10_12",
+      "subject": "science",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "heredity",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The unit of heredity that carries traits from parents to children is the:",
+        "te": "తల్లిదండ్రుల నుంచి లక్షణాలను అందించే వంశపారంపర్య ప్రమాణం:"
+      },
+      "options": {
+        "en": [
+          "gene",
+          "cell",
+          "tissue",
+          "enzyme"
+        ],
+        "te": [
+          "జన్యువు (gene)",
+          "కణం",
+          "కణజాలం",
+          "ఎంజైమ్"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Genes are segments of DNA on chromosomes.",
+        "te": "జన్యువులు క్రోమోజోమ్‌లపై ఉన్న DNA భాగాలు."
+      },
+      "hint": {
+        "en": "Mendel studied them in pea plants.",
+        "te": "మెండల్ బటానీ మొక్కల్లో వీటిని అధ్యయనం చేశాడు."
+      }
+    },
+    {
+      "id": "q_d10_13",
+      "subject": "social",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "preamble",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "India is described in the Preamble as a:",
+        "te": "ప్రవేశికలో భారతదేశాన్ని ఇలా వర్ణించారు:"
+      },
+      "options": {
+        "en": [
+          "sovereign socialist secular democratic republic",
+          "monarchy",
+          "federation of states",
+          "colony"
+        ],
+        "te": [
+          "సార్వభౌమ సమాజవాద లౌకిక ప్రజాస్వామ్య గణతంత్రం",
+          "రాచరికం",
+          "రాష్ట్రాల సమాఖ్య",
+          "వలస"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'Socialist' and 'secular' were added by the 42nd Amendment in 1976.",
+        "te": "'సమాజవాద', 'లౌకిక' పదాలు 1976 42వ సవరణతో చేర్చారు."
+      },
+      "hint": {
+        "en": "It starts with 'We, the people of India'.",
+        "te": "'మేము భారత ప్రజలము' తో మొదలవుతుంది."
+      }
+    },
+    {
+      "id": "q_d10_14",
+      "subject": "social",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "telangana",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Telangana became a state in:",
+        "te": "తెలంగాణ రాష్ట్రంగా ఏర్పడిన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "2014",
+          "2004",
+          "2019",
+          "2000"
+        ],
+        "te": [
+          "2014",
+          "2004",
+          "2019",
+          "2000"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Telangana was formed on 2 June 2014 as the 29th state.",
+        "te": "తెలంగాణ 2014 జూన్ 2న 29వ రాష్ట్రంగా ఏర్పడింది."
+      },
+      "hint": {
+        "en": "It is the newest state of the last decade.",
+        "te": "గత దశాబ్దంలో కొత్త రాష్ట్రం."
+      }
+    },
+    {
+      "id": "q_d10_15",
+      "subject": "social",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "federalism",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Subjects shared by the Union and the States are in the:",
+        "te": "కేంద్ర, రాష్ట్రాల ఉమ్మడి అంశాలు ఏ జాబితాలో ఉంటాయి?"
+      },
+      "options": {
+        "en": [
+          "Concurrent List",
+          "Union List",
+          "State List",
+          "Residuary powers"
+        ],
+        "te": [
+          "ఉమ్మడి జాబితా",
+          "కేంద్ర జాబితా",
+          "రాష్ట్ర జాబితా",
+          "అవశిష్ట అధికారాలు"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Education and forests are on the Concurrent List; defence is Union.",
+        "te": "విద్య, అడవులు ఉమ్మడి జాబితాలో; రక్షణ కేంద్ర జాబితాలో."
+      },
+      "hint": {
+        "en": "'Concurrent' means together.",
+        "te": "'ఉమ్మడి' అంటే కలిసి."
+      }
+    },
+    {
+      "id": "q_d10_16",
+      "subject": "social",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "globalisation",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Globalisation mainly increases:",
+        "te": "ప్రపంచీకరణ ప్రధానంగా దేనిని పెంచుతుంది?"
+      },
+      "options": {
+        "en": [
+          "movement of goods, services and capital across borders",
+          "the number of states",
+          "the size of the army",
+          "rainfall"
+        ],
+        "te": [
+          "సరిహద్దుల అంతటా వస్తువులు, సేవలు, మూలధన కదలిక",
+          "రాష్ట్రాల సంఖ్య",
+          "సైన్యం పరిమాణం",
+          "వర్షపాతం"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "It is about integration of economies through trade and investment.",
+        "te": "ఇది వాణిజ్యం, పెట్టుబడుల ద్వారా ఆర్థిక వ్యవస్థల కలయిక."
+      },
+      "hint": {
+        "en": "Think of foreign companies and imported goods.",
+        "te": "విదేశీ కంపెనీలు, దిగుమతి వస్తువులు గుర్తు చేసుకోండి."
+      }
+    },
+    {
+      "id": "q_d10_17",
+      "subject": "english",
+      "classLevel": 10,
+      "difficulty": 1,
+      "topic": "conditionals",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "If it rains, we ___ stay at home.",
+        "te": "వర్షం పడితే, మేము ఇంట్లో ___ ఉంటాము."
+      },
+      "options": {
+        "en": [
+          "will",
+          "would",
+          "were",
+          "had"
+        ],
+        "te": [
+          "will",
+          "would",
+          "were",
+          "had"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "First conditional: if + present simple, will + verb.",
+        "te": "మొదటి షరతు: if + present, will + verb."
+      },
+      "hint": {
+        "en": "It is a real possibility, not a wish.",
+        "te": "ఇది నిజమైన అవకాశం."
+      }
+    },
+    {
+      "id": "q_d10_18",
+      "subject": "english",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "active voice",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "Change to active: 'The song was sung by her.'",
+        "te": "కర్తరిగా మార్చండి: 'The song was sung by her.'"
+      },
+      "options": {
+        "en": [
+          "She sang the song.",
+          "She sings the song.",
+          "She has sung the song.",
+          "The song sang her."
+        ],
+        "te": [
+          "She sang the song.",
+          "She sings the song.",
+          "She has sung the song.",
+          "The song sang her."
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The doer becomes the subject and the tense stays past simple.",
+        "te": "కర్త సబ్జెక్ట్ అవుతుంది; కాలం భూతకాలమే ఉంటుంది."
+      },
+      "hint": {
+        "en": "'her' becomes 'she'.",
+        "te": "'her' → 'she'."
+      }
+    },
+    {
+      "id": "q_d10_19",
+      "subject": "english",
+      "classLevel": 10,
+      "difficulty": 2,
+      "topic": "prefix",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "The prefix in 'impossible' means:",
+        "te": "'impossible' లో ఉపసర్గ అర్థం:"
+      },
+      "options": {
+        "en": [
+          "not",
+          "again",
+          "before",
+          "under"
+        ],
+        "te": [
+          "కాదు",
+          "మళ్లీ",
+          "ముందు",
+          "కింద"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "im- is a negating prefix, as in impossible = not possible.",
+        "te": "im- నిషేధార్థక ఉపసర్గ: impossible = సాధ్యం కానిది."
+      },
+      "hint": {
+        "en": "Compare 'possible' and 'impossible'.",
+        "te": "'possible' మరియు 'impossible' పోల్చండి."
+      }
+    },
+    {
+      "id": "q_d10_20",
+      "subject": "english",
+      "classLevel": 10,
+      "difficulty": 3,
+      "topic": "figures of speech",
+      "reviewStatus": "draft",
+      "q": {
+        "en": "'The wind whispered through the trees' is an example of:",
+        "te": "'The wind whispered through the trees' ఏ అలంకారం?"
+      },
+      "options": {
+        "en": [
+          "personification",
+          "simile",
+          "hyperbole",
+          "alliteration"
+        ],
+        "te": [
+          "వ్యక్తీకరణ (personification)",
+          "ఉపమాలంకారం",
+          "అతిశయోక్తి",
+          "వర్ణావృత్తి"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Giving a non-human thing a human action is personification.",
+        "te": "మనిషి కాని వస్తువుకు మనిషి చర్యను ఆపాదించడం personification."
+      },
+      "hint": {
+        "en": "A simile would use 'like' or 'as'.",
+        "te": "ఉపమాలంకారంలో 'like'/'as' ఉంటుంది."
+      }
     }
   ]
 }

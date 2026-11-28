@@ -20,6 +20,7 @@ String _json(List<Question> questions, {String? duplicateId}) {
       'correct': q.correctIndex,
       'explain': <String, String>{'en': q.explanationEn, 'te': q.explanationTe},
       'hint': <String, String>{'en': q.hintEn, 'te': q.hintTe},
+      if (q.isDraft) 'reviewStatus': 'draft',
     };
   }).toList();
 
@@ -157,6 +158,44 @@ void main() {
         isTrue,
         reason: 'a new day must not repeat yesterday exactly',
       );
+    });
+  });
+
+  group('reviewStatus (Phase 11 content gate)', () {
+    test('a draft is dropped when drafts are excluded', () {
+      final List<Question> bank = fakeBank()..[0] = fakeQuestion(id: 'q_draft', isDraft: true);
+      final QuizBank served = QuizBank.fromJsonString(_json(bank), includeDrafts: false);
+
+      expect(served.questions, hasLength(44));
+      expect(served.questions.any((Question q) => q.id == 'q_draft'), isFalse);
+    });
+
+    test('the same bank keeps the draft when drafts are included (tooling/tests)', () {
+      final List<Question> bank = fakeBank()..[0] = fakeQuestion(id: 'q_draft', isDraft: true);
+      final QuizBank all = QuizBank.fromJsonString(_json(bank), includeDrafts: true);
+
+      expect(all.questions, hasLength(45));
+      expect(all.questions.firstWhere((Question q) => q.id == 'q_draft').isDraft, isTrue);
+    });
+
+    test('a missing reviewStatus means reviewed, not draft', () {
+      final QuizBank bank = QuizBank.fromJsonString(_json(fakeBank()), includeDrafts: false);
+
+      expect(bank.questions, hasLength(45));
+      expect(bank.questions.every((Question q) => q.isDraft), isFalse);
+    });
+
+    test('a bank of nothing but drafts fails instead of serving an empty quiz', () {
+      final List<Question> drafts = <Question>[
+        for (int i = 0; i < 15; i++) fakeQuestion(id: 'd_$i', isDraft: true),
+      ];
+
+      expect(
+        () => QuizBank.fromJsonString(_json(drafts), includeDrafts: false),
+        throwsA(isA<FormatException>()),
+      );
+      expect(QuizBank.fromJsonString(_json(drafts), includeDrafts: true).questions,
+          hasLength(15));
     });
   });
 }

@@ -180,7 +180,8 @@ data migration**.
 | **Safe refresh** | `ContentLoader` parses the **bundled** copy first, then a remote copy (3 s timeout) and keeps it only if it parses — a half-uploaded CDN file cannot empty a child's deck |
 | **Source** | `dart:io` `HttpClient`, no new package, no plugin; `AppConfig.contentBaseUrl = ''` means offline-only today |
 | **Wiring** | one `contentSourceProvider` feeds the quiz bank, the flashcards and the daily habits |
-| **Honest scope** | the *machine* is done; authoring 500 questions + Telugu review is editorial work, not a code phase |
+| **Review gate** | `reviewStatus: draft` — a question no teacher has checked is parsed, validated and then **dropped** (`AppConfig.showDraftQuestions = false`); the content tool enforces its minimums on reviewed questions only |
+| **Honest scope** | 45 reviewed + 100 drafts today. Authoring the rest and getting Telugu review is editorial work, not a code phase |
 
 ---
 
@@ -274,7 +275,7 @@ lib/
 │   └── settings/              # locale provider
 └── l10n/                      # app_en.arb, app_te.arb
 assets/content/daily_tasks.json # 10 habits, Telugu + English (CDN in Phase 8)
-assets/content/questions.json  # 45 questions, Telugu + English (CDN in Phase 8)
+assets/content/questions.json  # 45 reviewed + 100 draft questions, Telugu + English
 assets/content/flashcards.json # 24 study cards, Telugu + English
 assets/content/manifest.json   # version + sha256 per file (tool/build_content.py)
 test/                          # 29 test files, 243 cases
