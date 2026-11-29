@@ -182,8 +182,10 @@ describe('learners/{uid}/topicStats/{topicId}', function () {
         updatedAt: new Date(),
       });
     });
+    // Exactly one more attempt and one more correct: the only shape a single
+    // answer can produce.
     await assertSucceeds(
-      updateDoc(path(as(UID)), { attempts: 12, correct: 8, updatedAt: new Date() }),
+      updateDoc(path(as(UID)), { attempts: 11, correct: 7, updatedAt: new Date() }),
     );
   });
 
@@ -196,11 +198,13 @@ describe('learners/{uid}/topicStats/{topicId}', function () {
         updatedAt: new Date(),
       });
     });
+    // attempts must move by EXACTLY one: 10 -> 2 and 10 -> 11 are both refused
+    // (the second because correct went DOWN, the first because attempts jumped).
     await assertFails(
       updateDoc(path(as(UID)), { attempts: 2, correct: 6, updatedAt: new Date() }),
     );
     await assertFails(
-      updateDoc(path(as(UID)), { attempts: 10, correct: 1, updatedAt: new Date() }),
+      updateDoc(path(as(UID)), { attempts: 11, correct: 1, updatedAt: new Date() }),
     );
   });
 
@@ -228,6 +232,8 @@ describe('learners/{uid}/topicStats/{topicId}', function () {
         updatedAt: new Date(),
       });
     });
+    // Deleting `correct` would leave the counter without its numerator; the rules
+    // require it as an int on every write.
     await assertFails(updateDoc(path(as(UID)), { correct: deleteField() }));
   });
 });

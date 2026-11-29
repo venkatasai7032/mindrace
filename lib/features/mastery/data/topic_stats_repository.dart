@@ -45,7 +45,11 @@ class TopicStatsRepository {
       await _ref(uid, topicId).set(
         <String, dynamic>{
           'attempts': FieldValue.increment(1),
-          if (correct) 'correct': FieldValue.increment(1),
+          // ALWAYS written, incrementing by 0 for a wrong answer. Two reasons:
+          // the rules demand `correct` on every write (an absent field would be
+          // evaluated as the sentinel, not as 0), and a field that exists from the
+          // first answer keeps reads uniform.
+          'correct': FieldValue.increment(correct ? 1 : 0),
           'updatedAt': FieldValue.serverTimestamp(),
         },
         SetOptions(merge: true),

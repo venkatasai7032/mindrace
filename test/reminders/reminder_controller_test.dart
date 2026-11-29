@@ -124,7 +124,9 @@ void main() {
       expect(scheduler.pending, isEmpty);
       expect(controller.state.enabled, isFalse);
       expect(p.remindersEnabled, isFalse);
-      expect(p.reminderScheduledKey, '');
+      // null, not '': the getter documents null as "never scheduled" and an empty
+      // string would be a second, contradictory representation of the same fact.
+      expect(p.reminderScheduledKey, isNull);
     });
   });
 }

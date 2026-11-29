@@ -82,9 +82,11 @@ void main() {
 
   group('end to end into the readiness formula', () {
     test('two stored documents produce the hand-calculated percentage', () {
-      // a: w=30, 10/10 -> 1.0  => 30
-      // b: w=70, 5/10  -> 0.5  => 35
-      // 65 / 100 = 0.65 -> 65%
+      // Readiness only counts a topic with >= minAttemptsForReadiness (5) answers,
+      // so both topics must be measured or the number would silently ignore one.
+      //   a: w=30, 10 attempts, 10 correct -> accuracy 1.0 -> 30
+      //   b: w=70, 10 attempts,  5 correct -> accuracy 0.5 -> 35
+      //   (30 + 35) / (30 + 70) = 0.65 -> 65%
       final List<TopicAttempts> stats = <TopicAttempts>[
         TopicStatsRepository.join(
           const GoalTopic(
@@ -103,7 +105,38 @@ void main() {
       final Readiness readiness = Readiness.compute(stats);
       expect(readiness.percent, 65);
       expect(readiness.coveragePercent, 100);
+      expect(readiness.measuredTopics, 2);
+      expect(readiness.answeredQuestions, 20);
       expect(readiness.isMeasured, isTrue);
+    });
+
+    test('a topic below the attempt floor is excluded, not counted as zero', () {
+      // THIS is the behaviour the widget shows as coverage: 4 attempts on a
+      // weight-70 topic must not drag readiness to 30/100. Coverage says so.
+      //   a: w=30, 10 attempts, 10 correct -> measured
+      //   c: w=70,  4 attempts,  4 correct -> NOT measured (floor is 5)
+      //   percent = 30/30 = 1.0 -> 100; coverage = 30/100 -> 30%
+      final List<TopicAttempts> stats = <TopicAttempts>[
+        TopicStatsRepository.join(
+          const GoalTopic(
+            id: 'a', subject: 's', nameEn: 'A', nameTe: 'అ', weightPct: 30.0, indicative: true,
+          ),
+          <String, dynamic>{'attempts': 10, 'correct': 10},
+        ),
+        TopicStatsRepository.join(
+          const GoalTopic(
+            id: 'c', subject: 's', nameEn: 'C', nameTe: 'క', weightPct: 70.0, indicative: true,
+          ),
+          <String, dynamic>{'attempts': 4, 'correct': 4},
+        ),
+      ];
+
+      final Readiness readiness = Readiness.compute(stats);
+      expect(readiness.percent, 100);
+      expect(readiness.coveragePercent, 30);
+      expect(readiness.measuredTopics, 1);
+      expect(readiness.totalTopics, 2);
+      expect(readiness.answeredQuestions, 14);
     });
   });
 }

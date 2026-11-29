@@ -103,9 +103,12 @@ class ReminderPlan {
   /// `yyyyMMdd` of the IST wall date for an instant. Mirrors `LapDay.keyOfDate`
   /// without importing it, so this file stays dependency-free.
   static String istDayKey(DateTime instantUtc) {
-    final DateTime ist = instantUtc.toUtc().add(ist);
-    final String m = ist.month < 10 ? '0${ist.month}' : '${ist.month}';
-    final String d = ist.day < 10 ? '0${ist.day}' : '${ist.day}';
-    return '${ist.year}$m$d';
+    // NOT named `ist`: that is the static Duration above, and local shadowing would
+    // make the right-hand `ist` refer to the local being declared (a compile error,
+    // caught in the compile-review pass).
+    final DateTime wall = instantUtc.toUtc().add(ist);
+    final String m = wall.month < 10 ? '0${wall.month}' : '${wall.month}';
+    final String d = wall.day < 10 ? '0${wall.day}' : '${wall.day}';
+    return '${wall.year}$m$d';
   }
 }

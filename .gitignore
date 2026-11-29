@@ -35,3 +35,7 @@ hosting/content/
 
 # rules-test harness
 node_modules/
+
+# Python bytecode (tool/ scripts are run directly, never imported)
+__pycache__/
+*.pyc

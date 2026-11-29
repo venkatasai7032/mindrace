@@ -12,7 +12,6 @@ import '../../../core/utils/field_error.dart';
 import '../../../core/utils/field_error_text.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
-import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/error_banner.dart';
@@ -23,7 +22,6 @@ import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
 import '../../reminders/presentation/reminder_providers.dart';
 import '../../premium/presentation/premium_providers.dart';
-import '../../premium/presentation/premium_screen.dart';
 import 'delete_account.dart';
 
 class SettingsScreen extends ConsumerWidget {

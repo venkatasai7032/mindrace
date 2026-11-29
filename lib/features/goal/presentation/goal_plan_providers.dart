@@ -4,7 +4,6 @@ import '../../../core/config/app_config.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/services/prefs_service.dart';
 import '../../lap/domain/lap_day.dart';
-import '../../lap/presentation/lap_providers.dart';
 import '../domain/goal_pack.dart';
 import '../domain/goal_plan.dart';
 import '../domain/placement.dart';

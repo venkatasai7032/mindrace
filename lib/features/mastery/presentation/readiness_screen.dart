@@ -7,7 +7,6 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/async_state.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../goal/presentation/goal_plan_providers.dart';
 import '../domain/mastery.dart';
 import 'mastery_providers.dart';
 

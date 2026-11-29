@@ -107,6 +107,10 @@ class PrefsService {
   Future<void> setReminderScheduledKey(String value) =>
       _prefs.setString(_kReminderKey, value);
 
+  /// Removes the key rather than storing `''`, so "never scheduled" has exactly one
+  /// representation (null) and `reminderScheduledKey` stays honest.
+  Future<void> clearReminderScheduledKey() => _prefs.remove(_kReminderKey);
+
   String? get adultDeclaration => _prefs.getString(_kAdultDeclaration);
 
   Future<void> setAdultDeclaration(String version) =>

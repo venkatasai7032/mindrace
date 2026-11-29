@@ -7,7 +7,6 @@ import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/async_state.dart';
-import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/goal_content.dart';

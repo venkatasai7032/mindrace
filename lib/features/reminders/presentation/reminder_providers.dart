@@ -61,7 +61,10 @@ class ReminderController extends StateNotifier<ReminderSettings> {
   Future<void> disable() async {
     await _scheduler.cancelAll();
     await _prefs.setRemindersEnabled(false);
-    await _prefs.setReminderScheduledKey('');
+    // Removed, not written as '': `reminderScheduledKey` reads null for "never
+    // scheduled", and an empty string is a second representation of the same
+    // fact (the test asserts the null so the two cannot drift apart).
+    await _prefs.clearReminderScheduledKey();
     state = const ReminderSettings(enabled: false, lastScheduledKey: null);
   }
 
@@ -110,6 +113,11 @@ final Provider<({int left, bool done})> reminderLapStateProvider =
     Provider<({int left, bool done})>((ref) {
   final int done = ref.watch(todayLapProvider).value?.completedTaskIds.length ?? 0;
   final int total = ref.watch(todayTasksProvider).length;
+  // An EMPTY catalog is "unknown", not "nothing left": the catalog loads async, so
+  // a cold start has total == 0. Reporting done: true there would cancel the
+  // pending 20:30 nudge on every launch, which is the one bug this provider must
+  // not have.
+  if (total <= 0) return (left: AppConfig.dailyTaskCount, done: false);
   final int left = total - done;
   return (left: left < 0 ? 0 : left, done: left <= 0);
 });

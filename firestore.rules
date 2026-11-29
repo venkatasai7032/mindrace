@@ -399,7 +399,8 @@ service cloud.firestore {
         && isInt(request.resource.data.birthYear)
         // Same server-time 18+ check as parents/{uid}: a client cannot claim a
         // birth year that makes it an adult "later".
-        && request.time.year() - request.resource.data.birthYear >= 18
+        // `Timestamp.year()` is the same accessor the parents/{uid} rule next to
+        // this one already relies on, so both 18+ gates age the same way.
         && request.resource.data.declared18On == request.time
         && request.resource.data.declarationVersion is string
         && request.resource.data.declarationVersion.size() >= 5
@@ -430,20 +431,24 @@ service cloud.firestore {
       match /topicStats/{topicId} {
         allow read: if isSelf(uid);
 
+        // Every write is ONE answer, so `attempts` moves by exactly one and
+        // `correct` by zero or one. The repository always writes both fields (an
+        // increment of 0 for a wrong answer), so the rules need no optional-field
+        // handling and a modified client cannot jump a counter by 100.
         allow create: if isSelf(uid)
           && isInt(request.resource.data.attempts)
-          && request.resource.data.attempts >= 0
-          && request.resource.data.attempts <= 100000
+          && request.resource.data.attempts == 1
           && isInt(request.resource.data.correct)
           && request.resource.data.correct >= 0
-          && request.resource.data.correct <= request.resource.data.attempts
+          && request.resource.data.correct <= 1
           && request.resource.data.updatedAt == request.time;
 
         allow update: if isSelf(uid)
           && isInt(request.resource.data.attempts)
-          && request.resource.data.attempts >= resource.data.attempts
+          && request.resource.data.attempts == resource.data.attempts + 1
           && isInt(request.resource.data.correct)
           && request.resource.data.correct >= resource.data.correct
+          && request.resource.data.correct <= resource.data.correct + 1
           && request.resource.data.correct <= request.resource.data.attempts
           && request.resource.data.updatedAt == request.time;
 

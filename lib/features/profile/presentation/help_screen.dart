@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
@@ -15,13 +14,13 @@ import '../../../l10n/generated/app_localizations.dart';
 /// No new claims live here — every line restates something the app already does,
 /// and the honest limits (no AI grading, no guaranteed result) are stated where a
 /// parent will actually read them.
-class HelpScreen extends ConsumerWidget {
+class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
   static const String routeName = '/me/help';
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
 
