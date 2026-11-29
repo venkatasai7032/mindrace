@@ -712,5 +712,102 @@
         "type": "int"
       }
     }
+  },
+  "goalPickerTitle": "Choose your goal",
+  "goalPickerSubtitle": "Only goals with finished content can be picked.",
+  "goalComingSoon": "Coming soon",
+  "goalRegisterInterest": "Register my interest",
+  "goalInterestSaved": "Saved. This pack will appear in the app when it is ready.",
+  "goalInterestCount": "{count} students asked for this",
+  "goalNoneAvailable": "No goal packs in this build.",
+  "goalLoadFailed": "Could not load goals. Check your connection and try again.",
+  "goalSelect": "Choose this goal",
+  "goalMinDays": "At least {days} days",
+  "goalIndicativeTitle": "Weights are indicative",
+  "goalIndicativeBody": "Syllabus checked: {date}. Topic weights may change when the official notification is published.",
+  "goalSyllabusNotVerified": "Syllabus not verified yet — this pack is still in review.",
+  "goalContentStatus": "{reviewed} reviewed · {draft} waiting for review",
+  "planHorizonNote": "Your road map covers {days} days. The next month opens when its content is ready.",
+  "planDayOf": "Day {day} of {total}",
+  "planToday": "Today",
+  "planDone": "Done",
+  "planLocked": "Not yet",
+  "planWeeklyTest": "Weekly test",
+  "planMilestone": "Milestone test",
+  "planMock": "Mock test",
+  "planRevision": "Revision",
+  "planLessonDay": "New topic",
+  "planTargetDate": "Target date",
+  "planTargetBeforeStart": "Your target date is before today. Pick a date after you start.",
+  "planTooShort": "That is not enough time for a plan. Pick a later date.",
+  "planNoContent": "This pack has no content yet.",
+  "planRestDay": "No new questions today — revise your weak topics.",
+  "placementTitle": "Find your level",
+  "placementIntro": "15 questions. This is not an exam — it just finds where to start you.",
+  "placementStart": "Start",
+  "placementEarlyExit": "That is enough — we will start from here.",
+  "placementResultBeginner": "Beginner — we will build the basics first.",
+  "placementResultIntermediate": "Intermediate — you know the basics. We will push further.",
+  "placementResultAdvanced": "Advanced — hard practice from day one.",
+  "placementAbandoned": "You can take this again tomorrow. We will start you at the basics.",
+  "placementRetakeTomorrow": "You already took this today. Try again tomorrow.",
+  "placementScore": "{correct} of {asked} correct",
+  "@goalContentStatus": {
+    "placeholders": {
+      "draft": {
+        "type": "int"
+      },
+      "reviewed": {
+        "type": "int"
+      }
+    }
+  },
+  "@goalIndicativeBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@goalInterestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@goalMinDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@placementScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "asked": {
+        "type": "int"
+      }
+    }
+  },
+  "@planDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@planHorizonNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

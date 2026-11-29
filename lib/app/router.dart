@@ -7,6 +7,7 @@ import '../features/auth/domain/app_session.dart';
 import '../features/auth/presentation/session_provider.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/games/presentation/games_screen.dart';
+import '../features/goal/presentation/goal_picker_screen.dart';
 import '../features/games/presentation/play/memory_game_screen.dart';
 import '../features/games/presentation/play/quick_maths_screen.dart';
 import '../features/games/presentation/play/sequence_game_screen.dart';
@@ -45,6 +46,15 @@ const String routeRace = '/race';
 const String routePlay = '/play';
 const String routeMe = '/me';
 
+// ------------------------------------------------------------------- V2 (goals)
+// The goal flow is registered unconditionally; each screen checks the flavour
+// gate and renders an honest "no goals in this build" state in the school
+// flavor (docs/V2-FLAVORS.md §5 — flavor-dependent widgets take the decision as
+// data so both flavors can be tested from one suite).
+/// The goal picker, nested under Me -> full path `/me/goal`. Kept as a
+/// constant so a caller can navigate by string (`context.push(routeGoal)`).
+const String routeGoal = '/me/goal';
+
 const Set<String> _authRoutes = <String>{
   routeWelcome,
   routeAudience,
@@ -52,6 +62,7 @@ const Set<String> _authRoutes = <String>{
   routeSignUp,
 };
 
+/// Onboarding screens (bounced to /track once onboarding is complete).
 const Set<String> _onboardingRoutes = <String>{
   routeAdultCheck,
   routeConsent,
@@ -175,6 +186,14 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
                 path: routeMe,
                 builder: (context, state) => const MeScreen(),
                 routes: <RouteBase>[
+                  // V2: the goal picker lives under Me so the five-tab shell and
+                  // every existing route keep their shape (no sixth tab on a
+                  // 360 dp screen).
+                  GoRoute(
+                    path: 'goal',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const GoalPickerScreen(),
+                  ),
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const SettingsScreen(),
