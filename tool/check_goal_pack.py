@@ -164,6 +164,8 @@ class Checker:
             self.text(goal.get("name"), f"{where}.name")
             if goal.get("state") not in PACK_STATES:
                 self.fail(f"{where}: state must be one of {PACK_STATES}")
+            if goal.get("selectable") is not None and not isinstance(goal.get("selectable"), bool):
+                self.fail(f"{where}: selectable must be a bool when present")
             if goal.get("state") == "coming_soon":
                 # A coming-soon goal needs no content and no syllabus gate.
                 continue

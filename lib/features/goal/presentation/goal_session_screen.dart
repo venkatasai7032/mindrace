@@ -8,6 +8,7 @@ import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/async_state.dart';
 import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -40,13 +41,10 @@ class GoalSessionScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.planLessonDay)),
       body: SafeArea(
-        child: view.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (Object error, StackTrace stack) => Padding(
-            padding: const EdgeInsets.all(AppSpacing.screenPadding),
-            child: ErrorBanner(message: l10n.goalLoadFailed),
-          ),
-          data: (GoalSessionView data) => _Body(view: data),
+        child: AsyncStateView<GoalSessionView>(
+          value: view,
+          onRetry: () => ref.invalidate(goalSessionViewProvider),
+          builder: (BuildContext context, GoalSessionView data) => _Body(view: data),
         ),
       ),
     );
@@ -282,11 +280,10 @@ class _QuestionRunnerState extends ConsumerState<_QuestionRunner> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.planToday)),
       body: SafeArea(
-        child: asyncView.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (Object error, StackTrace stack) =>
-              Center(child: Text(l10n.goalLoadFailed)),
-          data: (GoalSessionView view) {
+        child: AsyncStateView<GoalSessionView>(
+          value: asyncView,
+          onRetry: () => ref.invalidate(goalSessionViewProvider),
+          builder: (BuildContext context, GoalSessionView view) {
             if (view.questions.isEmpty) {
               return Padding(
                 padding: const EdgeInsets.all(AppSpacing.screenPadding),
@@ -380,11 +377,10 @@ class _ExplainBackScreenState extends ConsumerState<ExplainBackScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.planRevision)),
       body: SafeArea(
-        child: asyncView.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (Object error, StackTrace stack) =>
-              Center(child: Text(l10n.goalLoadFailed)),
-          data: (GoalSessionView view) {
+        child: AsyncStateView<GoalSessionView>(
+          value: asyncView,
+          onRetry: () => ref.invalidate(goalSessionViewProvider),
+          builder: (BuildContext context, GoalSessionView view) {
             final ExplainBackRubric? rubric = view.rubric;
             if (rubric == null) {
               return Padding(

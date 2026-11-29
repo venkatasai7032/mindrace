@@ -34,6 +34,7 @@ class GoalSummary {
     this.packVersion = 1,
     this.expectedBy,
     this.syllabusVerifiedOn,
+    this.selectable = true,
   });
 
   final String id;
@@ -55,7 +56,16 @@ class GoalSummary {
   /// "weights are indicative" banner and every question stays a draft.
   final String? syllabusVerifiedOn;
 
-  bool get isSelectable => state == GoalState.active;
+  /// `false` = valid pack, not offered yet. Defaults true so an index that never
+  /// heard of this flag behaves exactly as before.
+  final bool selectable;
+
+  /// Active AND not held back by the catalogue.
+  ///
+  /// `selectable: false` is how content says "this pack is valid but must not be
+  /// offered yet" without deleting it or editing code — pack 2 is currently held
+  /// back because its shared bank is not merged at runtime.
+  bool get isSelectable => state == GoalState.active && selectable;
   bool get isComingSoon => state == GoalState.comingSoon;
   bool get isSyllabusVerified =>
       syllabusVerifiedOn != null && syllabusVerifiedOn!.isNotEmpty;
@@ -81,6 +91,7 @@ class GoalSummary {
       syllabusVerifiedOn: map['syllabusVerifiedOn'] is String
           ? map['syllabusVerifiedOn'] as String
           : null,
+      selectable: map['selectable'] is bool ? map['selectable'] as bool : true,
     );
   }
 }
@@ -101,6 +112,12 @@ class GoalCatalogue {
 
   List<GoalSummary> get comingSoon =>
       goals.where((GoalSummary g) => g.isComingSoon).toList(growable: false);
+
+  /// Active packs held back by the catalogue (`selectable: false`). Counted in
+  /// tests, never shown: it is our problem, not the learner's.
+  List<GoalSummary> get heldBack =>
+      goals.where((GoalSummary g) => g.state == GoalState.active && !g.selectable)
+          .toList(growable: false);
 
   GoalSummary? byId(String id) {
     for (final GoalSummary goal in goals) {

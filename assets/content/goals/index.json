@@ -60,7 +60,9 @@
       "syllabusVerifiedOn": "",
       "minDays": 30,
       "planHorizonDays": 30,
-      "note": "Month 1 only. Reasoning and arithmetic come from police_constable via pack.json.sharedBank; general awareness and English are this pack's own drafts."
+      "note": "Month 1 only. Reasoning and arithmetic come from police_constable via pack.json.sharedBank; general awareness and English are this pack's own drafts.",
+      "selectable": false,
+      "hiddenReason": "sharedBank is declared but the loader does not merge pack 1's bank yet, so 3 of its 4 topics would have no questions (docs/V2-CONTENT-SCALE.md §2.1)"
     }
   ]
 }

@@ -170,6 +170,31 @@ void main() {
       expect(catalogue.byId('police_constable')!.isSyllabusVerified, isTrue);
     });
 
+    test('selectable: false holds a valid pack back without deleting it', () {
+      // Pack 2 is active but must not be offered: its shared bank is not merged
+      // at runtime, so 3 of 4 topics would be empty. The flag lives in
+      // index.json, so lifting it is a content edit.
+      final Map<String, dynamic> raw = index();
+      final List<dynamic> goals = raw['goals'] as List<dynamic>;
+      (goals[0] as Map<String, dynamic>)['selectable'] = false;
+      final GoalCatalogue catalogue = GoalCatalogue.fromMap(raw);
+
+      // Not offered...
+      expect(catalogue.selectable.map((GoalSummary g) => g.id), isEmpty);
+      // ...and not advertised as "coming soon" either: it is waiting on us, not
+      // on a date, and a coming-soon badge would be a promise we cannot date.
+      expect(catalogue.comingSoon, isEmpty);
+      expect(catalogue.heldBack.map((GoalSummary g) => g.id), <String>['police_constable']);
+      expect(catalogue.byId('police_constable')!.isSelectable, isFalse);
+    });
+
+    test('a missing selectable flag means selectable (backwards compatible)', () {
+      final GoalCatalogue catalogue = GoalCatalogue.fromMap(index());
+
+      expect(catalogue.byId('police_constable')!.selectable, isTrue);
+      expect(catalogue.heldBack, isEmpty);
+    });
+
     test('names switch language and fall back to English', () {
       final GoalCatalogue catalogue = GoalCatalogue.fromMap(index());
       final GoalSummary goal = catalogue.byId('police_constable')!;

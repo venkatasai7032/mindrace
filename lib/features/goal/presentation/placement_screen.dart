@@ -6,6 +6,7 @@ import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/async_state.dart';
 import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -72,13 +73,17 @@ class _PlacementScreenState extends ConsumerState<PlacementScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.placementTitle)),
       body: SafeArea(
-        child: paper.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (Object error, StackTrace stack) => Padding(
+        child: AsyncStateView<PlacementPaper>(
+          value: paper,
+          onRetry: () => ref.invalidate(placementPaperProvider),
+          // A placement with no questions is CONTENT-EMPTY, not an error: drafts
+          // are hidden by design, so this is the normal state of a fresh pack.
+          isEmpty: (PlacementPaper data) => data.questions.isEmpty,
+          empty: (BuildContext context) => Padding(
             padding: const EdgeInsets.all(AppSpacing.screenPadding),
-            child: ErrorBanner(message: l10n.goalLoadFailed),
+            child: Text(l10n.planNoContent),
           ),
-          data: (PlacementPaper data) {
+          builder: (BuildContext context, PlacementPaper data) {
             if (_finished) return _Result(level: _level!, answers: _answers);
             if (data.questions.isEmpty) {
               return Padding(

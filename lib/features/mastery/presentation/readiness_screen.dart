@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/async_state.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../goal/presentation/goal_plan_providers.dart';
@@ -35,11 +36,10 @@ class ReadinessScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.readinessTitle)),
       body: SafeArea(
-        child: asyncReadiness.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (Object error, StackTrace stack) =>
-              Center(child: Text(l10n.goalLoadFailed)),
-          data: (Readiness readiness) => ListView(
+        child: AsyncStateView<Readiness>(
+          value: asyncReadiness,
+          onRetry: () => ref.invalidate(readinessProvider),
+          builder: (BuildContext context, Readiness readiness) => ListView(
             padding: const EdgeInsets.all(AppSpacing.screenPadding),
             children: <Widget>[
               // ------------------------------------------------ the number
