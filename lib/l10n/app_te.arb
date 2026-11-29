@@ -707,5 +707,17 @@
   "readinessNotMeasured": "ఇంకా సరిపడా సాధన లేదు. సిద్ధత చూడాలంటే ఒక అంశంలో కనీసం 5 ప్రశ్నలు జవాబివ్వండి.",
   "readinessWeakTopics": "పని చేయాల్సిన అంశాలు",
   "readinessNoWeakTopics": "ఇంకా ఏదీ బలహీనంగా గుర్తించాల్సిన స్థితి లేదు — సాధన కొనసాగించండి.",
-  "readinessTopicAccuracy": "{attempts} ప్రశ్నలలో {percent}%"
+  "readinessTopicAccuracy": "{attempts} ప్రశ్నలలో {percent}%",
+  "mockTitle": "మాక్ పరీక్ష",
+  "mockStart": "పేపర్ మొదలుపెట్టు",
+  "mockNext": "తర్వాత",
+  "mockSubmit": "సమర్పించు",
+  "mockOf": "ప్రశ్న {n} / {total}",
+  "mockShape": "{questions} ప్రశ్నలు · {minutes} నిమిషాలు",
+  "mockHalf": "ఇది హాఫ్ మాక్ — అసలు పేపర్ ఇంకా పెద్దది. పూర్తి పేపర్ అని చెప్పకుండా ఇలా స్పష్టంగా తెలియజేస్తున్నాం.",
+  "mockLocalClock": "టైమర్ మీ ఫోన్‌లో నడుస్తుంది. ఇది నిఘా పరీక్ష కాదు; ఫలితం సాధన అభిప్రాయం, ర్యాంక్ కాదు.",
+  "mockResultTitle": "మీ పేపర్",
+  "mockMarks": "{total} మార్కులలో {score}",
+  "mockBreakdown": "{correct} సరైనవి · {wrong} తప్పులు · {blank} జవాబివ్వలేదు",
+  "mockNegativeNote": "తప్పు జవాబులతో పోగొట్టుకున్న మార్కులు ఎక్కువ — ఊహించడం నష్టం చేసింది. తదుపరి పేపర్ ముందు ఆ అంశం మళ్లీ చదవండి."
 }

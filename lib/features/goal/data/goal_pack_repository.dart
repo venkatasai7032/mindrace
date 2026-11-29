@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../../core/content/content_loader.dart';
 import '../../../core/content/content_source.dart';
+import '../../mock/domain/mock_paper.dart';
 import '../domain/goal_content.dart';
 import '../domain/goal_pack.dart';
 
@@ -144,6 +145,27 @@ class GoalPackRepository {
     return <String, dynamic>{};
   }
 
+  /// Mock papers, newest first in file order. Missing files are skipped, so a
+  /// pack with no mocks simply has none — never an error.
+  Future<List<MockPaper>> loadMocks(String goalId, {required int fullLength}) async {
+    final List<MockPaper> out = <MockPaper>[];
+    for (int i = 1; i <= maxMockFiles; i++) {
+      final String name = 'mock_${i < 10 ? '0$i' : i}.json';
+      try {
+        final String raw = await _raw('$goalId/mocks/$name');
+        out.add(MockPaper.fromMap(_decodeMap(raw), fullLength: fullLength));
+      } catch (_) {
+        // Not present (or unreadable): stop at the first gap. The validator
+        // requires contiguous numbering, so there cannot be a later file.
+        break;
+      }
+    }
+    return List<MockPaper>.unmodifiable(out);
+  }
+
+  /// A pack will not ship more than this many mocks; the probe stops here.
+  static const int maxMockFiles = 12;
+
   /// Convenience: everything a session needs, in one round of parsing.
   ///
   /// `servable` strips drafts when `showDraftQuestions` is false — the same
@@ -164,7 +186,16 @@ class GoalPackRepository {
                 .toList(growable: false),
           );
 
+    final List<MockPaper> rawMocks = await loadMocks(goalId, fullLength: 0);
+    // A mock is draft if ANY question in it is draft, and drafts are hidden
+    // exactly like questions — a child must not sit a paper made of unreviewed
+    // items just because it arrived in a different file.
+    final List<MockPaper> mocks = includeDrafts
+        ? rawMocks
+        : rawMocks.where((MockPaper mock) => !mock.isDraft).toList(growable: false);
+
     return GoalContent(
+      mocks: mocks,
       questions: includeDrafts
           ? questions
           : questions.where((GoalQuestion q) => !q.isDraft).toList(growable: false),
@@ -188,12 +219,16 @@ class GoalContent {
     required this.placement,
     required this.draftQuestionCount,
     required this.reviewedQuestionCount,
+    this.mocks = const <MockPaper>[],
   });
 
   final List<GoalQuestion> questions;
   final List<GoalLesson> lessons;
   final Map<String, ExplainBackRubric> rubrics;
   final PlacementPaper placement;
+
+  /// Mock papers, already draft-filtered like everything else.
+  final List<MockPaper> mocks;
 
   /// Always the raw counts, even when drafts are filtered out of [questions]:
   /// the reviewer UI and the "content status" line need to say "460 drafts,

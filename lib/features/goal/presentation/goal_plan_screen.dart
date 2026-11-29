@@ -14,6 +14,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../domain/goal_plan.dart';
 import 'goal_plan_providers.dart';
 import 'goal_session_screen.dart';
+import '../../mock/presentation/mock_screen.dart';
 import 'goal_target_screen.dart';
 import 'placement_screen.dart';
 
@@ -107,6 +108,18 @@ class _Body extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
+          // A test day leads with the paper; a normal day keeps it one tap away
+          // rather than hiding it until day 30.
+          if (today.kind == PlanDayKind.mock ||
+              today.kind == PlanDayKind.milestone) ...<Widget>[
+            AppButton(
+              label: l10n.mockTitle,
+              onPressed: () => context.go(
+                '$routeGoal/${GoalPlanScreen.routeName}/${MockScreen.routeName}',
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           // Placement sits beside the day's work because the level decides which
           // difficulty band the session draws from.
           AppButton(

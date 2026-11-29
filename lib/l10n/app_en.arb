@@ -846,5 +846,60 @@
         "type": "int"
       }
     }
+  },
+  "mockTitle": "Mock test",
+  "mockStart": "Start the paper",
+  "mockNext": "Next",
+  "mockSubmit": "Submit",
+  "mockOf": "Question {n} of {total}",
+  "mockShape": "{questions} questions · {minutes} minutes",
+  "mockHalf": "This is a half mock — the real paper is longer. We say so rather than pass it off as a full paper.",
+  "mockLocalClock": "The timer runs on your phone. It is not a proctored exam and the result is practice feedback, not a rank.",
+  "mockResultTitle": "Your paper",
+  "mockMarks": "{score} of {total} marks",
+  "mockBreakdown": "{correct} correct · {wrong} wrong · {blank} not answered",
+  "mockNegativeNote": "You lost more marks to wrong answers than you gained — guessing hurt. Read the topic again before the next paper.",
+  "@mockOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@mockShape": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@mockMarks": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@mockBreakdown": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      },
+      "blank": {
+        "type": "int"
+      }
+    }
   }
 }

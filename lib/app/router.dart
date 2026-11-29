@@ -12,6 +12,7 @@ import '../features/goal/presentation/goal_plan_screen.dart';
 import '../features/goal/presentation/goal_session_screen.dart';
 import '../features/goal/presentation/placement_screen.dart';
 import '../features/mastery/presentation/readiness_screen.dart';
+import '../features/mock/presentation/mock_screen.dart';
 import '../features/games/presentation/play/memory_game_screen.dart';
 import '../features/games/presentation/play/quick_maths_screen.dart';
 import '../features/games/presentation/play/sequence_game_screen.dart';
@@ -208,6 +209,12 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
                             builder:
                                 (BuildContext context, GoRouterState state) =>
                                     const PlacementScreen(),
+                          ),
+                          GoRoute(
+                            path: MockScreen.routeName,
+                            builder:
+                                (BuildContext context, GoRouterState state) =>
+                                    const MockScreen(),
                           ),
                           GoRoute(
                             path: GoalSessionScreen.routeName,
