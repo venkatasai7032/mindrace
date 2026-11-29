@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT / "tool"))
 
 import check_goal_pack  # noqa: E402
 
-FIxture = ROOT / "test" / "fixtures" / "goals" / "bad_pack"
+FIXTURES = ROOT / "test" / "fixtures" / "goals"
+FIXTURE = FIXTURES / "bad_pack"
 
 failures: list[str] = []
 
@@ -29,8 +30,23 @@ def expect(problems: list[str], needle: str, label: str) -> None:
         failures.append(f"{label}: expected a problem containing {needle!r}")
 
 
+def _check_without_catalogue_entry() -> list[str]:
+    """Validate the bad fixture against a catalogue that does not list it."""
+    import json
+    import shutil
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        shutil.copytree(FIXTURE, root / "bad_pack")
+        catalogue = json.loads((FIXTURES / "index.json").read_text(encoding="utf-8"))
+        catalogue["goals"] = []
+        (root / "index.json").write_text(json.dumps(catalogue), encoding="utf-8")
+        return check_goal_pack.check_folder(root / "bad_pack")
+
+
 def main() -> int:
-    problems = check_goal_pack.check_folder(FIxture)
+    problems = check_goal_pack.check_folder(FIXTURE)
 
     if not problems:
         failures.append("bad fixture produced no problems (the gate is not working)")
@@ -57,6 +73,14 @@ def main() -> int:
     expect(problems, "secondsPerQuestion", "V9 / mock timing")
     expect(problems, "sections total", "V9 / section sum")
     expect(problems, "needs 4 Telugu options", "V9 / mock options")
+
+    # Layout regression: the catalogue is goals/index.json, a SIBLING of the pack
+    # folders (docs/V2-JOURNEYS.md §1.1). V2.0 looked for it inside each pack, so
+    # the shipped layout could never pass and a pack with no catalogue entry went
+    # unchecked. Both halves are asserted here.
+    expect(problems, "not in pack.subjects", "layout: catalogue entry still read")
+    missing_entry = _check_without_catalogue_entry()
+    expect(missing_entry, "no entry for pack", "layout: pack missing from catalogue")
 
     # The shipped pack must pass. Absent pack = not an error (school build).
     goals = ROOT / "assets" / "content" / "goals"

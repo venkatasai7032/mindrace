@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29",
+  "note": "Goal catalogue. A pack is playable only when state=active. syllabusVerifiedOn is EMPTY on purpose: no human has checked an official notification yet, so every weight is indicative and every question is a draft (docs/V2-JOURNEYS.md §6.3).",
+  "goals": [
+    {
+      "id": "police_constable",
+      "name": {
+        "en": "Police Constable",
+        "te": "పోలీస్ కానిస్టేబుల్"
+      },
+      "blurb": {
+        "en": "Reasoning, arithmetic, general studies and English",
+        "te": "రీజనింగ్, అంకగణితం, జనరల్ స్టడీస్, ఇంగ్లీష్"
+      },
+      "state": "active",
+      "packVersion": 1,
+      "packPath": "police_constable",
+      "examBodies": [
+        "tslprb",
+        "slprb_ap"
+      ],
+      "syllabusSourceUrl": null,
+      "syllabusVerifiedOn": "",
+      "minDays": 30,
+      "planHorizonDays": 30,
+      "note": "Indicative only. Weights and topic names must be checked against the official notification before any question is marked reviewed."
+    },
+    {
+      "id": "group2",
+      "name": {
+        "en": "Group II Services",
+        "te": "గ్రూప్ II సర్వీసెస్"
+      },
+      "blurb": {
+        "en": "Same reasoning and arithmetic bank, with the Group II general studies",
+        "te": "అదే రీజనింగ్, అంకగణిత బ్యాంక్, గ్రూప్ II జనరల్ స్టడీస్‌తో"
+      },
+      "state": "coming_soon",
+      "minDays": 60,
+      "expectedBy": "2027-Q1"
+    },
+    {
+      "id": "ssc_gd",
+      "name": {
+        "en": "SSC GD Constable",
+        "te": "SSC GD కానిస్టేబుల్"
+      },
+      "blurb": {
+        "en": "Not planned yet",
+        "te": "ఇంకా ప్రణాళికలో లేదు"
+      },
+      "state": "coming_soon",
+      "minDays": 60
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "note": "Explain-back is a SELF-CHECK, not machine grading. Levels are 1-3; XP caps at 2 (the `practice` ledger amount).",
+  "rubrics": {
+    "rb_reasoning_why": {
+      "title": {
+        "en": "Reasoning: did you say why?",
+        "te": "రీజనింగ్: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Try again and say why it is right.",
+            "te": "మళ్లీ ప్రయత్నించి ఎందుకు సరైనదో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the steps",
+            "te": "స్టెప్పులు చెప్పాను"
+          },
+          "copy": {
+            "en": "Good. Now name the rule you used.",
+            "te": "బాగుంది. ఇప్పుడు వాడిన నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the steps and the rule",
+            "te": "స్టెప్పులు మరియు నియమం చెప్పాను"
+          },
+          "copy": {
+            "en": "That is how a topper explains it.",
+            "te": "టాపర్ ఇలాగే వివరిస్తారు"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_arith_steps": {
+      "title": {
+        "en": "Arithmetic: steps, not just the number",
+        "te": "అంకగణితం: సంఖ్య మాత్రమే కాదు, స్టెప్పులు"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Say which operation came first.",
+            "te": "ముందు ఏ లెక్క చేశారో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the operations in order",
+            "te": "లెక్కలను వరుసగా చెప్పాను"
+          },
+          "copy": {
+            "en": "Now check it with a rough estimate.",
+            "te": "ఇప్పుడు స్థూల అంచనాతో సరిచూడండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the operations and checked with an estimate",
+            "te": "లెక్కలు చెప్పి అంచనాతో సరిచూశాను"
+          },
+          "copy": {
+            "en": "That is a full, checkable explanation.",
+            "te": "అది పూర్తి, సరిచూసుకోగల వివరణ"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_english_rule": {
+      "title": {
+        "en": "English: name the grammar rule",
+        "te": "ఇంగ్లీష్: వ్యాకరణ నియమాన్ని చెప్పండి"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I picked the option only",
+            "te": "ఆప్షన్ మాత్రమే ఎంచుకున్నాను"
+          },
+          "copy": {
+            "en": "Say why the others are wrong.",
+            "te": "మిగిలినవి ఎందుకు తప్పో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I explained why my answer is right",
+            "te": "నా జవాబు ఎందుకు సరైనదో చెప్పాను"
+          },
+          "copy": {
+            "en": "Now name the rule.",
+            "te": "ఇప్పుడు నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I named the rule and why it applies",
+            "te": "నియమం మరియు అది ఎలా వర్తిస్తుందో చెప్పాను"
+          },
+          "copy": {
+            "en": "That is exam-ready reasoning.",
+            "te": "అది పరీక్షకు సిద్ధమైన వాదన"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_reasoning_why_t1": {
+      "title": {
+        "en": "Series: did you say why?",
+        "te": "శ్రేణి: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Try again and say why it is right.",
+            "te": "మళ్లీ ప్రయత్నించి ఎందుకు సరైనదో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the steps",
+            "te": "స్టెప్పులు చెప్పాను"
+          },
+          "copy": {
+            "en": "Good. Now name the rule you used.",
+            "te": "బాగుంది. ఇప్పుడు వాడిన నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the steps and the rule",
+            "te": "స్టెప్పులు మరియు నియమం చెప్పాను"
+          },
+          "copy": {
+            "en": "That is how a topper explains it.",
+            "te": "టాపర్ ఇలాగే వివరిస్తారు"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_reasoning_why_t2": {
+      "title": {
+        "en": "Coding: did you say why?",
+        "te": "కోడింగ్: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Try again and say why it is right.",
+            "te": "మళ్లీ ప్రయత్నించి ఎందుకు సరైనదో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the steps",
+            "te": "స్టెప్పులు చెప్పాను"
+          },
+          "copy": {
+            "en": "Good. Now name the rule you used.",
+            "te": "బాగుంది. ఇప్పుడు వాడిన నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the steps and the rule",
+            "te": "స్టెప్పులు మరియు నియమం చెప్పాను"
+          },
+          "copy": {
+            "en": "That is how a topper explains it.",
+            "te": "టాపర్ ఇలాగే వివరిస్తారు"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_arith_steps_t3": {
+      "title": {
+        "en": "Percentage: did you say why?",
+        "te": "శాతం: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Say which operation came first.",
+            "te": "ముందు ఏ లెక్క చేశారో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the operations in order",
+            "te": "లెక్కలను వరుసగా చెప్పాను"
+          },
+          "copy": {
+            "en": "Now check it with a rough estimate.",
+            "te": "ఇప్పుడు స్థూల అంచనాతో సరిచూడండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the operations and checked with an estimate",
+            "te": "లెక్కలు చెప్పి అంచనాతో సరిచూశాను"
+          },
+          "copy": {
+            "en": "That is a full, checkable explanation.",
+            "te": "అది పూర్తి, సరిచూసుకోగల వివరణ"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_arith_steps_t4": {
+      "title": {
+        "en": "Ratio: did you say why?",
+        "te": "నిష్పత్తి: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Say which operation came first.",
+            "te": "ముందు ఏ లెక్క చేశారో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the operations in order",
+            "te": "లెక్కలను వరుసగా చెప్పాను"
+          },
+          "copy": {
+            "en": "Now check it with a rough estimate.",
+            "te": "ఇప్పుడు స్థూల అంచనాతో సరిచూడండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the operations and checked with an estimate",
+            "te": "లెక్కలు చెప్పి అంచనాతో సరిచూశాను"
+          },
+          "copy": {
+            "en": "That is a full, checkable explanation.",
+            "te": "అది పూర్తి, సరిచూసుకోగల వివరణ"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "rb_english_rule_t5": {
+      "title": {
+        "en": "Past tense: did you say why?",
+        "te": "భూతకాలం: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I picked the option only",
+            "te": "ఆప్షన్ మాత్రమే ఎంచుకున్నాను"
+          },
+          "copy": {
+            "en": "Say why the others are wrong.",
+            "te": "మిగిలినవి ఎందుకు తప్పో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I explained why my answer is right",
+            "te": "నా జవాబు ఎందుకు సరైనదో చెప్పాను"
+          },
+          "copy": {
+            "en": "Now name the rule.",
+            "te": "ఇప్పుడు నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I named the rule and why it applies",
+            "te": "నియమం మరియు అది ఎలా వర్తిస్తుందో చెప్పాను"
+          },
+          "copy": {
+            "en": "That is exam-ready reasoning.",
+            "te": "అది పరీక్షకు సిద్ధమైన వాదన"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  }
+}

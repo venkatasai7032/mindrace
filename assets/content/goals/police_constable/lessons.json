@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "note": "DRAFT micro-lessons. Telugu titles largely mirror the English; a native reviewer must rewrite them before reviewStatus becomes reviewed.",
+  "lessons": [
+    {
+      "id": "pc_l001",
+      "topic": "reason_series",
+      "title": {
+        "en": "Number series: find the step",
+        "te": "Number series: find the step"
+      },
+      "body": {
+        "en": "Most number series in these exams grow by a fixed step. Subtract the second number from the first, then the third from the second. If the answer is the same each time, that is the step.",
+        "te": "These exams పరీక్షల్లో చాలా series ఒకే step తో పెరుగుతాయి. రెండో సంఖ్య నుంచి మొదటిది తీసివేయండి, తర్వాత మూడోది నుంచి రెండోది. రెండిట్లో ఒకటే వస్తే అదే step."
+      },
+      "steps": [
+        {
+          "en": "Write the differences under the series.",
+          "te": "శ్రేణి కింద భేదాలను రాయండి."
+        },
+        {
+          "en": "If they are equal, add the step to the last number.",
+          "te": "సమానంగా ఉంటే చివరి సంఖ్యకు step కలపండి."
+        },
+        {
+          "en": "If they are not equal, check the differences of the differences.",
+          "te": "సమానంగా లేకపోతే భేదాల భేదాలను చూడండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l002",
+      "topic": "reason_series",
+      "title": {
+        "en": "Letter series: the alphabet as numbers",
+        "te": "Letter series: the alphabet as numbers"
+      },
+      "body": {
+        "en": "Turn letters into positions: A=1 … Z=26. A letter series then becomes a number series, and you already know how to solve those.",
+        "te": "అక్షరాలను సంఖ్యలుగా మార్చండి: A=1 … Z=26. అప్పుడు letter series ఒక number series అవుతుంది; అది మీకు ఇప్పటికే వచ్చు."
+      },
+      "steps": [
+        {
+          "en": "Write the position of each letter.",
+          "te": "ప్రతి అక్షరం స్థానాన్ని రాయండి."
+        },
+        {
+          "en": "Find the step between positions.",
+          "te": "స్థానాల మధ్య step కనుగొనండి."
+        },
+        {
+          "en": "Add the step and convert back to a letter.",
+          "te": "Step కలిపి తిరిగి అక్షరంగా మార్చండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l003",
+      "topic": "reason_coding",
+      "title": {
+        "en": "Coding: same shift, every letter",
+        "te": "Coding: same shift, every letter"
+      },
+      "body": {
+        "en": "In a simple code each letter moves the same number of places. Compare the first letter of the word and the code: that gap is the shift.",
+        "te": "సరళమైన code లో ప్రతి అక్షరం ఒకే సంఖ్య స్థానాలు కదులుతుంది. పదం మొదటి అక్షరాన్ని, code మొదటి అక్షరాన్ని పోల్చండి: ఆ తేడాయే shift."
+      },
+      "steps": [
+        {
+          "en": "Compare the first letter pair.",
+          "te": "మొదటి అక్షర జంటను పోల్చండి."
+        },
+        {
+          "en": "Test the shift on the second letter.",
+          "te": "రెండో అక్షరంపై shift పరీక్షించండి."
+        },
+        {
+          "en": "Apply the same shift to the new word.",
+          "te": "కొత్త పదానికి అదే shift వాడండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l004",
+      "topic": "reason_coding",
+      "title": {
+        "en": "Coding: reversed alphabet (A↔Z)",
+        "te": "Coding: reversed alphabet (A↔Z)"
+      },
+      "body": {
+        "en": "If A becomes Z and B becomes Y, the code uses the opposite of the alphabet. Position n becomes 27 − n.",
+        "te": "A నుంచి Z, B నుంచి Y అయితే అది వ్యతిరేక అక్షరమాల. స్థానం n అంటే 27 − n."
+      },
+      "steps": [
+        {
+          "en": "Check A and Z first.",
+          "te": "ముందు A, Z చూడండి."
+        },
+        {
+          "en": "Use 27 − n for each letter.",
+          "te": "ప్రతి అక్షరానికి 27 − n వాడండి."
+        },
+        {
+          "en": "Read the letters in the same order.",
+          "te": "అక్షరాలను అదే క్రమంలో చదవండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l005",
+      "topic": "reason_relations",
+      "title": {
+        "en": "Blood relations: draw the family",
+        "te": "Blood relations: draw the family"
+      },
+      "body": {
+        "en": "Do not hold the family in your head. Draw it: a square for a man, a circle for a woman, a line for a sibling, an arrow for a child.",
+        "te": "కుటుంబాన్ని తలలో పెట్టుకోకండి. గీయండి: పురుషుడికి చతురస్రం, స్త్రీకి వృత్తం, తోబుట్టువుకు గీత, సంతానానికి బాణం."
+      },
+      "steps": [
+        {
+          "en": "Draw every person named.",
+          "te": "పేర్కొన్న ప్రతి వ్యక్తిని గీయండి."
+        },
+        {
+          "en": "Join them with the relation given.",
+          "te": "ఇచ్చిన సంబంధంతో కలపండి."
+        },
+        {
+          "en": "Count only what the question asks.",
+          "te": "ప్రశ్న అడిగినది మాత్రమే లెక్కించండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l006",
+      "topic": "reason_relations",
+      "title": {
+        "en": "Directions: turn, do not rotate the page",
+        "te": "Directions: turn, do not rotate the page"
+      },
+      "body": {
+        "en": "North is up. A right turn from north is east, a left turn is west. Write each move as a step and never rotate the page.",
+        "te": "ఉత్తరం పైన. ఉత్తరం నుంచి కుడి తిరిగితే తూర్పు, ఎడమ తిరిగితే పడమర. ప్రతి కదలికను ఒక అడుగుగా రాయండి; పేజీని తిప్పకండి."
+      },
+      "steps": [
+        {
+          "en": "Fix north = up.",
+          "te": "ఉత్తరం = పైన అని నిర్ణయించుకోండి."
+        },
+        {
+          "en": "Move one step at a time.",
+          "te": "ఒక్కో అడుగు కదలండి."
+        },
+        {
+          "en": "Measure the straight line at the end.",
+          "te": "చివర్లో సరళ రేఖను కొలవండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l007",
+      "topic": "arith_basic",
+      "title": {
+        "en": "Order of operations (BODMAS)",
+        "te": "Order of operations (BODMAS)"
+      },
+      "body": {
+        "en": "Brackets, then Orders (powers), then Division and Multiplication left to right, then Addition and Subtraction left to right. 2 + 3 × 4 is 14, not 20.",
+        "te": "బ్రాకెట్లు, తర్వాత ఘాతాలు, తర్వాత భాగాహారం మరియు గుణకారం ఎడమ నుంచి కుడికి, తర్వాత కూడిక మరియు తీసివేత ఎడమ నుంచి కుడికి. 2 + 3 × 4 = 14, 20 కాదు."
+      },
+      "steps": [
+        {
+          "en": "Solve brackets first.",
+          "te": "ముందు బ్రాకెట్లు."
+        },
+        {
+          "en": "Then × and ÷ left to right.",
+          "te": "తర్వాత × మరియు ÷ ఎడమ నుంచి కుడికి."
+        },
+        {
+          "en": "Then + and − left to right.",
+          "te": "తర్వాత + మరియు − ఎడమ నుంచి కుడికి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l008",
+      "topic": "arith_basic",
+      "title": {
+        "en": "Squares and cubes you should know",
+        "te": "Squares and cubes you should know"
+      },
+      "body": {
+        "en": "Learn squares up to 30 and cubes up to 15. They turn a slow multiplication into a one-second recall.",
+        "te": "30 వరకు వర్గాలు, 15 వరకు ఘనాలు నేర్చుకోండి. అవి నెమ్మది గుణకారాన్ని ఒక సెకను జ్ఞాపకంగా మారుస్తాయి."
+      },
+      "steps": [
+        {
+          "en": "Write squares 1–15 on one card.",
+          "te": "1–15 వర్గాలను ఒక కార్డుపై రాయండి."
+        },
+        {
+          "en": "Say them aloud once a day.",
+          "te": "రోజూ ఒకసారి బిగ్గరగా చెప్పండి."
+        },
+        {
+          "en": "Then add cubes 1–10.",
+          "te": "తర్వాత 1–10 ఘనాలు కలపండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l009",
+      "topic": "arith_percent",
+      "title": {
+        "en": "Percentage: the 10% shortcut",
+        "te": "Percentage: the 10% shortcut"
+      },
+      "body": {
+        "en": "10% is one digit moved. 20% is twice that, 5% is half of 10%. Build every percentage from 10%, 5% and 1%.",
+        "te": "10% అంటే ఒక అంకె కుడికి జరపడం. 20% అంటే రెట్టింపు, 5% అంటే 10% లో సగం. ప్రతి శాతాన్ని 10%, 5%, 1% నుంచి కట్టండి."
+      },
+      "steps": [
+        {
+          "en": "Find 10% first.",
+          "te": "ముందు 10% కనుగొనండి."
+        },
+        {
+          "en": "Double it for 20%.",
+          "te": "20% కోసం రెట్టింపు చేయండి."
+        },
+        {
+          "en": "Halve it for 5%.",
+          "te": "5% కోసం సగం చేయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l010",
+      "topic": "arith_percent",
+      "title": {
+        "en": "Ratio: total divided by parts",
+        "te": "Ratio: total divided by parts"
+      },
+      "body": {
+        "en": "For a ratio a:b, the total has a + b parts. One part = total ÷ (a + b). Then multiply by a or b for each share.",
+        "te": "a:b నిష్పత్తిలో మొత్తం a + b భాగాలు. ఒక భాగం = మొత్తం ÷ (a + b). తర్వాత ప్రతి వాటాకు a లేదా b తో గుణించండి."
+      },
+      "steps": [
+        {
+          "en": "Add the ratio numbers.",
+          "te": "నిష్పత్తి సంఖ్యలను కలపండి."
+        },
+        {
+          "en": "Divide the total by that sum.",
+          "te": "మొత్తాన్ని ఆ మొత్తంతో భాగించండి."
+        },
+        {
+          "en": "Multiply for each share.",
+          "te": "ప్రతి వాటాకు గుణించండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l011",
+      "topic": "arith_percent",
+      "title": {
+        "en": "Simple interest in one line",
+        "te": "Simple interest in one line"
+      },
+      "body": {
+        "en": "SI = P × R × T ÷ 100. Watch the units: R is per year and T is in years. Half a year is T = 0.5.",
+        "te": "SI = P × R × T ÷ 100. ప్రమాణాలు చూడండి: R సంవత్సరానికి, T సంవత్సరాలలో. సగం సంవత్సరం అంటే T = 0.5."
+      },
+      "steps": [
+        {
+          "en": "Write P, R, T separately.",
+          "te": "P, R, T వేరుగా రాయండి."
+        },
+        {
+          "en": "Multiply P × R × T.",
+          "te": "P × R × T గుణించండి."
+        },
+        {
+          "en": "Divide by 100.",
+          "te": "100 తో భాగించండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l012",
+      "topic": "gk_ap",
+      "title": {
+        "en": "AP and TS: the basics worth knowing",
+        "te": "AP and TS: the basics worth knowing"
+      },
+      "body": {
+        "en": "Andhra Pradesh's capital is Amaravati; Telangana's is Hyderabad. The Krishna and the Godavari both reach the Bay of Bengal through AP.",
+        "te": "ఆంధ్రప్రదేశ్ రాజధాని అమరావతి; తెలంగాణ రాజధాని హైదరాబాద్. కృష్ణా, గోదావరి రెండూ AP గుండా బంగాళాఖాతంలో కలుస్తాయి."
+      },
+      "steps": [
+        {
+          "en": "Learn the two capitals.",
+          "te": "రెండు రాజధానులు నేర్చుకోండి."
+        },
+        {
+          "en": "Trace both rivers on a map.",
+          "te": "రెండు నదులను మ్యాప్‌పై గుర్తించండి."
+        },
+        {
+          "en": "Check the news for any change before the exam.",
+          "te": "పరీక్షకు ముందు మార్పుల కోసం వార్తలు చూడండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l013",
+      "topic": "gk_ap",
+      "title": {
+        "en": "Where facts come from (and why it matters)",
+        "te": "Where facts come from (and why it matters)"
+      },
+      "body": {
+        "en": "A GK fact has a date. Before you memorise a number from a coaching PDF, check it against an official or dated source — this app marks any unverified fact as still under review.",
+        "te": "GK విషయానికి ఒక తేదీ ఉంటుంది. కోచింగ్ PDF నుంచి సంఖ్య నేర్చుకునే ముందు అధికారిక లేదా తేదీ ఉన్న మూలంతో సరిచూసుకోండి — ఈ యాప్ ధృవీకరించని విషయాన్ని సమీక్షలో ఉందని చూపిస్తుంది."
+      },
+      "steps": [
+        {
+          "en": "Ask: when was this true?",
+          "te": "ఇది ఎప్పుడు నిజం? అని అడగండి."
+        },
+        {
+          "en": "Prefer a government source.",
+          "te": "ప్రభుత్వ మూలానికి ప్రాధాన్యం ఇవ్వండి."
+        },
+        {
+          "en": "Note the date next to the fact.",
+          "te": "విషయం పక్కన తేదీ రాయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l014",
+      "topic": "english_grammar",
+      "title": {
+        "en": "Past tense: the irregular twenty",
+        "te": "Past tense: the irregular twenty"
+      },
+      "body": {
+        "en": "Twenty verbs cover most exam questions: go-went, eat-ate, see-saw, run-ran, write-wrote, take-took, give-gave, come-came, buy-bought, think-thought and their friends.",
+        "te": "పరీక్ష ప్రశ్నల్లో చాలావరకు ఇరవై క్రియలు: go-went, eat-ate, see-saw, run-ran, write-wrote, take-took, give-gave, come-came, buy-bought, think-thought."
+      },
+      "steps": [
+        {
+          "en": "Group them in fives.",
+          "te": "ఐదేసి చొప్పున గ్రూప్ చేయండి."
+        },
+        {
+          "en": "Write a sentence for each.",
+          "te": "ప్రతిదానికి ఒక వాక్యం రాయండి."
+        },
+        {
+          "en": "Say them in the past tense aloud.",
+          "te": "భూతకాలంలో బిగ్గరగా చెప్పండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l015",
+      "topic": "english_grammar",
+      "title": {
+        "en": "Subject–verb agreement: one rule, many marks",
+        "te": "Subject–verb agreement: one rule, many marks"
+      },
+      "body": {
+        "en": "A singular subject takes a singular verb: he goes, they go. Look for the subject, not the nearest noun, when a phrase sits between them.",
+        "te": "ఏకవచన కర్తకు ఏకవచన క్రియ: he goes, they go. మధ్యలో పదబంధం ఉన్నప్పుడు దగ్గరి నామవాచకం కాదు, కర్తను చూడండి."
+      },
+      "steps": [
+        {
+          "en": "Find the subject.",
+          "te": "కర్తను కనుగొనండి."
+        },
+        {
+          "en": "Ignore the phrase in the middle.",
+          "te": "మధ్య పదబంధాన్ని పట్టించుకోకండి."
+        },
+        {
+          "en": "Match the verb to the subject.",
+          "te": "క్రియను కర్తతో సరిపోల్చండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l016",
+      "topic": "english_grammar",
+      "title": {
+        "en": "Vocabulary: learn words in pairs",
+        "te": "Vocabulary: learn words in pairs"
+      },
+      "body": {
+        "en": "Learn a word with its opposite. Big/small, ancient/modern, praise/criticise, improve/worsen. Exams ask opposites more often than definitions.",
+        "te": "పదాన్ని దాని వ్యతిరేక పదంతో నేర్చుకోండి. Big/small, ancient/modern, praise/criticise, improve/worsen. పరీక్షల్లో అర్థాల కంటే వ్యతిరేక పదాలు ఎక్కువ అడుగుతారు."
+      },
+      "steps": [
+        {
+          "en": "Pick five pairs a day.",
+          "te": "రోజుకు ఐదు జంటలు ఎంచుకోండి."
+        },
+        {
+          "en": "Use each in a sentence.",
+          "te": "ప్రతిదాన్ని వాక్యంలో వాడండి."
+        },
+        {
+          "en": "Test yourself on opposites only.",
+          "te": "వ్యతిరేక పదాలపైనే స్వయం పరీక్ష చేయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l017",
+      "topic": "arith_basic",
+      "title": {
+        "en": "Estimate before you calculate",
+        "te": "Estimate before you calculate"
+      },
+      "body": {
+        "en": "Round to friendly numbers, get an approximate answer, then calculate. If the two answers are far apart you made a slip, and you catch it in five seconds.",
+        "te": "సులభ సంఖ్యలకు రౌండ్ చేసి అంచనా కట్టండి, తర్వాత లెక్కించండి. రెండూ చాలా దూరంగా ఉంటే ఎక్కడో తప్పు — ఐదు సెకన్లలో పట్టుకోవచ్చు."
+      },
+      "steps": [
+        {
+          "en": "Round every number.",
+          "te": "ప్రతి సంఖ్యను రౌండ్ చేయండి."
+        },
+        {
+          "en": "Estimate the answer.",
+          "te": "జవాబును అంచనా వేయండి."
+        },
+        {
+          "en": "Compare with the exact answer.",
+          "te": "ఖచ్చిత జవాబుతో పోల్చండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l018",
+      "topic": "reason_coding",
+      "title": {
+        "en": "Coding: numbers to letters",
+        "te": "Coding: numbers to letters"
+      },
+      "body": {
+        "en": "If 1 = A and 2 = B, a number code is just positions. Watch for codes that start at 0, or reverse the alphabet.",
+        "te": "1 = A, 2 = B అయితే number code అంటే స్థానాలు. 0 నుంచి మొదలయ్యే code లు, వ్యతిరేక అక్షరమాల కూడా చూడండి."
+      },
+      "steps": [
+        {
+          "en": "Check the first two numbers.",
+          "te": "మొదటి రెండు సంఖ్యలు చూడండి."
+        },
+        {
+          "en": "Write the letters you get.",
+          "te": "వచ్చిన అక్షరాలు రాయండి."
+        },
+        {
+          "en": "See if it makes a word.",
+          "te": "అది పదంగా ఏర్పడుతుందో చూడండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l019",
+      "topic": "arith_percent",
+      "title": {
+        "en": "Percentage: increase and decrease are not symmetric",
+        "te": "Percentage: increase and decrease are not symmetric"
+      },
+      "body": {
+        "en": "A 20% rise then a 20% fall does not return to the start: 100 → 120 → 96. Always multiply by 1.2 and then by 0.8, never add and subtract.",
+        "te": "20% పెరిగి తర్వాత 20% తగ్గితే మొదలు చేరుకోదు: 100 → 120 → 96. ఎప్పుడూ 1.2 తో, తర్వాత 0.8 తో గుణించండి; కలపడం, తీసివేయడం చేయకండి."
+      },
+      "steps": [
+        {
+          "en": "Multiply by (1 + r) for a rise.",
+          "te": "పెరుగుదలకు (1 + r) తో గుణించండి."
+        },
+        {
+          "en": "Multiply by (1 - r) for a fall.",
+          "te": "తగ్గుదలకు (1 - r) తో గుణించండి."
+        },
+        {
+          "en": "Do the two multiplications in order.",
+          "te": "రెండు గుణకారాలను వరుసగా చేయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "pc_l020",
+      "topic": "reason_relations",
+      "title": {
+        "en": "Relations: 'only son' and 'only daughter'",
+        "te": "Relations: 'only son' and 'only daughter'"
+      },
+      "body": {
+        "en": "'Only son of my father' is the speaker himself (or the speaker's brother if a sister is speaking). Read slowly; these questions are decided by one word.",
+        "te": "'నా తండ్రికి ఏకైక కుమారుడు' అంటే వక్తయే (అక్క/చెల్లి చెబితే సోదరుడు). నెమ్మదిగా చదవండి; ఒక్క పదమే నిర్ణయిస్తుంది."
+      },
+      "steps": [
+        {
+          "en": "Underline 'only'.",
+          "te": "'only' పదానికి గీత గీయండి."
+        },
+        {
+          "en": "Ask who is speaking.",
+          "te": "ఎవరు చెబుతున్నారో అడగండి."
+        },
+        {
+          "en": "Draw the family again.",
+          "te": "కుటుంబాన్ని మళ్లీ గీయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    }
+  ]
+}

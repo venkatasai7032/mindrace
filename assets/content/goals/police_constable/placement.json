@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "note": "15 questions, fixed order (validator V8). Drafts, like the whole bank.",
+  "questions": [
+    {
+      "id": "police_q0001",
+      "subject": "arithmetic",
+      "topic": "arith_basic",
+      "difficulty": 1,
+      "q": {
+        "en": "A shopkeeper sells 20 items in the morning and 2 boxes of 2 items later. Total items sold?",
+        "te": "ఒక దుకాణదారుడు ఉదయం 20 వస్తువులు, తర్వాత 2 వస్తువుల 2 పెట్టెలు అమ్మాడు. మొత్తం ఎన్ని?"
+      },
+      "options": {
+        "en": [
+          "24",
+          "25",
+          "23",
+          "26"
+        ],
+        "te": [
+          "24",
+          "25",
+          "23",
+          "26"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "2 × 2 = 4, then 20 + 4 = 24. Multiplication before addition (BODMAS).",
+        "te": "2 × 2 = 4, తర్వాత 20 + 4 = 24. కూడిక కంటే ముందు గుణకారం (BODMAS)."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0421",
+      "subject": "english",
+      "topic": "english_grammar",
+      "difficulty": 1,
+      "q": {
+        "en": "Choose the past tense of 'go'.",
+        "te": "'go' యొక్క భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "goed",
+          "ate",
+          "wrote",
+          "went"
+        ],
+        "te": [
+          "goed",
+          "ate",
+          "wrote",
+          "went"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'go' is irregular: the simple past is 'went'.",
+        "te": "'go' అనియమిత క్రియ: భూతకాలం 'went'."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0202",
+      "subject": "reasoning",
+      "topic": "reason_series",
+      "difficulty": 2,
+      "q": {
+        "en": "Series with a fixed jump: 3, 6, 9, 12, 15, ?",
+        "te": "స్థిరమైన భేదంతో శ్రేణి: 3, 6, 9, 12, 15, ?"
+      },
+      "options": {
+        "en": [
+          "19",
+          "18",
+          "17",
+          "20"
+        ],
+        "te": [
+          "19",
+          "18",
+          "17",
+          "20"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "The jump is 3, so 15 + 3 = 18.",
+        "te": "భేదం 3, కాబట్టి 15 + 3 = 18."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0002",
+      "subject": "arithmetic",
+      "topic": "arith_basic",
+      "difficulty": 2,
+      "q": {
+        "en": "A farmer sells 23 items in the morning and 3 boxes of 3 items later. Total items sold?",
+        "te": "ఒక రైతు ఉదయం 23 వస్తువులు, తర్వాత 3 వస్తువుల 3 పెట్టెలు అమ్మాడు. మొత్తం ఎన్ని?"
+      },
+      "options": {
+        "en": [
+          "34",
+          "33",
+          "31",
+          "32"
+        ],
+        "te": [
+          "34",
+          "33",
+          "31",
+          "32"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "3 × 3 = 9, then 23 + 9 = 32. Multiplication before addition (BODMAS).",
+        "te": "3 × 3 = 9, తర్వాత 23 + 9 = 32. కూడిక కంటే ముందు గుణకారం (BODMAS)."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0282",
+      "subject": "reasoning",
+      "topic": "reason_coding",
+      "difficulty": 2,
+      "q": {
+        "en": "If DOG is coded as FQI, what is the code for RUN?",
+        "te": "DOG కు FQI అని కోడ్ ఉంటే, RUN కు కోడ్ ఏమిటి?"
+      },
+      "options": {
+        "en": [
+          "TWP",
+          "UXQ",
+          "VYR",
+          "QTM"
+        ],
+        "te": [
+          "TWP",
+          "UXQ",
+          "VYR",
+          "QTM"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Each letter moves 2 places forward: R→T, so the answer is TWP.",
+        "te": "ప్రతి అక్షరం 2 స్థానాలు ముందుకు: R→T, కాబట్టి TWP."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0102",
+      "subject": "arithmetic",
+      "topic": "arith_percent",
+      "difficulty": 2,
+      "q": {
+        "en": "Find 10% of 87.",
+        "te": "87 లో 10% కనుగొనండి."
+      },
+      "options": {
+        "en": [
+          "8",
+          "9",
+          "7",
+          "10"
+        ],
+        "te": [
+          "8",
+          "9",
+          "7",
+          "10"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "10% of 87 is 8; 10% is built from that by multiplying.",
+        "te": "87 లో 10% = 8; దాని నుంచి 10% కట్టండి."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0352",
+      "subject": "reasoning",
+      "topic": "reason_relations",
+      "difficulty": 2,
+      "q": {
+        "en": "Family 2: 4 sons and 3 daughters. How many children in all?",
+        "te": "కుటుంబం 2: 4 మంది కుమారులు, 3 మంది కుమార్తెలు. మొత్తం ఎంతమంది పిల్లలు?"
+      },
+      "options": {
+        "en": [
+          "8",
+          "7",
+          "6",
+          "9"
+        ],
+        "te": [
+          "8",
+          "7",
+          "6",
+          "9"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "4 + 3 = 7.",
+        "te": "4 + 3 = 7."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0101",
+      "subject": "arithmetic",
+      "topic": "arith_percent",
+      "difficulty": 1,
+      "q": {
+        "en": "Find 5% of 80.",
+        "te": "80 లో 5% కనుగొనండి."
+      },
+      "options": {
+        "en": [
+          "5",
+          "4",
+          "3",
+          "6"
+        ],
+        "te": [
+          "5",
+          "4",
+          "3",
+          "6"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "10% of 80 is 8; 5% is built from that by multiplying.",
+        "te": "80 లో 10% = 8; దాని నుంచి 5% కట్టండి."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0463",
+      "subject": "gk",
+      "topic": "gk_ap",
+      "difficulty": 3,
+      "q": {
+        "en": "Quick check on the capital of Andhra Pradesh — which option is right?",
+        "te": "ఆంధ్రప్రదేశ్ రాజధాని గురించి చిన్న ప్రశ్న — ఏ ఆప్షన్ సరైనది?"
+      },
+      "options": {
+        "en": [
+          "Visakhapatnam",
+          "Vijayawada",
+          "Amaravati",
+          "Tirupati"
+        ],
+        "te": [
+          "విశాఖపట్నం",
+          "విజయవాడ",
+          "అమరావతి",
+          "తిరుపతి"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "Amaravati is correct. This fact needs a dated official source before it can be marked reviewed.",
+        "te": "అమరావతి సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0203",
+      "subject": "reasoning",
+      "topic": "reason_series",
+      "difficulty": 3,
+      "q": {
+        "en": "Series with a fixed jump: 4, 8, 12, 16, 20, ?",
+        "te": "స్థిరమైన భేదంతో శ్రేణి: 4, 8, 12, 16, 20, ?"
+      },
+      "options": {
+        "en": [
+          "24",
+          "25",
+          "23",
+          "26"
+        ],
+        "te": [
+          "24",
+          "25",
+          "23",
+          "26"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "The jump is 4, so 20 + 4 = 24.",
+        "te": "భేదం 4, కాబట్టి 20 + 4 = 24."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0103",
+      "subject": "arithmetic",
+      "topic": "arith_percent",
+      "difficulty": 3,
+      "q": {
+        "en": "Find 12% of 94.",
+        "te": "94 లో 12% కనుగొనండి."
+      },
+      "options": {
+        "en": [
+          "10",
+          "12",
+          "11",
+          "13"
+        ],
+        "te": [
+          "10",
+          "12",
+          "11",
+          "13"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "10% of 94 is 9; 12% is built from that by multiplying.",
+        "te": "94 లో 10% = 9; దాని నుంచి 12% కట్టండి."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0283",
+      "subject": "reasoning",
+      "topic": "reason_coding",
+      "difficulty": 3,
+      "q": {
+        "en": "If PEN is coded as SHQ, what is the code for TOP?",
+        "te": "PEN కు SHQ అని కోడ్ ఉంటే, TOP కు కోడ్ ఏమిటి?"
+      },
+      "options": {
+        "en": [
+          "XST",
+          "WRS",
+          "YTU",
+          "SNO"
+        ],
+        "te": [
+          "XST",
+          "WRS",
+          "YTU",
+          "SNO"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "Each letter moves 3 places forward: T→W, so the answer is WRS.",
+        "te": "ప్రతి అక్షరం 3 స్థానాలు ముందుకు: T→W, కాబట్టి WRS."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0461",
+      "subject": "gk",
+      "topic": "gk_ap",
+      "difficulty": 1,
+      "q": {
+        "en": "The capital of Andhra Pradesh is:",
+        "te": "ఆంధ్రప్రదేశ్ రాజధాని:"
+      },
+      "options": {
+        "en": [
+          "Amaravati",
+          "Vijayawada",
+          "Visakhapatnam",
+          "Tirupati"
+        ],
+        "te": [
+          "అమరావతి",
+          "విజయవాడ",
+          "విశాఖపట్నం",
+          "తిరుపతి"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Amaravati is correct. This fact needs a dated official source before it can be marked reviewed.",
+        "te": "అమరావతి సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0422",
+      "subject": "english",
+      "topic": "english_grammar",
+      "difficulty": 2,
+      "q": {
+        "en": "Choose the past tense of 'eat'.",
+        "te": "'eat' యొక్క భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "eated",
+          "saw",
+          "took",
+          "ate"
+        ],
+        "te": [
+          "eated",
+          "saw",
+          "took",
+          "ate"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'eat' is irregular: the simple past is 'ate'.",
+        "te": "'eat' అనియమిత క్రియ: భూతకాలం 'ate'."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "police_q0351",
+      "subject": "reasoning",
+      "topic": "reason_relations",
+      "difficulty": 1,
+      "q": {
+        "en": "Family 1: 3 sons and 3 daughters. How many children in all?",
+        "te": "కుటుంబం 1: 3 మంది కుమారులు, 3 మంది కుమార్తెలు. మొత్తం ఎంతమంది పిల్లలు?"
+      },
+      "options": {
+        "en": [
+          "7",
+          "6",
+          "5",
+          "8"
+        ],
+        "te": [
+          "7",
+          "6",
+          "5",
+          "8"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "3 + 3 = 6.",
+        "te": "3 + 3 = 6."
+      },
+      "hint": {
+        "en": "Break it into smaller steps.",
+        "te": "చిన్న స్టెప్పులుగా విడగొట్టండి."
+      },
+      "reviewStatus": "draft"
+    }
+  ]
+}

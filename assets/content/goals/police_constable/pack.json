@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "packId": "police_constable",
+  "version": 1,
+  "reviewStatus": "draft",
+  "langs": [
+    "te",
+    "en"
+  ],
+  "defaultLang": "te",
+  "durationDays": 180,
+  "planHorizonDays": 30,
+  "weeklyTestDay": 0,
+  "lessonsPerDay": 1,
+  "quizPerDay": 10,
+  "indicativeNote": "Every topic weight below is INDICATIVE. Nobody has checked an official notification, so no question may be marked reviewed yet (docs/V2-JOURNEYS.md §6.3).",
+  "milestones": [
+    {
+      "month": 1,
+      "nameKey": "phase_foundation",
+      "testId": "milestone_01"
+    }
+  ],
+  "phases": [
+    {
+      "id": "foundation",
+      "months": [
+        1,
+        2
+      ],
+      "topics": [
+        "reason_series",
+        "reason_coding",
+        "arith_basic",
+        "english_grammar"
+      ]
+    },
+    {
+      "id": "core",
+      "months": [
+        3,
+        4
+      ],
+      "topics": [
+        "reason_relations",
+        "arith_percent",
+        "gk_ap"
+      ]
+    },
+    {
+      "id": "practice",
+      "months": [
+        5,
+        5
+      ],
+      "topics": [
+        "__all__"
+      ]
+    },
+    {
+      "id": "mock",
+      "months": [
+        6,
+        6
+      ],
+      "topics": [
+        "__all__"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "reasoning",
+      "name": {
+        "en": "Reasoning",
+        "te": "రీజనింగ్"
+      }
+    },
+    {
+      "id": "arithmetic",
+      "name": {
+        "en": "Arithmetic",
+        "te": "అంకగణితం"
+      }
+    },
+    {
+      "id": "gk",
+      "name": {
+        "en": "General studies",
+        "te": "జనరల్ స్టడీస్"
+      }
+    },
+    {
+      "id": "english",
+      "name": {
+        "en": "English",
+        "te": "ఇంగ్లీష్"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "reason_series",
+      "subject": "reasoning",
+      "name": {
+        "en": "Number and letter series",
+        "te": "సంఖ్యా, అక్షర శ్రేణులు"
+      },
+      "weightPct": 12,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20
+    },
+    {
+      "id": "reason_coding",
+      "subject": "reasoning",
+      "name": {
+        "en": "Coding and decoding",
+        "te": "కోడింగ్, డీకోడింగ్"
+      },
+      "weightPct": 10,
+      "indicative": true,
+      "placementBucket": 2,
+      "minQuestions": 20
+    },
+    {
+      "id": "reason_relations",
+      "subject": "reasoning",
+      "name": {
+        "en": "Blood relations and directions",
+        "te": "రక్త సంబంధాలు, దిశలు"
+      },
+      "weightPct": 10,
+      "indicative": true,
+      "placementBucket": 2,
+      "minQuestions": 20
+    },
+    {
+      "id": "arith_basic",
+      "subject": "arithmetic",
+      "name": {
+        "en": "Number system and simplification",
+        "te": "సంఖ్యా వ్యవస్థ, సూక్ష్మీకరణ"
+      },
+      "weightPct": 20,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20
+    },
+    {
+      "id": "arith_percent",
+      "subject": "arithmetic",
+      "name": {
+        "en": "Percentage, ratio and interest",
+        "te": "శాతం, నిష్పత్తి, వడ్డీ"
+      },
+      "weightPct": 30,
+      "indicative": true,
+      "placementBucket": 3,
+      "minQuestions": 20
+    },
+    {
+      "id": "gk_ap",
+      "subject": "gk",
+      "name": {
+        "en": "Andhra Pradesh and Telangana basics",
+        "te": "ఆంధ్రప్రదేశ్, తెలంగాణ ప్రాథమికాంశాలు"
+      },
+      "weightPct": 10,
+      "indicative": true,
+      "placementBucket": 3,
+      "minQuestions": 20
+    },
+    {
+      "id": "english_grammar",
+      "subject": "english",
+      "name": {
+        "en": "Grammar and vocabulary",
+        "te": "వ్యాకరణం, పదజాలం"
+      },
+      "weightPct": 8,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20
+    }
+  ],
+  "rubricIds": [
+    "rb_reasoning_why",
+    "rb_arith_steps",
+    "rb_english_rule"
+  ]
+}

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
@@ -10,7 +12,10 @@ import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/goal_pack.dart';
+import 'goal_plan_providers.dart';
+import 'goal_plan_screen.dart';
 import 'goal_providers.dart';
+import 'goal_target_screen.dart';
 
 /// Pick a goal (docs/V2-JOURNEYS.md §2.2).
 ///
@@ -27,6 +32,7 @@ class GoalPickerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<GoalCatalogue> catalogue = ref.watch(goalCatalogueProvider);
+    final GoalSelection selection = ref.watch(goalSelectionProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.goalPickerTitle)),
@@ -56,6 +62,28 @@ class GoalPickerScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.lg),
+                // A learner who already has a goal should not have to re-pick it
+                // to reach the road map.
+                if (selection.hasGoal && selection.hasTarget) ...<Widget>[
+                  AppCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          l10n.planHorizonNote(AppConfig.planHorizonDays),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        AppButton(
+                          label: l10n.planTargetDate,
+                          onPressed: () =>
+                              context.go('$routeGoal/${GoalPlanScreen.routeName}'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                ],
                 if (active.isNotEmpty) ...<Widget>[
                   SectionHeader(title: l10n.goalPickerTitle),
                   const SizedBox(height: AppSpacing.sm),
@@ -139,11 +167,28 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
             const SizedBox(height: AppSpacing.md),
             AppButton(
               label: l10n.goalSelect,
-              onPressed: () {
-                // The picker only decides *which* goal; the target date and the
-                // plan come next (V2.2). Kept as a callback so the route wiring
-                // lives in one place.
-                Navigator.of(context).pop(goal.id);
+              onPressed: () async {
+                // Saving the goal starts the plan today: the start key comes from
+                // the 04:00 IST clock, never from a local DateTime.
+                await ref
+                    .read(goalSelectionProvider.notifier)
+                    .chooseGoal(goal.id);
+                if (!context.mounted) return;
+                // Straight to "when is the exam?" — a goal with no target date
+                // cannot produce a plan, so the two steps belong together.
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (BuildContext context) => const GoalTargetScreen(),
+                  ),
+                );
+                if (!context.mounted) return;
+                // Land on the plan, not back on the picker: the plan is the point
+                // of the flow. Back from here returns to the picker.
+                if (ref.read(goalSelectionProvider).hasTarget) {
+                  context.go('$routeGoal/${GoalPlanScreen.routeName}');
+                } else {
+                  Navigator.of(context).pop();
+                }
               },
             ),
           ] else ...<Widget>[

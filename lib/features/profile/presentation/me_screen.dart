@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
@@ -107,6 +108,18 @@ class MeScreen extends ConsumerWidget {
               padding: EdgeInsets.zero,
               child: Column(
                 children: <Widget>[
+                  // V2: the goal flow. Shown only when the build has goal packs,
+                  // so the school flavor keeps a four-row card with no dead entry.
+                  if (AppConfig.goalPacksEnabled) ...<Widget>[
+                    ListTile(
+                      leading: const Icon(Icons.flag_outlined),
+                      title: Text(l10n.goalPickerTitle),
+                      subtitle: Text(l10n.goalPickerSubtitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.go(routeGoal),
+                    ),
+                    const Divider(height: 1),
+                  ],
                   ListTile(
                     leading: const Icon(Icons.settings_outlined),
                     title: Text(l10n.meSettings),

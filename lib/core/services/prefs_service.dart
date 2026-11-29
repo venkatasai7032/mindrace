@@ -20,6 +20,17 @@ class PrefsService {
   static const String _kLastChildId = 'app.last_child_id';
   static const String _kPremium = 'app.premium_status';
 
+  // ---------------------------------------------------------------- V2 goals
+  // Device-local on purpose: a beta learner's chosen goal is not shared with a
+  // parent account yet (no `learners/{uid}` document until V2.6), and a goal is
+  // cheap to re-pick. Syncing it before the rules exist would need a Firestore
+  // change, which docs/V2-JOURNEYS.md §8 forbids for this build.
+  static const String _kGoalId = 'goal.id';
+  static const String _kGoalStartKey = 'goal.start_key';
+  static const String _kGoalTargetKey = 'goal.target_key';
+  static const String _kGoalPlacementLevel = 'goal.placement_level';
+  static const String _kGoalPlacementKey = 'goal.placement_key';
+
   /// `null` means "follow the device language".
   String? get languageCode => _prefs.getString(_kLanguage);
 
@@ -44,6 +55,40 @@ class PrefsService {
   Future<void> setPremiumJson(String json) => _prefs.setString(_kPremium, json);
 
   Future<void> clearPremium() => _prefs.remove(_kPremium);
+
+  /// The goal this device is working towards, e.g. `police_constable`.
+  String? get goalId => _prefs.getString(_kGoalId);
+
+  Future<void> setGoalId(String value) => _prefs.setString(_kGoalId, value);
+
+  /// Lap-date keys (`yyyyMMdd`), never a local `DateTime` (AGENT-HANDOFF §4b).
+  String? get goalStartKey => _prefs.getString(_kGoalStartKey);
+
+  Future<void> setGoalStartKey(String value) => _prefs.setString(_kGoalStartKey, value);
+
+  String? get goalTargetKey => _prefs.getString(_kGoalTargetKey);
+
+  Future<void> setGoalTargetKey(String value) => _prefs.setString(_kGoalTargetKey, value);
+
+  /// Placement is taken once per lap day; the level and the day it was taken on
+  /// are stored together so "take it again tomorrow" is enforceable offline.
+  String? get goalPlacementLevel => _prefs.getString(_kGoalPlacementLevel);
+
+  Future<void> setGoalPlacementLevel(String value) =>
+      _prefs.setString(_kGoalPlacementLevel, value);
+
+  String? get goalPlacementKey => _prefs.getString(_kGoalPlacementKey);
+
+  Future<void> setGoalPlacementKey(String value) =>
+      _prefs.setString(_kGoalPlacementKey, value);
+
+  Future<void> clearGoal() async {
+    await _prefs.remove(_kGoalId);
+    await _prefs.remove(_kGoalStartKey);
+    await _prefs.remove(_kGoalTargetKey);
+    await _prefs.remove(_kGoalPlacementLevel);
+    await _prefs.remove(_kGoalPlacementKey);
+  }
 
   /// Used on sign-out so a second parent on the same phone starts clean.
   Future<void> clearAccountScoped() async {

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "indicative": true,
+  "note": "Paraphrased topic names only. NOT copied from any notification or coaching material. Replace with verified titles when a reviewer checks the official notification.",
+  "topics": [
+    {
+      "id": "reason_series",
+      "name": {
+        "en": "Number and letter series",
+        "te": "సంఖ్యా, అక్షర శ్రేణులు"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "reason_coding",
+      "name": {
+        "en": "Coding and decoding",
+        "te": "కోడింగ్, డీకోడింగ్"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "reason_relations",
+      "name": {
+        "en": "Blood relations and directions",
+        "te": "రక్త సంబంధాలు, దిశలు"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "arith_basic",
+      "name": {
+        "en": "Number system and simplification",
+        "te": "సంఖ్యా వ్యవస్థ, సూక్ష్మీకరణ"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "arith_percent",
+      "name": {
+        "en": "Percentage, ratio and interest",
+        "te": "శాతం, నిష్పత్తి, వడ్డీ"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "gk_ap",
+      "name": {
+        "en": "Andhra Pradesh and Telangana basics",
+        "te": "ఆంధ్రప్రదేశ్, తెలంగాణ ప్రాథమికాంశాలు"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    },
+    {
+      "id": "english_grammar",
+      "name": {
+        "en": "Grammar and vocabulary",
+        "te": "వ్యాకరణం, పదజాలం"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased from public exam-syllabus topic lists"
+    }
+  ]
+}

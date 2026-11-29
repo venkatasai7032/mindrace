@@ -64,13 +64,17 @@ class Checker:
         self.drafts = 0
         self.reviewed = 0
         self.stems: dict[str, str] = {}
+        # The catalogue sits beside the pack folders (docs/V2-JOURNEYS.md §1.1:
+        # goals/index.json -> goals/<pack>/*.json). It used to be looked up inside
+        # the pack folder, which the shipped layout could never satisfy.
+        self.catalogue_path: pathlib.Path = pack_dir.parent / "index.json"
 
     # ------------------------------------------------------------------ helpers
     def fail(self, message: str) -> None:
         self.problems.append(f"{self.pack_dir.name}: {message}")
 
-    def load(self, name: str) -> dict:
-        path = self.pack_dir / name
+    def load(self, name: str, base: pathlib.Path | None = None) -> dict:
+        path = (base or self.pack_dir) / name
         if not path.exists():
             return {}
         try:
@@ -109,13 +113,13 @@ class Checker:
 
     # --------------------------------------------------------------------- index
     def check_index(self) -> dict[str, dict]:
-        index_path = self.pack_dir / "index.json"
+        index_path = self.catalogue_path
         if not index_path.exists():
-            self.fail("index.json: missing")
+            self.fail(f"{index_path.parent.name}/index.json: missing")
             return {}
         if index_path.stat().st_size > MAX_INDEX_BYTES:
-            self.fail(f"index.json: {index_path.stat().st_size} bytes > {MAX_INDEX_BYTES}")
-        index = self.load("index.json")
+            self.fail(f"{index_path.parent.name}/index.json: {index_path.stat().st_size} bytes > {MAX_INDEX_BYTES}")
+        index = self.load("index.json", base=self.catalogue_path.parent)
         if index.get("schemaVersion") != 1:            # V1
             self.fail(f"index.json: schemaVersion must be 1, got {index.get('schemaVersion')!r}")
         goals = index.get("goals")
@@ -562,6 +566,8 @@ class Checker:
     def run(self) -> list[str]:
         index = self.check_index()
         entry = index.get(self.pack_dir.name, {})
+        if not entry:
+            self.fail(f"index.json: no entry for pack {self.pack_dir.name!r}")
         ctx = self.check_pack(entry)
         self.check_syllabus()
         self.check_questions(ctx)
