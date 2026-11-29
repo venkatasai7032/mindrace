@@ -98,11 +98,12 @@ in order of likelihood:
 4. **Strict-mode complaints** — `analysis_options.yaml` enables `strict-casts`, `strict-inference`,
    `strict-raw-types`, plus `unawaited_futures` and `use_build_context_synchronously` (the last one
    bites in every `await` → `context` sequence).
-5. Then real logic. The domain layer is pure Dart with ~290 cases against it, so logic failures
+5. Then real logic. The domain layer is pure Dart with ~420 cases against it, so logic failures
    are rarer than wiring failures — but not impossible (see §4b).
 
-**Documented vs actual numbers:** **286 `test(` + 3 `testWidgets(` = 290**, across 35 dart files in
-`test/`. Corrected 28 Nov 2026 after the timezone fix added cases.
+**Documented vs actual numbers:** **415 `test(` + 3 `testWidgets(` = 418**, across 46 dart files in
+`test/`. Corrected 29 Nov 2026, after V2.0–V2.7 added 128 cases. **None of the V2 cases have ever
+been executed** — see `docs/V2-VERIFY-CHECKLIST.md`.
 
 **First real run (28 Nov 2026, Flutter 3.38.9, Windows, IST): 282 passed, 5 failed.** All five are
 fixed; two of them were *production* bugs, not test bugs. The lesson is in §4b.
@@ -237,8 +238,16 @@ code; do not list "500 questions" anywhere until `tool/build_content.py` prints 
 
 ## 10. What the next chat should do, in order
 
-1. `git fetch origin` → confirm where `dc5ea1a`+ lives → get the session branch onto it (§1 warning).
-2. Run the two sandbox checks (`check_project.py`, `build_content.py --check`) to confirm a clean base.
+> **NEXT STEP (as of V2.7, 29 Nov 2026):** V2.0–V2.7 are all built and pushed on
+> `arena/c4e34b0f-mindrace` (head `4de99c8`). **Nothing has been compiled or run.** The immediate
+> job is not more code — it is `docs/V2-VERIFY-CHECKLIST.md` §1: `flutter gen-l10n`, `flutter
+> analyze`, `flutter test` in four timezones, then the eight screen walks. Fix what breaks before
+> adding a ninth feature. The two known blockers before a real parent touches this are in that
+> document §4: `learners/{uid}/topicStats` (a rules change) and the `ssc_gd` shared-bank loader.
+
+1. `git fetch origin` → confirm where the session branch is → get the checkout onto it (§1 warning).
+2. Run the three sandbox checks (`check_project.py`, `build_content.py --check`,
+   `test/goal_pack_validator_test.py`) to confirm a clean base.
 3. **Wait for the founder's `flutter analyze` output** (Windows, Flutter 3.38.9). Do not guess.
 4. Triage analyze output: group by file, decide code-vs-config, fix in small pushes with a one-line
    reason each. Then `flutter test` output arrives — triage the same way, and **never** edit a test to
@@ -259,6 +268,13 @@ code; do not list "500 questions" anywhere until `tool/build_content.py` prints 
 - [ ] No brand fonts bundled yet (`pubspec.yaml` fonts block is commented out) → Telugu may render
       with the system font; device check needed
 - [ ] Real-device profile run on a low-end phone (Redmi 9A class) before beta
+- [ ] **V2: nothing compiled.** 418 cases counted, 0 executed. See `docs/V2-VERIFY-CHECKLIST.md`
+- [ ] **V2: `learners/{uid}/topicStats` is required before a real parent sees readiness** —
+      the counters are device-local today, so a reinstall wipes measured progress
+- [ ] **V2: `ssc_gd` shares three topics from `police_constable` by declaration only** — the
+      loader does not merge a shared bank yet, so those topics have no questions
+- [ ] **V2: 524 questions are drafts.** No reviewer has read one line of them; the Telugu is
+      agent-written and literal
 
 ---
 

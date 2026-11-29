@@ -235,7 +235,11 @@ Blaze plan, and receipt verification needs a server.
 
 | # | File | What's inside |
 |---|---|---|
-| — | [`docs/V2-JOURNEYS.md`](docs/V2-JOURNEYS.md) | **Design only (no code): goal packs, placement, roadmap, readiness, pack 1 = Police Constable** |
+| — | [`docs/V2-JOURNEYS.md`](docs/V2-JOURNEYS.md) | The V2 design: goal packs, placement, roadmap, readiness, pack 1 = Police Constable |
+| — | [`docs/V2-DECISIONS.md`](docs/V2-DECISIONS.md) | The decisions that shaped V2 (two flavors, 30-day promise, draft-only content) and where they can be overruled |
+| — | [`docs/V2-FLAVORS.md`](docs/V2-FLAVORS.md) | One codebase, two apps: `in.mindrace.app` (Kids) vs `in.mindrace.goals` (18+), the Gradle block, two Data Safety forms |
+| — | [`docs/V2-CONTENT-SCALE.md`](docs/V2-CONTENT-SCALE.md) | What a second/third exam pack actually costs, and the two things that would make that number a lie |
+| — | [`docs/V2-VERIFY-CHECKLIST.md`](docs/V2-VERIFY-CHECKLIST.md) | **Read before trusting any of V2**: analyze/test commands, 8 device walks, rules/emulator, blockers |
 | — | [`docs/AGENT-HANDOFF.md`](docs/AGENT-HANDOFF.md) | **Start here in a new chat**: branch map, what has never been compiled, the earn table, the three off switches, the TODO list |
 | 00 | [`docs/00-product-spec.md`](docs/00-product-spec.md) | Vision, personas, the Lap, economy, features, metrics, risks, roadmap |
 | 01 | [`docs/01-user-flows.md`](docs/01-user-flows.md) | Onboarding/consent, daily loop, quiz, games, SRS, paywall, deletion |
