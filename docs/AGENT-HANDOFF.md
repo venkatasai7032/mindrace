@@ -98,12 +98,15 @@ in order of likelihood:
 4. **Strict-mode complaints** — `analysis_options.yaml` enables `strict-casts`, `strict-inference`,
    `strict-raw-types`, plus `unawaited_futures` and `use_build_context_synchronously` (the last one
    bites in every `await` → `context` sequence).
-5. Then real logic. The domain layer is pure Dart with ~420 cases against it, so logic failures
+5. Then real logic. The domain layer is pure Dart with ~455 cases against it, so logic failures
    are rarer than wiring failures — but not impossible (see §4b).
 
-**Documented vs actual numbers:** **415 `test(` + 3 `testWidgets(` = 418**, across 46 dart files in
-`test/`. Corrected 29 Nov 2026, after V2.0–V2.7 added 128 cases. **None of the V2 cases have ever
-been executed** — see `docs/V2-VERIFY-CHECKLIST.md`.
+**Documented vs actual numbers:** **452 `test(` + 3 `testWidgets(` = 455**, across 50 dart files
+in `test/`. Counted from the source, not from a run. The 282 that passed on 28 Nov are the only
+ones ever executed; **the other 173 have never run** — see `docs/V2-VERIFY-CHECKLIST.md`.
+
+Per directory (counted 29 Nov 2026): analytics 9, content 12, games 33, goal 86, lap 66, learn 29,
+learner 7, mastery 31, mock 18, premium 35, progress 24, quiz 46, reminders 24, teacher 4, widget 3.
 
 **First real run (28 Nov 2026, Flutter 3.38.9, Windows, IST): 282 passed, 5 failed.** All five are
 fixed; two of them were *production* bugs, not test bugs. The lesson is in §4b.
@@ -268,7 +271,7 @@ code; do not list "500 questions" anywhere until `tool/build_content.py` prints 
 - [ ] No brand fonts bundled yet (`pubspec.yaml` fonts block is commented out) → Telugu may render
       with the system font; device check needed
 - [ ] Real-device profile run on a low-end phone (Redmi 9A class) before beta
-- [ ] **V2: nothing compiled.** 418 cases counted, 0 executed. See `docs/V2-VERIFY-CHECKLIST.md`
+- [ ] **V2: nothing compiled.** 455 cases counted, 0 executed. See `docs/V2-VERIFY-CHECKLIST.md`
 - [ ] **V2: `learners/{uid}/topicStats` is required before a real parent sees readiness** —
       the counters are device-local today, so a reinstall wipes measured progress
 - [ ] **V2: `ssc_gd` shares three topics from `police_constable` by declaration only** — the
@@ -305,7 +308,7 @@ permissions, icon/splash config, and the reminder adapter's six wiring steps).
 **Nothing was executed in this sandbox.** No Flutter SDK, no Java/emulator. So:
 
 ```bash
-flutter test                                # 451 Dart cases, all hand-calculated expectations
+flutter test                                # 455 Dart cases (452 test + 3 testWidgets)
 cd test/rules && npm install && npm test    # 53 rules cases
 flutter analyze
 ```
@@ -326,3 +329,53 @@ spec, so a mismatch is information either way.
 
 **Do not** add `flutter_local_notifications` without doing §4 in the same change. The no-op
 returns `false` on purpose so the UI cannot lie.
+
+---
+
+## FINAL — what is unverified, and what is risky (29 Nov 2026)
+
+This is the honest closing statement. It supersedes anything above that sounds more confident.
+
+### Never executed (not "probably fine" — never run)
+
+| Thing | Count | Why it matters |
+|---|---|---|
+| `flutter analyze` | whole repo | Invalid Dart exists only in the sense that nobody has asked a compiler |
+| `test/` Dart cases | **455** (452 `test` + 3 `testWidgets`) | 282 ran once on 28 Nov; the other **173 never have** |
+| `test/rules/` cases | **53** | Needs Java + the Firestore emulator |
+| `flutter gen-l10n` | 435 keys × 2 locales | The generated classes every screen imports do not exist until this runs |
+| Any screen rendering | 8 V2 screens + `/me/help` + the reminder row | Never drawn on any device |
+| Firestore writes | every repository method | `record()`, `register()`, `completeTask()` have never written to a live or emulated database |
+| Offline path | `OfflineNotice` | The `isFromCache` transition has never been observed |
+| Timezone claims | reminder maths | The 15 cases say IST, but no run has happened under a non-IST `TZ` |
+
+### Known risks, ranked by what they would cost
+
+1. **Compile errors on first build.** Highest probability by far. The mitigation is that the code was
+   read line by line in a dedicated review pass that found 8 defects — but reading is not compiling.
+2. **`android/` does not exist in git.** No build is reproducible from a clean clone.
+3. **Rules never executed.** Unverified authorization is worse than unverified code, because it is
+   the only thing between a modified client and another family's data.
+4. **Content is 100% draft** (524 items). Correct by design — it is hidden — but it means the app has
+   *no shippable content* today.
+5. **Telugu is machine-translated.** Ships as translated-sounding Telugu until a native speaker
+   rewrites it.
+6. **5 unfilled placeholders** in the hosted policies (`[LEGAL ENTITY NAME]`, `[REGISTERED ADDRESS]`,
+   `[GRIEVANCE PHONE]` ×2). Publishing with these is a false statement to a regulator.
+7. **Two 18+ gates use `request.time.year()`** — same accessor in both, so they fail together. Verify
+   on the emulator before prod rather than trusting the reading.
+8. **No notification adapter.** `AppConfig.remindersEnabled = false` and the no-op returns `false`,
+   so the UI cannot lie — but the feature is not shippable as-is.
+9. **Child `topicStats` has no collection.** An architecture decision, not a bug.
+10. **`ssc_gd` held back** (`selectable: false`) until the shared-bank loader merge lands.
+
+### Two defects found while writing this page (worth recording)
+
+* A review-pass edit **silently dropped the `request.time.year() - birthYear >= 18` condition** from
+  the `learners` block while reverting a speculative change: the comments stayed, the check did not.
+  A guard that reads as present but is not. Restored, and the two gates are again identical.
+* `docs/GAP-LIST.md` said "418 cases" and `RELEASE-BUILD.md` said 441 — both stale. Counts are now
+  generated from the source tree, not carried forward by hand.
+
+The lesson is the same one §4b records: **a comment claiming a check exists is not a check.** Verify
+the condition, not the sentence next to it.

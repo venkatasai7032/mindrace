@@ -39,9 +39,19 @@ children.
 | Purchase token hash | Google Play | Verifying a subscription, tax records | 8 years (Indian tax law) |
 | Device model, OS, app version, crash traces | Device | Fixing crashes | 90 days |
 | Notification token | Device | Reminders you asked for | Until you turn reminders off or delete the account |
+| Per-topic practice counters (`learners/{uid}/topicStats`) — attempts and correct per topic | The app, while you practise | Showing a practice-readiness percentage. **Not** used for advertising or ranking | Account life |
+| Goal interest: your parent ID + which goal you asked about (`goalInterests`) | Parent, when you tap "tell me when this is ready" | Knowing which exam pack to build next. No name, no child, no free text | Until the pack ships, then deleted |
 
 **We never collect:** contacts, photos, camera, microphone, precise location, SMS,
 calendar, health data, the Android advertising ID (AAID), or an IMEI.
+
+> **Added 29 Nov 2026, when the rules changed.** Two collections were added to
+> `firestore.rules` this round: `learners/**` (the 18+ self-serve path, shipped with its feature
+> flag **off**, so nothing writes there today) and `goalInterests/**` (the "notify me" counter,
+> written only when a parent taps the button). Both are in the table above because a policy that
+> lists what the *spec* collects and not what the *rules allow* is the kind of gap a regulator
+> reads as a misstatement. `learners/**` has no live writer, so if you never enable that flag you
+> may remove its row — but remove it from the rules too, or the two disagree.
 
 ## 4. Children's data
 

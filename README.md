@@ -241,6 +241,8 @@ Blaze plan, and receipt verification needs a server.
 | — | [`docs/V2-CONTENT-SCALE.md`](docs/V2-CONTENT-SCALE.md) | What a second/third exam pack actually costs, and the two things that would make that number a lie |
 | — | [`docs/RELEASE-BUILD.md`](docs/RELEASE-BUILD.md) | Signing, minSdk, the permission list, icon/splash config, and the reminder wiring that is deliberately unfinished |
 | — | [`docs/GAP-LIST.md`](docs/GAP-LIST.md) | Spec vs code, row by row, with who can finish each gap and what a beta actually needs |
+| — | [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md) | Every human-only task between here and the Play Store, **in dependency order**, with the exact commands |
+| — | [`docs/NEXT-AI-HANDOFF.md`](docs/NEXT-AI-HANDOFF.md) | A paste-ready prompt for a fresh AI session: repo state, rules, known risks, next steps |
 | — | [`docs/V2-VERIFY-CHECKLIST.md`](docs/V2-VERIFY-CHECKLIST.md) | **Read before trusting any of V2**: analyze/test commands, 8 device walks, rules/emulator, blockers |
 | — | [`docs/AGENT-HANDOFF.md`](docs/AGENT-HANDOFF.md) | **Start here in a new chat**: branch map, what has never been compiled, the earn table, the three off switches, the TODO list |
 | 00 | [`docs/00-product-spec.md`](docs/00-product-spec.md) | Vision, personas, the Lap, economy, features, metrics, risks, roadmap |

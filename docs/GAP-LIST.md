@@ -53,7 +53,7 @@ read is required (store listing, reviewer, emulator run, device).
 - **Firestore rules were not edited at all before this round.** The earn table, consent flow and
   existing `parents/**` matchers are untouched; `rules` additions are new `learners` and
   `goalInterest` blocks only.
-- **Nothing here is compiled.** 418 Dart cases counted, 0 executed. This table describes what the
+- **Nothing here is compiled.** 455 Dart cases counted, 0 executed. This table describes what the
   CODE is, not what the app does.
 
 
@@ -94,6 +94,6 @@ against the rule text and will need one review pass on a laptop. That is rows 1â
 risk, and it is one command each:
 
 ```bash
-flutter test                                   # 451 cases
+flutter test                                   # 455 cases
 cd test/rules && npm install && npm test       # 53 cases (18 learners + 10 interests + 25 existing)
 ```

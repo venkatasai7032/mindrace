@@ -179,7 +179,7 @@ firebase emulators:exec --only firestore "cd rules_test && npm test"
 | Area | State |
 |---|---|
 | All Dart in `lib/features/{goal,mastery,mock,learner}` | **never compiled** |
-| All Dart in `test/{goal,mastery,mock,learner}` | **never run** (418 cases counted, 0 executed) |
+| All Dart in `test/{goal,mastery,mock,learner,reminders}` | **never run** (455 cases counted, 0 executed) |
 | `flutter analyze` | never run on V2 |
 | Screens 1–8 above | never rendered |
 | Widget/router tests | `computeRedirect` was NOT extended for goals — the goal flow is reached from Me, so the redirect function is untouched |
@@ -188,3 +188,46 @@ firebase emulators:exec --only firestore "cd rules_test && npm test"
 | GK facts | paraphrased, needs a reviewer and a dated source |
 | XP behaviour | the call shape matches `LearnRepository.awardPractice` as read, never executed |
 | Firebase anything | not run; emulator not started |
+| **Round 5 rules** (`learners/**`, `goalInterests`) | **never run** — 28 written cases + 25 existing; needs Java + `cd test/rules && npm install && npm test` |
+| **`OfflineNotice`** | never rendered; the `isFromCache` path has never been observed on a device |
+| **Reminder Settings row** | never rendered; the refusal snackbar path has never been seen |
+| **`/me/help`** | never rendered |
+| **`TopicStatsRepository`** | `join` is unit-tested; `record()` has never written to Firestore (needs an emulator) |
+| **`goalInterests` write** | never written end to end; the create-once rule is tested but the client path is not |
+
+---
+
+## 7. Round 5 — the five commands that close the gap
+
+Nothing below was executed in the sandbox that wrote it (no Flutter SDK, no Java). Run in this
+order; each is independent.
+
+```bash
+# 1. the whole Dart suite (455 cases)
+flutter gen-l10n && flutter test
+
+# 2. static analysis, including strict-casts / strict-inference / unawaited_futures
+flutter analyze
+
+# 3. the two timezones, which is what the reminder maths claims to be immune to
+TZ=Asia/Kolkata flutter test
+TZ=America/New_York flutter test          # if a case fails here, a local DateTime slipped in
+
+# 4. the rules suites (53 cases: 25 phase 7 + 18 learners + 10 goalInterests)
+cd test/rules && npm install && firebase emulators:exec \
+  --only firestore --project mindrace-test "npm test"
+
+# 5. the content gates
+python3 tool/check_project.py && python3 tool/check_goal_pack.py
+```
+
+**What a failure means**, in priority order:
+
+1. `flutter analyze` errors → the code is wrong; fix it, don't relax the lint.
+2. A reminder test failing only under `TZ=America/New_York` → a local `DateTime` escaped; grep
+   `DateTime.now()` in `lib/`.
+3. A rules case failing → read the rule before the test. Every case maps to a line in
+   `firestore.rules`; the rule is the one that protects the data.
+4. A Dart expectation disagreeing with the code → read both and decide which is wrong. The
+   expectations were hand-worked from the spec, so a mismatch is information either way.
+5. A content gate failing → do not ship that pack; `selectable: false` is the escape hatch.

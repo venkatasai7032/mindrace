@@ -152,7 +152,7 @@ honest, a half-rendered one is not.
 ```bash
 flutter gen-l10n
 flutter analyze
-flutter test                                   # 441 cases
+flutter test                                   # 455 cases
 TZ=Asia/Kolkata flutter test
 TZ=America/New_York flutter test
 python3 tool/check_project.py
