@@ -129,10 +129,13 @@ class GoalPackRepository {
     return const <String, ExplainBackRubric>{};
   }
 
-  Future<PlacementPaper> loadPlacement(String goalId) async {
+  Future<PlacementPaper> loadPlacement(String goalId, {Map<String, GoalQuestion>? bank}) async {
     try {
       final String raw = await _raw('$goalId/placement.json');
-      return PlacementPaper.fromMap(_decodeMap(raw));
+      final Map<String, dynamic> map = _decodeMap(raw);
+      return bank == null
+          ? PlacementPaper.fromMap(map)
+          : PlacementPaper.fromMapWithBank(map, bank);
     } catch (_) {
       // see loadCatalogue
     }
@@ -147,13 +150,22 @@ class GoalPackRepository {
 
   /// Mock papers, newest first in file order. Missing files are skipped, so a
   /// pack with no mocks simply has none — never an error.
-  Future<List<MockPaper>> loadMocks(String goalId, {required int fullLength}) async {
+  Future<List<MockPaper>> loadMocks(
+    String goalId, {
+    required int fullLength,
+    Map<String, GoalQuestion>? bank,
+  }) async {
     final List<MockPaper> out = <MockPaper>[];
     for (int i = 1; i <= maxMockFiles; i++) {
       final String name = 'mock_${i < 10 ? '0$i' : i}.json';
       try {
         final String raw = await _raw('$goalId/mocks/$name');
-        out.add(MockPaper.fromMap(_decodeMap(raw), fullLength: fullLength));
+        final Map<String, dynamic> map = _decodeMap(raw);
+        out.add(
+          bank == null
+              ? MockPaper.fromMap(map, fullLength: fullLength)
+              : MockPaper.fromMapWithBank(map, fullLength: fullLength, bank: bank),
+        );
       } catch (_) {
         // Not present (or unreadable): stop at the first gap. The validator
         // requires contiguous numbering, so there cannot be a later file.
@@ -174,7 +186,13 @@ class GoalPackRepository {
     final List<GoalQuestion> questions = await loadQuestions(goalId);
     final List<GoalLesson> lessons = await loadLessons(goalId);
     final Map<String, ExplainBackRubric> rubrics = await loadRubrics(goalId);
-    final PlacementPaper rawPlacement = await loadPlacement(goalId);
+    // V16: placement and mock files normally carry refs, so the bank has to exist
+    // before they are read.
+    final Map<String, GoalQuestion> bank = <String, GoalQuestion>{
+      for (final GoalQuestion question in questions) question.id: question,
+    };
+    final PlacementPaper rawPlacement =
+        await loadPlacement(goalId, bank: bank);
     // The placement paper is a list of questions too, so it needs the SAME draft
     // gate. Filtering only `questions` would have shown a child 15 unreviewed
     // placement items while claiming drafts were hidden.
@@ -186,7 +204,8 @@ class GoalPackRepository {
                 .toList(growable: false),
           );
 
-    final List<MockPaper> rawMocks = await loadMocks(goalId, fullLength: 0);
+    final List<MockPaper> rawMocks =
+        await loadMocks(goalId, fullLength: 0, bank: bank);
     // A mock is draft if ANY question in it is draft, and drafts are hidden
     // exactly like questions — a child must not sit a paper made of unreviewed
     // items just because it arrived in a different file.

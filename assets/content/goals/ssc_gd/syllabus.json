@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "indicative": true,
+  "note": "Paraphrased topic names only, NOT copied from any notification.",
+  "topics": [
+    {
+      "id": "ga_india",
+      "name": {
+        "en": "India: basic facts",
+        "te": "భారతదేశం: ప్రాథమికాంశాలు"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased"
+    },
+    {
+      "id": "english_basics",
+      "name": {
+        "en": "Basic grammar",
+        "te": "ప్రాథమిక వ్యాకరణం"
+      },
+      "indicative": true,
+      "sourceNote": "paraphrased"
+    },
+    {
+      "id": "reason_series",
+      "name": {
+        "en": "Series",
+        "te": "శ్రేణి"
+      },
+      "indicative": true,
+      "sourceNote": "shared from police_constable"
+    },
+    {
+      "id": "arith_basic",
+      "name": {
+        "en": "Number system",
+        "te": "సంఖ్యా వ్యవస్థ"
+      },
+      "indicative": true,
+      "sourceNote": "shared from police_constable"
+    }
+  ]
+}

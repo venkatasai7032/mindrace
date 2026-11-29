@@ -83,6 +83,26 @@ class Checker:
             self.fail(f"{name}: invalid JSON ({error})")
             return {}
 
+    def resolve(self, question: object) -> dict | None:
+        """`{"ref": "<bank id>"}` -> the bank question, or None if unknown.
+
+        An inline question is returned as-is. Used by every file that may point at
+        the bank instead of copying it (V16).
+        """
+        if not isinstance(question, dict):
+            return None
+        ref = question.get("ref")
+        if ref is None:
+            return question
+        if not hasattr(self, "_bank_cache"):
+            data = self.load("questions.json")
+            self._bank_cache = {
+                q.get("id"): q
+                for q in (data.get("questions") or [])
+                if isinstance(q, dict) and isinstance(q.get("id"), str)
+            }
+        return self._bank_cache.get(ref)
+
     def text(self, value: object, where: str) -> bool:
         """V3: bilingual text, both sides non-empty."""
         if not isinstance(value, dict):
@@ -341,6 +361,48 @@ class Checker:
         self.claims(data, "questions.json")
 
     # ----------------------------------------------------------------- placement
+    def check_reuse(self, ctx: dict) -> None:
+        """V16: a test that claims to reuse the bank must reference it by id.
+
+        `questions.json` is the bank. A placement question is allowed to be shown
+        with the fields inline (a learner meets it cold), but a WEEKLY TEST, a
+        MILESTONE or a MOCK that carries its own copy of a question is a second
+        copy of content that has to be reviewed twice and can drift: fixing the
+        bank leaves the mock wrong. Those must use {"ref": "<bank id>"}.
+
+        This rule exists because the plan in docs/V2-JOURNEYS.md §5.2 budgets
+        weekly tests as "reusing bank" — the schema had no way to express it, so
+        the budget and the file format disagreed.
+        """
+        bank_data = self.load("questions.json")
+        bank = {
+            q.get("id")
+            for q in (bank_data.get("questions") or [])
+            if isinstance(q, dict) and isinstance(q.get("id"), str)
+        }
+        for name in ("placement.json", "mocks/mock_*.json"):
+            if name.startswith("mocks/"):
+                files = sorted(self.pack_dir.glob("mocks/mock_*.json"))
+            else:
+                path = self.pack_dir / name
+                files = [path] if path.exists() else []
+            for path in files:
+                data = self.load(path.name, base=path.parent) if path.exists() else {}
+                for i, q in enumerate(data.get("questions") or []):
+                    if not isinstance(q, dict):
+                        continue
+                    where = f"{path.name}[{i}]"
+                    ref = q.get("ref")
+                    if ref is not None:
+                        if ref not in bank:
+                            self.fail(f"{where}: ref {ref!r} is not in questions.json")
+                        continue
+                    if q.get("id") in bank:
+                        self.fail(
+                            f"{where}: duplicates bank question {q.get('id')!r} inline; "
+                            f"use {{\"ref\": \"{q.get('id')}\"}} so the copy cannot drift"
+                        )
+
     def check_placement(self, ctx: dict) -> None:
         data = self.load("placement.json")
         questions = data.get("questions")
@@ -353,10 +415,15 @@ class Checker:
         seen: set[str] = set()
         buckets: set[int] = set()
         tiers = {1: 0, 2: 0, 3: 0}
-        for i, q in enumerate(questions):
+        for i, raw_q in enumerate(questions):
             where = f"placement.json[{i}]"
-            if not isinstance(q, dict):
+            if not isinstance(raw_q, dict):
                 self.fail(f"{where}: not an object")
+                continue
+            # V16: placement entries are refs into the bank by default.
+            q = self.resolve(raw_q)
+            if q is None:
+                self.fail(f"{where}: ref {raw_q.get('ref')!r} is not in questions.json")
                 continue
             qid = q.get("id")
             if not isinstance(qid, str) or not qid:
@@ -512,9 +579,15 @@ class Checker:
                     self.fail(f"{where}: sections total {total} != questionCount {declared}")
             ids: set[str] = set()
             tiers = {1: 0, 2: 0, 3: 0}
-            for i, q in enumerate(questions):
-                if not isinstance(q, dict):
+            for i, raw_q in enumerate(questions):
+                if not isinstance(raw_q, dict):
                     self.fail(f"{where}[{i}]: not an object")
+                    continue
+                # V16: a mock may REFER to the bank instead of copying it. Resolve
+                # first, then every check below operates on the real question.
+                q = self.resolve(raw_q)
+                if q is None:
+                    self.fail(f"{where}[{i}]: ref {raw_q.get('ref')!r} is not in questions.json")
                     continue
                 qid = q.get("id")
                 if isinstance(qid, str):
@@ -575,6 +648,7 @@ class Checker:
         self.check_lessons(ctx)
         self.check_rubrics(ctx)
         self.check_mocks(ctx)
+        self.check_reuse(ctx)
         self.check_size()
         return self.problems
 

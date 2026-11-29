@@ -292,10 +292,37 @@ class ExplainBackRubric {
 }
 
 /// The placement paper: fixed order, mixed difficulty (validator V8).
+///
+/// Entries are usually `{"ref": "<bank id>"}` (validator V16), so the paper has no
+/// second copy of a question to drift from the bank.
 class PlacementPaper {
   const PlacementPaper({required this.questions});
 
   final List<GoalQuestion> questions;
+
+  /// Build from the file with the bank available for `ref` resolution. An
+  /// unresolvable ref is DROPPED rather than parsed as an empty question: a blank
+  /// placement item is worse than a shorter paper.
+  factory PlacementPaper.fromMapWithBank(
+    Map<String, dynamic> map,
+    Map<String, GoalQuestion> bank,
+  ) {
+    final List<dynamic> raw =
+        map['questions'] is List ? map['questions'] as List<dynamic> : <dynamic>[];
+    final List<GoalQuestion> resolved = <GoalQuestion>[];
+    for (final dynamic item in raw) {
+      if (item is! Map) continue;
+      final Map<String, dynamic> entry = item.cast<String, dynamic>();
+      final Object? ref = entry['ref'];
+      if (ref is String) {
+        final GoalQuestion? question = bank[ref];
+        if (question != null) resolved.add(question);
+        continue;
+      }
+      resolved.add(GoalQuestion.fromMap(entry));
+    }
+    return PlacementPaper(questions: List<GoalQuestion>.unmodifiable(resolved));
+  }
 
   bool get isEmpty => questions.isEmpty;
   int get length => questions.length;

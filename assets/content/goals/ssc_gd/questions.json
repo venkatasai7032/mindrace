@@ -1,0 +1,1431 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29",
+  "note": "DRAFT. 40 own questions (general awareness + English). Reasoning and arithmetic are NOT duplicated: pack.json.sharedBank points at police_constable, which is the §5 scaling argument.",
+  "questions": [
+    {
+      "id": "ssc_q0001",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q1: The currency of india is:",
+        "te": "Q1: భారతదేశ కరెన్సీ:"
+      },
+      "options": {
+        "en": [
+          "Rupee",
+          "Taka",
+          "Dinar",
+          "Ringgit"
+        ],
+        "te": [
+          "Rupee",
+          "Taka",
+          "Dinar",
+          "Ringgit"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Rupee is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Rupee సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0002",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q2: The national sport recognised by the government of india is:",
+        "te": "Q2: భారత ప్రభుత్వం గుర్తించిన జాతీయ క్రీడ:"
+      },
+      "options": {
+        "en": [
+          "Cricket",
+          "Hockey",
+          "Kabaddi",
+          "Football"
+        ],
+        "te": [
+          "Cricket",
+          "Hockey",
+          "Kabaddi",
+          "Football"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "Hockey is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Hockey సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0003",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q3: The number of players in a kabaddi team on court is:",
+        "te": "Q3: కబడ్డీ జట్టులో మైదానంలో ఉండే ఆటగాళ్ల సంఖ్య:"
+      },
+      "options": {
+        "en": [
+          "8",
+          "6",
+          "7",
+          "9"
+        ],
+        "te": [
+          "8",
+          "6",
+          "7",
+          "9"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "7 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "7 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0004",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q4: The headquarters of the reserve bank of india is:",
+        "te": "Q4: రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా ప్రధాన కార్యాలయం:"
+      },
+      "options": {
+        "en": [
+          "Chennai",
+          "Delhi",
+          "Kolkata",
+          "Mumbai"
+        ],
+        "te": [
+          "Chennai",
+          "Delhi",
+          "Kolkata",
+          "Mumbai"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Mumbai is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Mumbai సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0005",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q5: The year the indian constitution came into force is:",
+        "te": "Q5: భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "1950",
+          "1947",
+          "1949",
+          "1952"
+        ],
+        "te": [
+          "1950",
+          "1947",
+          "1949",
+          "1952"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "1950 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "1950 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0006",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q6: The longest river in india is:",
+        "te": "Q6: భారతదేశంలో అతి పొడవైన నది:"
+      },
+      "options": {
+        "en": [
+          "Godavari",
+          "Ganga",
+          "Brahmaputra",
+          "Narmada"
+        ],
+        "te": [
+          "Godavari",
+          "Ganga",
+          "Brahmaputra",
+          "Narmada"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "Ganga is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Ganga సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0007",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q7: choose the correct answer — the currency of India.",
+        "te": "Q7: సరైన జవాబు ఎంచుకోండి — భారతదేశ కరెన్సీ."
+      },
+      "options": {
+        "en": [
+          "Ringgit",
+          "Taka",
+          "Dinar",
+          "Rupee"
+        ],
+        "te": [
+          "Ringgit",
+          "Taka",
+          "Dinar",
+          "Rupee"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Rupee is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Rupee సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0008",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q8: choose the correct answer — the national sport recognised by the Government of India.",
+        "te": "Q8: సరైన జవాబు ఎంచుకోండి — భారత ప్రభుత్వం గుర్తించిన జాతీయ క్రీడ."
+      },
+      "options": {
+        "en": [
+          "Hockey",
+          "Cricket",
+          "Kabaddi",
+          "Football"
+        ],
+        "te": [
+          "Hockey",
+          "Cricket",
+          "Kabaddi",
+          "Football"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Hockey is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Hockey సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0009",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q9: choose the correct answer — the number of players in a kabaddi team on court.",
+        "te": "Q9: సరైన జవాబు ఎంచుకోండి — కబడ్డీ జట్టులో మైదానంలో ఉండే ఆటగాళ్ల సంఖ్య."
+      },
+      "options": {
+        "en": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "te": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "7 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "7 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0010",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q10: choose the correct answer — the headquarters of the Reserve Bank of India.",
+        "te": "Q10: సరైన జవాబు ఎంచుకోండి — రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా ప్రధాన కార్యాలయం."
+      },
+      "options": {
+        "en": [
+          "Kolkata",
+          "Delhi",
+          "Mumbai",
+          "Chennai"
+        ],
+        "te": [
+          "Kolkata",
+          "Delhi",
+          "Mumbai",
+          "Chennai"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "Mumbai is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Mumbai సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0011",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q11: choose the correct answer — the year the Indian Constitution came into force.",
+        "te": "Q11: సరైన జవాబు ఎంచుకోండి — భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం."
+      },
+      "options": {
+        "en": [
+          "1952",
+          "1947",
+          "1949",
+          "1950"
+        ],
+        "te": [
+          "1952",
+          "1947",
+          "1949",
+          "1950"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "1950 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "1950 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0012",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q12: choose the correct answer — the longest river in India.",
+        "te": "Q12: సరైన జవాబు ఎంచుకోండి — భారతదేశంలో అతి పొడవైన నది."
+      },
+      "options": {
+        "en": [
+          "Ganga",
+          "Godavari",
+          "Brahmaputra",
+          "Narmada"
+        ],
+        "te": [
+          "Ganga",
+          "Godavari",
+          "Brahmaputra",
+          "Narmada"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "Ganga is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Ganga సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0013",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q13: quick check — the currency of India?",
+        "te": "Q13: చిన్న ప్రశ్న — భారతదేశ కరెన్సీ?"
+      },
+      "options": {
+        "en": [
+          "Dinar",
+          "Taka",
+          "Rupee",
+          "Ringgit"
+        ],
+        "te": [
+          "Dinar",
+          "Taka",
+          "Rupee",
+          "Ringgit"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "Rupee is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Rupee సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0014",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q14: quick check — the national sport recognised by the Government of India?",
+        "te": "Q14: చిన్న ప్రశ్న — భారత ప్రభుత్వం గుర్తించిన జాతీయ క్రీడ?"
+      },
+      "options": {
+        "en": [
+          "Football",
+          "Cricket",
+          "Kabaddi",
+          "Hockey"
+        ],
+        "te": [
+          "Football",
+          "Cricket",
+          "Kabaddi",
+          "Hockey"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Hockey is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Hockey సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0015",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q15: quick check — the number of players in a kabaddi team on court?",
+        "te": "Q15: చిన్న ప్రశ్న — కబడ్డీ జట్టులో మైదానంలో ఉండే ఆటగాళ్ల సంఖ్య?"
+      },
+      "options": {
+        "en": [
+          "7",
+          "6",
+          "8",
+          "9"
+        ],
+        "te": [
+          "7",
+          "6",
+          "8",
+          "9"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "7 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "7 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0016",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q16: quick check — the headquarters of the Reserve Bank of India?",
+        "te": "Q16: చిన్న ప్రశ్న — రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా ప్రధాన కార్యాలయం?"
+      },
+      "options": {
+        "en": [
+          "Delhi",
+          "Mumbai",
+          "Kolkata",
+          "Chennai"
+        ],
+        "te": [
+          "Delhi",
+          "Mumbai",
+          "Kolkata",
+          "Chennai"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "Mumbai is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Mumbai సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0017",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q17: quick check — the year the Indian Constitution came into force?",
+        "te": "Q17: చిన్న ప్రశ్న — భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం?"
+      },
+      "options": {
+        "en": [
+          "1949",
+          "1947",
+          "1950",
+          "1952"
+        ],
+        "te": [
+          "1949",
+          "1947",
+          "1950",
+          "1952"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "1950 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "1950 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0018",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q18: quick check — the longest river in India?",
+        "te": "Q18: చిన్న ప్రశ్న — భారతదేశంలో అతి పొడవైన నది?"
+      },
+      "options": {
+        "en": [
+          "Narmada",
+          "Godavari",
+          "Brahmaputra",
+          "Ganga"
+        ],
+        "te": [
+          "Narmada",
+          "Godavari",
+          "Brahmaputra",
+          "Ganga"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Ganga is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Ganga సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0019",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q19: The currency of india is:",
+        "te": "Q19: భారతదేశ కరెన్సీ:"
+      },
+      "options": {
+        "en": [
+          "Dinar",
+          "Taka",
+          "Rupee",
+          "Ringgit"
+        ],
+        "te": [
+          "Dinar",
+          "Taka",
+          "Rupee",
+          "Ringgit"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "Rupee is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Rupee సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0020",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q20: The national sport recognised by the government of india is:",
+        "te": "Q20: భారత ప్రభుత్వం గుర్తించిన జాతీయ క్రీడ:"
+      },
+      "options": {
+        "en": [
+          "Football",
+          "Cricket",
+          "Kabaddi",
+          "Hockey"
+        ],
+        "te": [
+          "Football",
+          "Cricket",
+          "Kabaddi",
+          "Hockey"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Hockey is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Hockey సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0021",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q21: The number of players in a kabaddi team on court is:",
+        "te": "Q21: కబడ్డీ జట్టులో మైదానంలో ఉండే ఆటగాళ్ల సంఖ్య:"
+      },
+      "options": {
+        "en": [
+          "7",
+          "6",
+          "8",
+          "9"
+        ],
+        "te": [
+          "7",
+          "6",
+          "8",
+          "9"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "7 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "7 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0022",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 1,
+      "q": {
+        "en": "Q22: The headquarters of the reserve bank of india is:",
+        "te": "Q22: రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా ప్రధాన కార్యాలయం:"
+      },
+      "options": {
+        "en": [
+          "Delhi",
+          "Mumbai",
+          "Kolkata",
+          "Chennai"
+        ],
+        "te": [
+          "Delhi",
+          "Mumbai",
+          "Kolkata",
+          "Chennai"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "Mumbai is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Mumbai సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0023",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 2,
+      "q": {
+        "en": "Q23: The year the indian constitution came into force is:",
+        "te": "Q23: భారత రాజ్యాంగం అమల్లోకి వచ్చిన సంవత్సరం:"
+      },
+      "options": {
+        "en": [
+          "1949",
+          "1947",
+          "1950",
+          "1952"
+        ],
+        "te": [
+          "1949",
+          "1947",
+          "1950",
+          "1952"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "1950 is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "1950 సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0024",
+      "subject": "general_awareness",
+      "topic": "ga_india",
+      "difficulty": 3,
+      "q": {
+        "en": "Q24: The longest river in india is:",
+        "te": "Q24: భారతదేశంలో అతి పొడవైన నది:"
+      },
+      "options": {
+        "en": [
+          "Narmada",
+          "Godavari",
+          "Brahmaputra",
+          "Ganga"
+        ],
+        "te": [
+          "Narmada",
+          "Godavari",
+          "Brahmaputra",
+          "Ganga"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "Ganga is correct. A fact needs a dated official source before it can be marked reviewed.",
+        "te": "Ganga సరైనది. Reviewed గా మార్చే ముందు తేదీ ఉన్న అధికారిక మూలం కావాలి."
+      },
+      "hint": {
+        "en": "Recall the basics.",
+        "te": "ప్రాథమిక అంశాలు గుర్తు చేసుకోండి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1",
+      "sourceNote": "paraphrased; needs reviewer + dated public source"
+    },
+    {
+      "id": "ssc_q0025",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q1: fill in the blank for yesterday's trip — the correct past of 'go' is",
+        "te": "Q1: 'go' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'go' -> 'went'.",
+        "te": "'go' -> 'went'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0026",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 2,
+      "q": {
+        "en": "Q2: which word is the correct simple past of 'eat' for this paper?",
+        "te": "Q2: 'eat' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "'eat' -> 'ate'.",
+        "te": "'eat' -> 'ate'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0027",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 3,
+      "q": {
+        "en": "Q3: choose the past form that fits 'She ___ it yesterday.' (see)",
+        "te": "Q3: 'see' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ],
+        "te": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "'see' -> 'saw'.",
+        "te": "'see' -> 'saw'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0028",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q4: identify the simple past of 'run' in a formal sentence.",
+        "te": "Q4: 'run' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ],
+        "te": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'run' -> 'ran'.",
+        "te": "'run' -> 'ran'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0029",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 2,
+      "q": {
+        "en": "Q5: fill in the blank for yesterday's trip — the correct past of 'go' is",
+        "te": "Q5: 'go' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'go' -> 'went'.",
+        "te": "'go' -> 'went'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0030",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 3,
+      "q": {
+        "en": "Q6: which word is the correct simple past of 'eat' for this paper?",
+        "te": "Q6: 'eat' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "'eat' -> 'ate'.",
+        "te": "'eat' -> 'ate'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0031",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q7: choose the past form that fits 'She ___ it yesterday.' (see)",
+        "te": "Q7: 'see' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ],
+        "te": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "'see' -> 'saw'.",
+        "te": "'see' -> 'saw'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0032",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 2,
+      "q": {
+        "en": "Q8: identify the simple past of 'run' in a formal sentence.",
+        "te": "Q8: 'run' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ],
+        "te": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'run' -> 'ran'.",
+        "te": "'run' -> 'ran'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0033",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 3,
+      "q": {
+        "en": "Q9: fill in the blank for yesterday's trip — the correct past of 'go' is",
+        "te": "Q9: 'go' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'go' -> 'went'.",
+        "te": "'go' -> 'went'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0034",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q10: which word is the correct simple past of 'eat' for this paper?",
+        "te": "Q10: 'eat' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "'eat' -> 'ate'.",
+        "te": "'eat' -> 'ate'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0035",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 2,
+      "q": {
+        "en": "Q11: choose the past form that fits 'She ___ it yesterday.' (see)",
+        "te": "Q11: 'see' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ],
+        "te": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "'see' -> 'saw'.",
+        "te": "'see' -> 'saw'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0036",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 3,
+      "q": {
+        "en": "Q12: identify the simple past of 'run' in a formal sentence.",
+        "te": "Q12: 'run' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ],
+        "te": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'run' -> 'ran'.",
+        "te": "'run' -> 'ran'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0037",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q13: fill in the blank for yesterday's trip — the correct past of 'go' is",
+        "te": "Q13: 'go' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "goed"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "'go' -> 'went'.",
+        "te": "'go' -> 'went'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0038",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 2,
+      "q": {
+        "en": "Q14: which word is the correct simple past of 'eat' for this paper?",
+        "te": "Q14: 'eat' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ],
+        "te": [
+          "went",
+          "ate",
+          "saw",
+          "eated"
+        ]
+      },
+      "correct": 1,
+      "explain": {
+        "en": "'eat' -> 'ate'.",
+        "te": "'eat' -> 'ate'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0039",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 3,
+      "q": {
+        "en": "Q15: choose the past form that fits 'She ___ it yesterday.' (see)",
+        "te": "Q15: 'see' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ],
+        "te": [
+          "ate",
+          "went",
+          "saw",
+          "seeed"
+        ]
+      },
+      "correct": 2,
+      "explain": {
+        "en": "'see' -> 'saw'.",
+        "te": "'see' -> 'saw'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_q0040",
+      "subject": "english",
+      "topic": "english_basics",
+      "difficulty": 1,
+      "q": {
+        "en": "Q16: identify the simple past of 'run' in a formal sentence.",
+        "te": "Q16: 'run' యొక్క సరైన భూతకాల రూపం ఎంచుకోండి."
+      },
+      "options": {
+        "en": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ],
+        "te": [
+          "runed",
+          "went",
+          "ate",
+          "ran"
+        ]
+      },
+      "correct": 3,
+      "explain": {
+        "en": "'run' -> 'ran'.",
+        "te": "'run' -> 'ran'."
+      },
+      "hint": {
+        "en": "Irregular verbs change completely.",
+        "te": "అనియమిత క్రియలు పూర్తిగా మారుతాయి."
+      },
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    }
+  ]
+}

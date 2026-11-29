@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "note": "15 questions drawn from THIS pack's own bank (V16 refs). The shared reasoning/arithmetic bank is named in pack.json.sharedBank and is not copied here.",
+  "questions": [
+    {
+      "ref": "ssc_q0001"
+    },
+    {
+      "ref": "ssc_q0002"
+    },
+    {
+      "ref": "ssc_q0003"
+    },
+    {
+      "ref": "ssc_q0004"
+    },
+    {
+      "ref": "ssc_q0005"
+    },
+    {
+      "ref": "ssc_q0006"
+    },
+    {
+      "ref": "ssc_q0007"
+    },
+    {
+      "ref": "ssc_q0008"
+    },
+    {
+      "ref": "ssc_q0009"
+    },
+    {
+      "ref": "ssc_q0010"
+    },
+    {
+      "ref": "ssc_q0011"
+    },
+    {
+      "ref": "ssc_q0012"
+    },
+    {
+      "ref": "ssc_q0013"
+    },
+    {
+      "ref": "ssc_q0014"
+    },
+    {
+      "ref": "ssc_q0015"
+    }
+  ]
+}

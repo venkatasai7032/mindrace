@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "packId": "ssc_gd",
+  "version": 1,
+  "reviewStatus": "draft",
+  "langs": [
+    "te",
+    "en"
+  ],
+  "defaultLang": "te",
+  "durationDays": 120,
+  "planHorizonDays": 30,
+  "weeklyTestDay": 0,
+  "lessonsPerDay": 1,
+  "quizPerDay": 10,
+  "indicativeNote": "Weights and topic names are INDICATIVE; no official notification has been checked.",
+  "sharedBank": {
+    "packId": "police_constable",
+    "topics": [
+      "reason_series",
+      "arith_basic",
+      "arith_percent"
+    ]
+  },
+  "milestones": [
+    {
+      "month": 1,
+      "nameKey": "phase_foundation",
+      "testId": "milestone_01"
+    }
+  ],
+  "phases": [
+    {
+      "id": "foundation",
+      "months": [
+        1,
+        2
+      ],
+      "topics": [
+        "ga_india",
+        "english_basics",
+        "reason_series",
+        "arith_basic"
+      ]
+    },
+    {
+      "id": "core",
+      "months": [
+        3,
+        4
+      ],
+      "topics": [
+        "arith_percent",
+        "ga_india",
+        "english_basics"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "general_awareness",
+      "name": {
+        "en": "General awareness",
+        "te": "సాధారణ అవగాహన"
+      }
+    },
+    {
+      "id": "english",
+      "name": {
+        "en": "English",
+        "te": "ఇంగ్లీష్"
+      }
+    },
+    {
+      "id": "reasoning",
+      "name": {
+        "en": "Reasoning",
+        "te": "రీజనింగ్"
+      }
+    },
+    {
+      "id": "arithmetic",
+      "name": {
+        "en": "Arithmetic",
+        "te": "అంకగణితం"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "ga_india",
+      "subject": "general_awareness",
+      "name": {
+        "en": "India: basic facts",
+        "te": "భారతదేశం: ప్రాథమికాంశాలు"
+      },
+      "weightPct": 25,
+      "indicative": true,
+      "placementBucket": 2,
+      "minQuestions": 20
+    },
+    {
+      "id": "english_basics",
+      "subject": "english",
+      "name": {
+        "en": "Basic grammar",
+        "te": "ప్రాథమిక వ్యాకరణం"
+      },
+      "weightPct": 15,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20
+    },
+    {
+      "id": "reason_series",
+      "subject": "reasoning",
+      "name": {
+        "en": "Number and letter series",
+        "te": "సంఖ్యా, అక్షర శ్రేణులు"
+      },
+      "weightPct": 30,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20,
+      "sharedFrom": "police_constable"
+    },
+    {
+      "id": "arith_basic",
+      "subject": "arithmetic",
+      "name": {
+        "en": "Number system",
+        "te": "సంఖ్యా వ్యవస్థ"
+      },
+      "weightPct": 30,
+      "indicative": true,
+      "placementBucket": 1,
+      "minQuestions": 20,
+      "sharedFrom": "police_constable"
+    }
+  ],
+  "rubricIds": [
+    "rb_reasoning_why"
+  ]
+}

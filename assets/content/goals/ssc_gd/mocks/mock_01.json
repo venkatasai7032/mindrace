@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "mock_01",
+  "title": {
+    "en": "Half mock 1 — SSC GD basics",
+    "te": "హాఫ్ మాక్ 1 — SSC GD ప్రాథమికాలు"
+  },
+  "note": "A 30-question HALF mock drawn from this pack's own bank. Refs only (V16).",
+  "questionCount": 30,
+  "marksPerQuestion": 1,
+  "negativeMarkPer": 0,
+  "secondsPerQuestion": 45,
+  "passingPercent": 40,
+  "sections": [
+    {
+      "topic": "ga_india",
+      "questionCount": 18
+    },
+    {
+      "topic": "english_basics",
+      "questionCount": 12
+    }
+  ],
+  "questions": [
+    {
+      "ref": "ssc_q0001"
+    },
+    {
+      "ref": "ssc_q0002"
+    },
+    {
+      "ref": "ssc_q0003"
+    },
+    {
+      "ref": "ssc_q0004"
+    },
+    {
+      "ref": "ssc_q0005"
+    },
+    {
+      "ref": "ssc_q0006"
+    },
+    {
+      "ref": "ssc_q0007"
+    },
+    {
+      "ref": "ssc_q0008"
+    },
+    {
+      "ref": "ssc_q0009"
+    },
+    {
+      "ref": "ssc_q0010"
+    },
+    {
+      "ref": "ssc_q0011"
+    },
+    {
+      "ref": "ssc_q0012"
+    },
+    {
+      "ref": "ssc_q0013"
+    },
+    {
+      "ref": "ssc_q0014"
+    },
+    {
+      "ref": "ssc_q0015"
+    },
+    {
+      "ref": "ssc_q0016"
+    },
+    {
+      "ref": "ssc_q0017"
+    },
+    {
+      "ref": "ssc_q0018"
+    },
+    {
+      "ref": "ssc_q0019"
+    },
+    {
+      "ref": "ssc_q0020"
+    },
+    {
+      "ref": "ssc_q0021"
+    },
+    {
+      "ref": "ssc_q0022"
+    },
+    {
+      "ref": "ssc_q0023"
+    },
+    {
+      "ref": "ssc_q0024"
+    },
+    {
+      "ref": "ssc_q0025"
+    },
+    {
+      "ref": "ssc_q0026"
+    },
+    {
+      "ref": "ssc_q0027"
+    },
+    {
+      "ref": "ssc_q0028"
+    },
+    {
+      "ref": "ssc_q0029"
+    },
+    {
+      "ref": "ssc_q0030"
+    }
+  ]
+}

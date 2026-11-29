@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "note": "DRAFT. Six lessons for a NEW pack — deliberately fewer than pack 1, because the shared topics reuse pack 1's lessons instead of re-authoring them.",
+  "lessons": [
+    {
+      "id": "ssc_l001",
+      "topic": "ga_india",
+      "title": {
+        "en": "Facts with a date",
+        "te": "Facts with a date"
+      },
+      "body": {
+        "en": "A general-awareness fact is true as of a date. Note the year next to the fact and re-check it the week before the exam.",
+        "te": "సాధారణ అవగాహన విషయం ఒక తేదీ నాటికి నిజం. విషయం పక్కన సంవత్సరం రాయండి; పరీక్ష ముందు వారం మళ్లీ సరిచూడండి."
+      },
+      "steps": [
+        {
+          "en": "Write the year next to each fact.",
+          "te": "ప్రతి విషయం పక్కన సంవత్సరం రాయండి."
+        },
+        {
+          "en": "Prefer a government source.",
+          "te": "ప్రభుత్వ మూలానికి ప్రాధాన్యం ఇవ్వండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_l002",
+      "topic": "ga_india",
+      "title": {
+        "en": "Numbers worth memorising",
+        "te": "Numbers worth memorising"
+      },
+      "body": {
+        "en": "A dozen numbers cover most questions. Learn them in pairs, not as a list.",
+        "te": "పన్నెండు సంఖ్యలు చాలా ప్రశ్నలను కవర్ చేస్తాయి. జాబితాగా కాదు, జంటలుగా నేర్చుకోండి."
+      },
+      "steps": [
+        {
+          "en": "Write each number with what it counts.",
+          "te": "ప్రతి సంఖ్యతో అది ఏమి లెక్కిస్తుందో రాయండి."
+        },
+        {
+          "en": "Say them aloud in pairs.",
+          "te": "జంటలుగా బిగ్గరగా చెప్పండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_l003",
+      "topic": "english_basics",
+      "title": {
+        "en": "Irregular past tense",
+        "te": "Irregular past tense"
+      },
+      "body": {
+        "en": "go-went, eat-ate, see-saw, run-ran. Four verbs cause most of the mistakes in this section; learn them as one block.",
+        "te": "go-went, eat-ate, see-saw, run-ran. ఈ విభాగంలో చాలా తప్పులు ఈ నాలుగు క్రియల వల్లే; ఒకే బ్లాక్‌గా నేర్చుకోండి."
+      },
+      "steps": [
+        {
+          "en": "Write the four pairs five times.",
+          "te": "నాలుగు జంటలను ఐదుసార్లు రాయండి."
+        },
+        {
+          "en": "Use each in a sentence about yesterday.",
+          "te": "నిన్న గురించి ఒక వాక్యంలో వాడండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_l004",
+      "topic": "english_basics",
+      "title": {
+        "en": "Read the whole sentence first",
+        "te": "Read the whole sentence first"
+      },
+      "body": {
+        "en": "The verb must agree with the subject AND the time word. 'Yesterday' forces a past form; 'every day' forces a present form.",
+        "te": "క్రియ కర్తతో మరియు కాల పదంతో సరిపోలాలి. 'Yesterday' భూతకాలాన్ని, 'every day' వర్తమాన కాలాన్ని తప్పనిసరి చేస్తాయి."
+      },
+      "steps": [
+        {
+          "en": "Underline the time word.",
+          "te": "కాల పదానికి గీత గీయండి."
+        },
+        {
+          "en": "Find the subject.",
+          "te": "కర్తను కనుగొనండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_l005",
+      "topic": "reason_series",
+      "title": {
+        "en": "Series: shared with the police pack",
+        "te": "Series: shared with the police pack"
+      },
+      "body": {
+        "en": "This topic reuses the police_constable bank, so an explanation learned there applies here unchanged.",
+        "te": "ఈ అంశం పోలీస్ ప్యాక్ బ్యాంక్‌ను అలాగే వాడుతుంది, కాబట్టి అక్కడ నేర్చుకున్న వివరణ ఇక్కడా అలాగే వర్తిస్తుంది."
+      },
+      "steps": [
+        {
+          "en": "Open the police pack lesson on series.",
+          "te": "పోలీస్ ప్యాక్‌లోని సిరీస్ పాఠం చూడండి."
+        },
+        {
+          "en": "Practise here: same questions, same rules.",
+          "te": "ఇక్కడ సాధన చేయండి: అదే ప్రశ్నలు, అదే నియమాలు."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    },
+    {
+      "id": "ssc_l006",
+      "topic": "arith_basic",
+      "title": {
+        "en": "Arithmetic: shared with the police pack",
+        "te": "Arithmetic: shared with the police pack"
+      },
+      "body": {
+        "en": "Number-system practice is identical, so a wrong answer here is worth chasing in the other pack too.",
+        "te": "సంఖ్యా వ్యవస్థ సాధన ఒకటే, కాబట్టి ఇక్కడ తప్పు జవాబు మరో ప్యాక్‌లోనూ సరిచూడాల్సిందే."
+      },
+      "steps": [
+        {
+          "en": "Check the order of operations.",
+          "te": "లెక్కల క్రమాన్ని చూడండి."
+        },
+        {
+          "en": "Estimate before you calculate.",
+          "te": "లెక్కించే ముందు అంచనా వేయండి."
+        }
+      ],
+      "reviewStatus": "draft",
+      "draftedBy": "template-generated-v1"
+    }
+  ]
+}

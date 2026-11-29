@@ -45,6 +45,45 @@ def _check_without_catalogue_entry() -> list[str]:
         return check_goal_pack.check_folder(root / "bad_pack")
 
 
+def _check_reuse_rules() -> dict[str, list[str]]:
+    """Build three tiny packs in a temp dir to exercise V16 in both directions."""
+    import json
+    import shutil
+    import tempfile
+
+    out: dict[str, list[str]] = {"dangling": [], "inlined": [], "clean": []}
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        shutil.copytree(FIXTURE, root / "bad_pack")
+        base = json.loads((root / "bad_pack" / "placement.json").read_text(encoding="utf-8"))
+        questions = json.loads(
+            (root / "bad_pack" / "questions.json").read_text(encoding="utf-8")
+        )
+        bank_id = questions["questions"][0]["id"]
+
+        def run_with(questions_list: list) -> list[str]:
+            data = dict(base)
+            data["questions"] = questions_list
+            (root / "bad_pack" / "placement.json").write_text(json.dumps(data), encoding="utf-8")
+            return check_goal_pack.check_folder(root / "bad_pack")
+
+        # 1. a ref to a question that does not exist
+        out["dangling"] = [
+            p for p in run_with([{"ref": "no_such_question"}]) if "not in questions.json" in p
+        ]
+        # 2. a full inline copy of a bank question
+        copy = dict(questions["questions"][0])
+        out["inlined"] = [
+            p for p in run_with([copy]) if "use {" in p
+        ]
+        # 3. a valid ref is clean
+        problems = run_with([{"ref": bank_id}])
+        out["clean"] = [
+            p for p in problems if "not in questions.json" in p or "use {" in p
+        ]
+    return out
+
+
 def main() -> int:
     problems = check_goal_pack.check_folder(FIXTURE)
 
@@ -81,6 +120,14 @@ def main() -> int:
     expect(problems, "not in pack.subjects", "layout: catalogue entry still read")
     missing_entry = _check_without_catalogue_entry()
     expect(missing_entry, "no entry for pack", "layout: pack missing from catalogue")
+
+    # V16: a test must reference the bank by id, never inline a copy of a bank
+    # question (two copies of one question drift apart on the first fix).
+    v16 = _check_reuse_rules()
+    expect(v16["dangling"], "is not in questions.json", "V16 / dangling ref")
+    expect(v16["inlined"], "use {\"ref\"", "V16 / inlined copy")
+    if v16["clean"]:
+        failures.append("V16 / a correctly referenced question was flagged")
 
     # The shipped pack must pass. Absent pack = not an error (school build).
     goals = ROOT / "assets" / "content" / "goals"

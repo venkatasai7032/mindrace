@@ -47,11 +47,20 @@
         "te": "SSC GD కానిస్టేబుల్"
       },
       "blurb": {
-        "en": "Not planned yet",
-        "te": "ఇంకా ప్రణాళికలో లేదు"
+        "en": "General awareness and English, with the shared reasoning and arithmetic bank",
+        "te": "సాధారణ అవగాహన, ఇంగ్లీష్, పంచుకున్న రీజనింగ్, అంకగణిత బ్యాంక్‌తో"
       },
-      "state": "coming_soon",
-      "minDays": 60
+      "state": "active",
+      "packVersion": 1,
+      "packPath": "ssc_gd",
+      "examBodies": [
+        "ssc"
+      ],
+      "syllabusSourceUrl": null,
+      "syllabusVerifiedOn": "",
+      "minDays": 30,
+      "planHorizonDays": 30,
+      "note": "Month 1 only. Reasoning and arithmetic come from police_constable via pack.json.sharedBank; general awareness and English are this pack's own drafts."
     }
   ]
 }

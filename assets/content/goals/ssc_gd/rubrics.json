@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "note": "DRAFT. Only the rubric this pack's pack.json declares.",
+  "rubrics": {
+    "rb_reasoning_why": {
+      "title": {
+        "en": "Reasoning: did you say why?",
+        "te": "రీజనింగ్: ఎందుకు అని చెప్పారా?"
+      },
+      "levels": [
+        {
+          "n": 1,
+          "label": {
+            "en": "I said the answer only",
+            "te": "సమాధానం మాత్రమే చెప్పాను"
+          },
+          "copy": {
+            "en": "Try again and say why it is right.",
+            "te": "మళ్లీ ప్రయత్నించి ఎందుకు సరైనదో చెప్పండి"
+          },
+          "xp": 0
+        },
+        {
+          "n": 2,
+          "label": {
+            "en": "I said the steps",
+            "te": "స్టెప్పులు చెప్పాను"
+          },
+          "copy": {
+            "en": "Good. Now name the rule you used.",
+            "te": "బాగుంది. ఇప్పుడు వాడిన నియమాన్ని చెప్పండి"
+          },
+          "xp": 1
+        },
+        {
+          "n": 3,
+          "label": {
+            "en": "I said the steps and the rule",
+            "te": "స్టెప్పులు మరియు నియమం చెప్పాను"
+          },
+          "copy": {
+            "en": "That is how a topper explains it.",
+            "te": "టాపర్ ఇలాగే వివరిస్తారు"
+          },
+          "xp": 2
+        }
+      ],
+      "checklist": [
+        {
+          "en": "I said what is given",
+          "te": "ఇచ్చినది చెప్పాను"
+        },
+        {
+          "en": "I said the steps",
+          "te": "స్టెప్పులు చెప్పాను"
+        },
+        {
+          "en": "I named the rule",
+          "te": "నియమాన్ని చెప్పాను"
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  }
+}
