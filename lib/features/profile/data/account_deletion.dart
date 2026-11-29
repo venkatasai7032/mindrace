@@ -46,6 +46,80 @@ class AccountDeletion {
   /// Collections that hold child data and carry a `parentUid` field.
   static const List<String> _topLevel = <String>['laps', 'pointEvents'];
 
+  // ------------------------------------------------------- public for tests
+  // Exposed so the walk can be asserted without Firebase. Documentation, not
+  // API: nothing outside this class and its test should read these.
+
+  /// Top-level collections walked for both account shapes.
+  static List<String> get topLevelCollections => _topLevel;
+
+  /// The 18+ learner's sub-collections under `learners/{uid}`.
+  static List<String> get learnerSubcollections => _learnerSubcollections;
+
+  /// The parent root used by the shipped path.
+  static String get parentRootCollection => 'parents';
+
+  /// The order [deleteEverything] performs, stated once so a refactor that would
+  /// orphan data fails a test instead of a user.
+  static List<String> get deletionOrder => <String>[
+        'srs',
+        ..._topLevel,
+        'children',
+        'parent',
+        'auth',
+      ];
+
+  /// Sub-collections under `learners/{uid}` (V2.6, the 18+ self-serve learner).
+  ///
+  /// Listed here rather than discovered, for the same reason as `_topLevel`: a
+  /// deletion that has to enumerate collections is a deletion that can miss one.
+  static const List<String> _learnerSubcollections = <String>[
+    'plans',
+    'mocks',
+    'topicStats',
+  ];
+
+  /// The 18+ learner path. Separate from [deleteEverything] because a learner has
+  /// no parent document and no children — and because deleting a learner must be
+  /// testable without pretending a parent exists.
+  ///
+  /// Order: sub-collections, then the learner document, then the Auth user, which
+  /// is always last because every earlier step needs that user signed in.
+  Future<void> deleteLearner({ValueChanged<DeletionProgress>? onProgress}) async {
+    final String? uid = _auth.currentUser?.uid;
+    if (uid == null) {
+      throw const AppFailure(FailureKind.permissionDenied, debugCode: 'not-signed-in');
+    }
+
+    try {
+      for (final String name in _learnerSubcollections) {
+        await _deleteQuery(
+          _db.collection('learners').doc(uid).collection(name),
+          onProgress: onProgress,
+          step: name,
+        );
+      }
+
+      // The learner's laps are top-level, keyed by learner uid.
+      for (final String name in _topLevel) {
+        await _deleteQuery(
+          _db.collection(name).where('parentUid', isEqualTo: uid),
+          onProgress: onProgress,
+          step: name,
+        );
+      }
+
+      await _db.collection('learners').doc(uid).delete();
+      onProgress?.call(const DeletionProgress('learners', 1));
+
+      await _auth.currentUser?.delete();
+    } on FirebaseAuthException catch (error) {
+      throw AppFailure.fromAuth(error);
+    } on FirebaseException catch (error) {
+      throw AppFailure.fromFirestore(error);
+    }
+  }
+
   /// Small pure helper, kept static so it can be tested without Firebase.
   static List<List<T>> chunks<T>(List<T> items, int size) {
     if (size <= 0) throw ArgumentError.value(size, 'size');

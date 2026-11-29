@@ -901,5 +901,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adultTitle": "Study on your own",
+  "adultBody": "This is for adults studying on their own, with no parent account. If a parent manages your account, go back and use the parent option.",
+  "adultDataTitle": "What we store",
+  "adultDataBody": "Your declared age band, the declaration date and version, your goal, and your practice results. You can delete everything from Settings at any time.",
+  "adultDeclare": "I am 18 or older and I am studying on my own.",
+  "adultContinue": "Continue",
+  "adultDisabled": "This option is not available in this version of the app yet."
 }

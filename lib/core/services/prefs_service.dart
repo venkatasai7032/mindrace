@@ -36,6 +36,10 @@ class PrefsService {
   /// is not in Firestore yet, and what must change before a real parent sees it.
   static const String _kTopicAttempts = 'goal.topic_attempts';
 
+  /// The 18+ self-serve declaration (V2.6, flag OFF). Stores the wording version
+  /// that was shown, so the record says what was agreed to.
+  static const String _kAdultDeclaration = 'learner.adult_declaration';
+
   /// `null` means "follow the device language".
   String? get languageCode => _prefs.getString(_kLanguage);
 
@@ -86,6 +90,11 @@ class PrefsService {
 
   Future<void> setGoalPlacementKey(String value) =>
       _prefs.setString(_kGoalPlacementKey, value);
+
+  String? get adultDeclaration => _prefs.getString(_kAdultDeclaration);
+
+  Future<void> setAdultDeclaration(String version) =>
+      _prefs.setString(_kAdultDeclaration, version);
 
   String? get topicAttemptsJson => _prefs.getString(_kTopicAttempts);
 

@@ -11,6 +11,7 @@ import '../features/goal/presentation/goal_picker_screen.dart';
 import '../features/goal/presentation/goal_plan_screen.dart';
 import '../features/goal/presentation/goal_session_screen.dart';
 import '../features/goal/presentation/placement_screen.dart';
+import '../features/learner/presentation/adult_declaration_screen.dart';
 import '../features/mastery/presentation/readiness_screen.dart';
 import '../features/mock/presentation/mock_screen.dart';
 import '../features/games/presentation/play/memory_game_screen.dart';
@@ -102,6 +103,14 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
     routes: <RouteBase>[
       GoRoute(path: routeSplash, builder: (context, state) => const SplashScreen()),
       GoRoute(path: routeWelcome, builder: (context, state) => const WelcomeScreen()),
+      // V2.6: the 18+ self-serve declaration. Registered unconditionally so the
+      // path is stable, but the screen renders a disabled state while
+      // AppConfig.selfServeLearnerEnabled is false — a deep link cannot create an
+      // adult account in the Kids build.
+      GoRoute(
+        path: AdultDeclarationScreen.routeName,
+        builder: (context, state) => const AdultDeclarationScreen(),
+      ),
       GoRoute(
         path: routeAudience,
         builder: (context, state) => const AudienceGateScreen(),

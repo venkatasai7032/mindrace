@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_spacing.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/utils/failure_text.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -114,10 +115,18 @@ Future<bool> runDeleteAccountFlow(BuildContext context, WidgetRef ref) async {
   ];
 
   try {
-    await AccountDeletion().deleteEverything(
-      parentUid: parentUid,
-      childIds: childIds,
-    );
+    // A self-serve learner has no parent document and no children, so the parent
+    // walk would delete nothing and leave the learner's data behind. The delete
+    // path must match the account shape or the "delete everything" promise is
+    // false for the one user who has no adult to ask.
+    if (children.isEmpty && AppConfig.selfServeLearnerEnabled) {
+      await AccountDeletion().deleteLearner();
+    } else {
+      await AccountDeletion().deleteEverything(
+        parentUid: parentUid,
+        childIds: childIds,
+      );
+    }
     _popSheet(sheetNavigator, sheetRoute);
     if (context.mounted) context.go('/welcome');
     return true;
