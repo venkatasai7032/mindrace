@@ -14,7 +14,6 @@ import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/session_provider.dart';
-import '../data/goal_interest_repository.dart';
 import '../domain/goal_pack.dart';
 import 'goal_plan_providers.dart';
 import 'goal_plan_screen.dart';

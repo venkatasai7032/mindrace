@@ -288,3 +288,41 @@ const, no deprecated APIs, never change firestore.rules / the earn table / the c
 never edit a test just to make it pass. Below is my flutter analyze output; group it, say which are
 code vs config, fix in small pushes.
 ```
+
+
+---
+
+## Round 5 — gap list, code-complete (29 Nov 2026)
+
+Branch `arena/c4e34b0f-mindrace`. `docs/GAP-LIST.md` is the map; this is the state of it.
+
+**Shipped:** reminders (pure IST layer + controller + Settings row), `learners/**` rules with
+18 cases, `TopicStatsRepository` behind `selfServeLearnerEnabled`, `AsyncStateView` on the four
+V2 screens, help/FAQ at `/me/help`, `goalInterests` write-once counter with rules + tests,
+`OfflineNotice` from Firestore's `isFromCache`, and `docs/RELEASE-BUILD.md` (signing, minSdk,
+permissions, icon/splash config, and the reminder adapter's six wiring steps).
+
+**Nothing was executed in this sandbox.** No Flutter SDK, no Java/emulator. So:
+
+```bash
+flutter test                                # 451 Dart cases, all hand-calculated expectations
+cd test/rules && npm install && npm test    # 53 rules cases
+flutter analyze
+```
+
+The first `flutter test` run is a REVIEW, not a rubber stamp. If an expectation disagrees with
+the code, read the two and decide which is wrong — the expectations were worked by hand from the
+spec, so a mismatch is information either way.
+
+**Two things need a person, not an agent:**
+
+1. **Where does a child's `topicStats` live?** A parent-managed child has no `learners/{uid}`
+   document; they live under `parents/{uid}/children/{cid}`. Either that subcollection gets its
+   own blocks (and the readiness read switches over), or the parent account gets a `learners`
+   document too. The repository is written and gated; the collection is the decision.
+2. **The notification adapter.** `docs/RELEASE-BUILD.md` §4 is six steps. Do not flip
+   `AppConfig.remindersEnabled` without an adapter: the switch would then claim "on" with
+   nothing queued, which is worse than the current honest refusal.
+
+**Do not** add `flutter_local_notifications` without doing §4 in the same change. The no-op
+returns `false` on purpose so the UI cannot lie.
