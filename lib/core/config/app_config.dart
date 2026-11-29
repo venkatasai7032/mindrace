@@ -96,6 +96,53 @@ class AppConfig {
   static const int freeNewCardsPerDay = 5;
   static const int premiumNewCardsPerDay = 20;
 
+  // ---------------------------------------------------------------- V2 flavor
+  /// Which product this binary is. Compile-time on purpose: a runtime flag would
+  /// leave the 18+ goal surface compiled into the Play Families build.
+  ///
+  ///   flutter run --dart-define=APP_FLAVOR=goals
+  ///
+  /// See docs/V2-FLAVORS.md. Default `school` = today's behaviour, so an
+  /// existing laptop command keeps building the same app.
+  static const String appFlavor =
+      String.fromEnvironment('APP_FLAVOR', defaultValue: 'school');
+
+  static bool get isGoalsFlavor => appFlavor == 'goals';
+
+  /// Goal packs (V2). On in the `goals` flavor, off in `school`.
+  static bool get goalPacksEnabled => isGoalsFlavor;
+
+  /// Timed mocks (V2.5). Same gating as goal packs.
+  static bool get mockTestsEnabled => isGoalsFlavor;
+
+  /// The 18+ self-serve path (V2.6). **false until the legal/Play answer**
+  /// (docs/V2-DECISIONS.md D-V10). A parent-managed child can still pick a goal.
+  static const bool selfServeLearnerEnabled = false;
+
+  /// Show "weights are indicative" next to a syllabus map that has no verified
+  /// `syllabusVerifiedOn` yet (docs/V2-JOURNEYS.md §6.3).
+  static const bool showIndicativeSyllabus = true;
+
+  // ------------------------------------------------------------------- V2 packs
+  /// How many days of plan the app will generate before it needs more content.
+  /// The MVP ships Month 1 only, and the roadmap says so (D-V2).
+  static const int planHorizonDays = 30;
+
+  /// A goal plan shorter than this is not offered (a 2-day "plan" is a lie).
+  static const int minPlanDays = 14;
+
+  /// Placement test shape (docs/V2-JOURNEYS.md §4.1).
+  static const int placementQuestions = 15;
+
+  /// A child who answers this few of the first `placementEarlyStopAt` correctly
+  /// stops early, so placement never feels like punishment.
+  static const int placementEarlyStopAt = 6;
+  static const int placementBeginnerMax = 5;
+  static const int placementIntermediateMax = 10;
+
+  /// Explain-back pays the existing `practice` kind, once per question per day.
+  static const int explainBackMaxXp = 2;
+
   // ------------------------------------------------------------- teacher zone
   /// School/teacher surface. **false**: the class report is a design + a
   /// disabled screen, because teacher access needs parent consent per child and

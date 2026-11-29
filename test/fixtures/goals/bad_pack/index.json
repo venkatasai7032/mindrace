@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "goals": [
+    {
+      "id": "bad_pack",
+      "name": {
+        "en": "Bad",
+        "te": "చెడు"
+      },
+      "state": "active",
+      "packVersion": 1,
+      "minDays": 30,
+      "syllabusSourceUrl": null,
+      "syllabusVerifiedOn": ""
+    }
+  ]
+}

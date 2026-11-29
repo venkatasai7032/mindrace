@@ -31,6 +31,10 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import check_goal_pack  # noqa: E402  (same folder, dependency-free)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "assets" / "content"
 MANIFEST = CONTENT / "manifest.json"
@@ -228,6 +232,21 @@ def check_flashcards() -> int:
     return len(cards)
 
 
+def check_goal_packs() -> tuple[int, int, int]:
+    """V2: validate every goal pack (docs/V2-JOURNEYS.md §1.5).
+
+    Returns (packs, reviewed, drafts). A missing `goals/` folder is not an error:
+    the V1 product ships without packs, and so does a school-only build.
+    """
+    goals_root = CONTENT / "goals"
+    if not goals_root.exists():
+        return 0, 0, 0
+    pack_problems, packs, reviewed, drafts = check_goal_pack.check_catalogue(goals_root)
+    for problem in pack_problems:
+        fail(problem)
+    return packs, reviewed, drafts
+
+
 def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -284,6 +303,7 @@ def main() -> int:
         "tasks": check_tasks(),
         "flashcards": check_flashcards(),
     }
+    packs, pack_reviewed, pack_drafts = check_goal_packs()
 
     if problems:
         print(f"{len(problems)} content problem(s):")
@@ -296,6 +316,11 @@ def main() -> int:
         f"{counts['tasks']} tasks · {counts['questions']} questions · "
         f"{counts['flashcards']} cards"
     )
+    if packs:
+        print(
+            f"goal packs: {packs} pack(s) · {pack_reviewed} reviewed · "
+            f"{pack_drafts} draft (hidden until a reviewer marks them)"
+        )
     if not args.check:
         write_manifest(args.bump)
     return 0

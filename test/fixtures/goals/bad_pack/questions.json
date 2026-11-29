@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "id": "bad_q_1",
+      "subject": "reasoning",
+      "topic": "reason_series",
+      "difficulty": 1,
+      "q": {
+        "en": "2 2 = ?",
+        "te": "2 2 = ?"
+      },
+      "options": {
+        "en": [
+          "1",
+          "2",
+          "3"
+        ],
+        "te": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "correct": 9,
+      "explain": {
+        "en": "",
+        "te": ""
+      },
+      "hint": {
+        "en": "h",
+        "te": "హ"
+      },
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "bad_q_1",
+      "subject": "reasoning",
+      "topic": "nope",
+      "difficulty": 1,
+      "q": {
+        "en": "2 2 = ?",
+        "te": "2 2 = ?"
+      },
+      "options": {
+        "en": [
+          "1",
+          "2",
+          "3",
+          "1"
+        ],
+        "te": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "correct": 0,
+      "explain": {
+        "en": "guaranteed selection",
+        "te": "x"
+      },
+      "hint": {
+        "en": "h",
+        "te": "హ"
+      },
+      "reviewStatus": "draft"
+    }
+  ]
+}

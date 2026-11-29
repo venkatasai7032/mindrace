@@ -263,6 +263,25 @@ def check_billing_blast_radius(files: list[Path]) -> None:
             )
 
 
+def check_goal_packs() -> None:
+    """V2: the goal-pack gate (docs/V2-JOURNEYS.md §1.5), run from here so the
+    no-SDK workflow has exactly one command to remember."""
+    goals = ROOT / "assets" / "content" / "goals"
+    if not goals.exists():
+        return
+    sys.path.insert(0, str(ROOT / "tool"))
+    import check_goal_pack  # noqa: PLC0415  (local, avoids a cycle at import time)
+
+    problems, packs, reviewed, drafts = check_goal_pack.check_catalogue(goals)
+    for problem in problems:
+        errors.append(f"goal pack: {problem}")
+    if packs:
+        print(
+            f"Goal packs: {packs} pack(s), {reviewed} reviewed, {drafts} draft "
+            f"({drafts} hidden from users until a reviewer marks them)"
+        )
+
+
 def main() -> int:
     files = dart_files()
     if not files:
@@ -276,6 +295,7 @@ def main() -> int:
     check_markers(files)
     check_ledger_kinds()
     check_billing_blast_radius(files)
+    check_goal_packs()
 
     print(f"Checked {len(files)} Dart files, {len(en_keys)} localised strings.")
 

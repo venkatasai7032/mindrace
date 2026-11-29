@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "packId": "bad_pack",
+  "version": 1,
+  "reviewStatus": "reviewed",
+  "langs": [
+    "te",
+    "en",
+    "hi"
+  ],
+  "defaultLang": "te",
+  "durationDays": 30,
+  "planHorizonDays": 60,
+  "subjects": [
+    {
+      "id": "reasoning"
+    }
+  ],
+  "topics": [
+    {
+      "id": "reason_series",
+      "subject": "arithmetic",
+      "name": {
+        "en": "Series",
+        "te": "శ్రేణి"
+      },
+      "weightPct": 50
+    },
+    {
+      "id": "reason_code",
+      "subject": "reasoning",
+      "name": {
+        "en": "Coding",
+        "te": "కోడింగ్"
+      },
+      "weightPct": 30,
+      "indicative": true
+    }
+  ],
+  "rubricIds": [
+    "rb_missing"
+  ]
+}
