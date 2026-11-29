@@ -463,6 +463,32 @@ service cloud.firestore {
       }
     }
 
+
+    // ================================================== V2 "notify me" counter
+    // One document per (parent, goal), create-ONCE. A second tap must not inflate
+    // the demand figure, so update and delete are both refused: the record is a
+    // fact ("this parent asked on this date"), not a mutable preference.
+    //
+    // Nothing personal is stored (no child, no name, no free text), and the id is
+    // derived from the parent's own uid, so the collection can be counted without
+    // reading identities.
+    match /goalInterests/{interestId} {
+      allow read: if signedIn()
+        && interestId == request.auth.uid + '_' + resource.data.goalId;
+
+      allow create: if signedIn()
+        && request.resource.data.parentUid == request.auth.uid
+        && interestId == request.auth.uid + '_' + request.resource.data.goalId
+        && request.resource.data.goalId is string
+        && request.resource.data.goalId.size() >= 3
+        && request.resource.data.goalId.size() <= 40
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll(['parentUid', 'goalId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['parentUid', 'goalId', 'createdAt']);
+
+      allow update, delete: if false;
+    }
+
     // Everything else is closed until the phase that needs it opens it explicitly.
     // (Rules are OR-ed, so this catch-all documents intent without blocking the
     //  matches above.)

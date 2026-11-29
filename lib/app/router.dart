@@ -30,6 +30,7 @@ import '../features/onboarding/presentation/sign_up_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/profile/presentation/me_screen.dart';
 import '../features/profile/presentation/privacy_screen.dart';
+import '../features/profile/presentation/help_screen.dart';
 import '../features/profile/presentation/settings_screen.dart';
 import '../features/quiz/presentation/quiz_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
@@ -234,6 +235,11 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
                         ],
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'help',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const HelpScreen(),
                   ),
                   GoRoute(
                     path: 'settings',

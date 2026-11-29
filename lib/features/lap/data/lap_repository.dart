@@ -63,6 +63,27 @@ class LapRepository {
     });
   }
 
+  /// "Is the lap I am showing from the cache?" — metadata only.
+  ///
+  /// WHY A SECOND LISTENER: [watchLap] maps the snapshot to a `LapState` and
+  /// throws `SnapshotMetadata` away, which is exactly the field the offline notice
+  /// needs. Rewriting `watchLap` to return a record would have touched every caller
+  /// and every lap test to serve one banner, so this listens to the same document
+  /// and returns one bool. Cost: one extra snapshot listener while the home screen
+  /// is mounted, no extra reads (same document, same cache).
+  ///
+  /// `includeMetadataChanges: true` matters: without it Firestore only reports a
+  /// new snapshot when the DATA changes, so going offline would stay invisible
+  /// until the next write — and the flag would be stale exactly when it is shown.
+  Stream<bool> watchLapFromCache({
+    required String childId,
+    required String dateKey,
+  }) {
+    return _lapRef(childId, dateKey)
+        .snapshots(includeMetadataChanges: true)
+        .map((DocumentSnapshot<Map<String, dynamic>> snap) => snap.metadata.isFromCache);
+  }
+
   // ------------------------------------------------------------------ habits
 
   /// Tick one task. One transaction writes up to three things atomically:

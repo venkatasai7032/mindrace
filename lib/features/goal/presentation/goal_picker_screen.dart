@@ -6,11 +6,15 @@ import '../../../app/router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/errors/app_failure.dart';
+import '../../../core/utils/failure_text.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../auth/presentation/session_provider.dart';
+import '../data/goal_interest_repository.dart';
 import '../domain/goal_pack.dart';
 import 'goal_plan_providers.dart';
 import 'goal_plan_screen.dart';
@@ -194,16 +198,36 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
           ] else ...<Widget>[
             const SizedBox(height: AppSpacing.md),
             if (_interestSaved)
-              Text(l10n.goalInterestSaved, style: theme.textTheme.bodySmall)
+              Text(l10n.comingSoonAck, style: theme.textTheme.bodySmall)
             else
               AppButton(
-                label: l10n.goalRegisterInterest,
+                label: l10n.comingSoonNotifyMe,
                 variant: AppButtonVariant.secondary,
-                onPressed: () {
-                  // Local only: the demand counter needs a Firestore write and a
-                  // rules block that ships with V2.1's follow-up. Until then the
-                  // promise is "we saved your interest", not "we counted you".
-                  setState(() => _interestSaved = true);
+                onPressed: () async {
+                  // A real write now: `goalInterests/{uid}_{goalId}`, created once.
+                  // The id is derived, so a second tap addresses the document that
+                  // already exists and the rules refuse it — the count cannot be
+                  // inflated by tapping. Failure is not silent, but it is not scary
+                  // either: nothing was promised, so nothing was lost.
+                  final String? uid =
+                      ref.read(sessionProvider).value?.user?.uid;
+                  if (uid == null) return;
+                  try {
+                    await ref.read(goalInterestRepositoryProvider).register(
+                          parentUid: uid,
+                          goalId: goal.id,
+                        );
+                    if (!context.mounted) return;
+                    setState(() => _interestSaved = true);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.comingSoonAck)),
+                    );
+                  } on AppFailure catch (error) {
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.failureText(error))),
+                    );
+                  }
                 },
               ),
           ],

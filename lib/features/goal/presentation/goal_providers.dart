@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/goal_interest_repository.dart';
+
 import '../../../core/config/app_config.dart';
 import '../../../core/providers/app_providers.dart';
 import '../data/goal_pack_repository.dart';
@@ -39,3 +41,8 @@ final FutureProviderFamily<GoalContent, String> goalContentProvider =
         includeDrafts: AppConfig.showDraftQuestions,
       );
 });
+
+/// The "tell me when this is ready" writer. Cheap to construct and stateless, so a
+/// plain Provider is enough; a test can override it with a fake.
+final Provider<GoalInterestRepository> goalInterestRepositoryProvider =
+    Provider<GoalInterestRepository>((ref) => GoalInterestRepository());

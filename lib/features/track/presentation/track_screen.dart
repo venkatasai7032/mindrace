@@ -11,6 +11,7 @@ import '../../../core/utils/failure_text.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/offline_notice.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/child_profile.dart';
 import '../../auth/presentation/auth_actions.dart';
@@ -87,9 +88,15 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        child: Column(
           children: <Widget>[
+            // Offline is a property of the DATA, not of the screen: the notice sits
+            // above every child of this screen so it does not scroll away.
+            const OfflineNotice(),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.screenPadding),
+                children: <Widget>[
             // ---------------------------------------------------------- header
             Row(
               children: <Widget>[
@@ -350,6 +357,9 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                 ],
               ),
             ],
+                ],
+              ),
+            ),
           ],
         ),
       ),

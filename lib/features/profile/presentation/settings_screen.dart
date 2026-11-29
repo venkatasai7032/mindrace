@@ -140,6 +140,17 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
             SectionHeader(title: l10n.settingsAbout),
             AppCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                leading: const Icon(Icons.help_outline),
+                title: Text(l10n.helpTitle),
+                subtitle: Text(l10n.helpAbout),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/me/help'),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppCard(
               child: Column(
                 children: <Widget>[
                   _AboutRow(label: l10n.settingsAppVersion, value: AppConfig.appVersion),
