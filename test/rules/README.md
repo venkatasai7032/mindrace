@@ -16,6 +16,9 @@ firebase emulators:exec --only firestore --project mindrace-test "cd test/rules 
 
 ## Status
 
+* Phase 7 wrote the earn-table suite; **V2 added the `learners` suite** (18 cases) when
+  `AppConfig.selfServeLearnerEnabled` was still false — the rules ship before the switch so a
+  collection cannot exist with no rules to govern it.
 * Written in Phase 7.
 * **Not executed in the build sandbox** that produced them (no Java there), so
   the first run is a review, not a rubber stamp. If a case fails, read the rule
@@ -27,6 +30,9 @@ firebase emulators:exec --only firestore --project mindrace-test "cd test/rules 
 
 | Area | Cases |
 |---|---|
+| **V2 `learners/**`** — 18+ self-serve learner: create/read/update/delete, the
+  un-rewritable 18+ declaration, and `topicStats` being forward-only (a client may
+  never shrink a counter or make `correct > attempts`) | **18** (`learners.rules.test.js`) |
 | Earn table amounts (task, quiz, game, practice) | 4 |
 | Inflated / wrong amounts rejected | 2 |
 | The one negative line (Pit Stop Pass) | 1 |

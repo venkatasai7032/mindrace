@@ -374,6 +374,95 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.parentUid == request.auth.uid;
     }
 
+
+    // ============================================================ V2 learners
+    // The 18+ self-serve learner (docs/V2-JOURNEYS.md §3.1, shape B): a
+    // parent-SHAPED document for the same owner, with no parent above it.
+    //
+    // Shipped with `AppConfig.selfServeLearnerEnabled = false`, so nothing writes
+    // here today. The rules exist now because a collection with no rules is
+    // denied by the catch-all, and a feature that silently cannot write is worse
+    // than one that is switched off.
+    //
+    // DPDP note: a learner's own data needs no second party's consent (there is
+    // no child), but the 18+ DECLARATION must be recorded with its wording
+    // version, which is why declared18On + declarationVersion are required on
+    // create and can never be rewritten to a friendlier value later.
+    match /learners/{uid} {
+      allow read: if isSelf(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 30
+        && isInt(request.resource.data.birthYear)
+        // Same server-time 18+ check as parents/{uid}: a client cannot claim a
+        // birth year that makes it an adult "later".
+        && request.time.year() - request.resource.data.birthYear >= 18
+        && request.resource.data.declared18On == request.time
+        && request.resource.data.declarationVersion is string
+        && request.resource.data.declarationVersion.size() >= 5
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasAll([
+             'uid', 'displayName', 'birthYear', 'declared18On',
+             'declarationVersion', 'createdAt'
+           ]);
+
+      // The goal is allowed to change; the declaration is NOT. A learner cannot
+      // edit their way out of having declared their age.
+      allow update: if isSelf(uid)
+        && hasOnlyChanged([
+             'displayName', 'goalId', 'goalStartedOn', 'targetDateKey',
+             'placementLevel', 'medium', 'dailyMinutes', 'updatedAt'
+           ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.birthYear == resource.data.birthYear
+        && request.resource.data.declared18On == resource.data.declared18On
+        && request.resource.data.declarationVersion == resource.data.declarationVersion;
+
+      allow delete: if isSelf(uid);
+
+      // Per-topic attempt counters: the readiness input. Strictly forward-only —
+      // attempts and correct can grow, never shrink, and correct can never exceed
+      // attempts. Reusing the earn-table discipline: a modified client may pick
+      // WHEN to count, never WHAT it counts as.
+      match /topicStats/{topicId} {
+        allow read: if isSelf(uid);
+
+        allow create: if isSelf(uid)
+          && isInt(request.resource.data.attempts)
+          && request.resource.data.attempts >= 0
+          && request.resource.data.attempts <= 100000
+          && isInt(request.resource.data.correct)
+          && request.resource.data.correct >= 0
+          && request.resource.data.correct <= request.resource.data.attempts
+          && request.resource.data.updatedAt == request.time;
+
+        allow update: if isSelf(uid)
+          && isInt(request.resource.data.attempts)
+          && request.resource.data.attempts >= resource.data.attempts
+          && isInt(request.resource.data.correct)
+          && request.resource.data.correct >= resource.data.correct
+          && request.resource.data.correct <= request.resource.data.attempts
+          && request.resource.data.updatedAt == request.time;
+
+        // Deleted only with the account (DPDP erasure). The app never deletes a
+        // counter on its own.
+        allow delete: if isSelf(uid);
+      }
+
+      match /plans/{planId} {
+        allow read: if isSelf(uid);
+        allow create, update, delete: if isSelf(uid);
+      }
+
+      match /mocks/{mockId} {
+        allow read: if isSelf(uid);
+        allow create, update, delete: if isSelf(uid);
+      }
+    }
+
     // Everything else is closed until the phase that needs it opens it explicitly.
     // (Rules are OR-ed, so this catch-all documents intent without blocking the
     //  matches above.)

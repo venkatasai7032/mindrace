@@ -32,3 +32,6 @@ android/key.properties
 
 # Hosting: the content JSON is copied from assets/content at deploy time
 hosting/content/
+
+# rules-test harness
+node_modules/
