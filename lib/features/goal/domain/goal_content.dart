@@ -97,17 +97,25 @@ class GoalQuestion {
         isDraft: isDraft,
       );
 
+  /// 1..3, the same scale as [PlacementLevel.difficulty].
+  static int _clampTier(int value) => value < 1 ? 1 : (value > 3 ? 3 : value);
+
   factory GoalQuestion.fromMap(Map<String, dynamic> map) {
     final Map<String, dynamic> q = _map(map['q']);
     final Map<String, dynamic> options = _map(map['options']);
     final Map<String, dynamic> explain = _map(map['explain']);
     final Map<String, dynamic> hint = _map(map['hint']);
-    final String review = map['reviewStatus'] is String ? map['reviewStatus'] as String : 'reviewed';
+    // Missing reviewStatus means DRAFT, never reviewed. Defaulting the other way
+    // would publish unreviewed content the moment a pack author forgot the field
+    // (docs/V2-JOURNEYS.md §6.3: no human reviewer has checked anything yet).
+    final String review =
+        map['reviewStatus'] is String ? map['reviewStatus'] as String : 'draft';
     return GoalQuestion(
       id: _str(map['id']),
       subject: _str(map['subject']),
       topic: _str(map['topic']),
-      difficulty: _int(map['difficulty'], 1),
+      // Clamped to the only three difficulty tiers the band filter understands.
+      difficulty: _clampTier(_int(map['difficulty'], 1)),
       textEn: _str(q['en']),
       textTe: _str(q['te']),
       optionsEn: _strings(options['en']),
@@ -156,7 +164,11 @@ class GoalLesson {
     final Map<String, dynamic> title = _map(map['title']);
     final Map<String, dynamic> body = _map(map['body']);
     final List<dynamic> steps = map['steps'] is List ? map['steps'] as List<dynamic> : <dynamic>[];
-    final String review = map['reviewStatus'] is String ? map['reviewStatus'] as String : 'reviewed';
+    // Missing reviewStatus means DRAFT, never reviewed. Defaulting the other way
+    // would publish unreviewed content the moment a pack author forgot the field
+    // (docs/V2-JOURNEYS.md §6.3: no human reviewer has checked anything yet).
+    final String review =
+        map['reviewStatus'] is String ? map['reviewStatus'] as String : 'draft';
     return GoalLesson(
       id: _str(map['id']),
       topic: _str(map['topic']),

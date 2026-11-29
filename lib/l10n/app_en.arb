@@ -809,5 +809,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "explainBackSelfCheck": "This is a self-check. You read the rubric and judge your own answer — the app does not read or grade it, and nothing here changes your readiness.",
+  "explainBackPickLevel": "Pick the level that matches your explanation"
 }

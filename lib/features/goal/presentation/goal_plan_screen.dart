@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../app/router.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_button.dart';
@@ -11,7 +13,9 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/goal_plan.dart';
 import 'goal_plan_providers.dart';
+import 'goal_session_screen.dart';
 import 'goal_target_screen.dart';
+import 'placement_screen.dart';
 
 /// The road map (docs/V2-JOURNEYS.md §2.2).
 ///
@@ -94,6 +98,25 @@ class _Body extends ConsumerWidget {
             ],
           ),
         ),
+        if (today != null) ...<Widget>[
+          const SizedBox(height: AppSpacing.md),
+          AppButton(
+            label: l10n.planToday,
+            onPressed: () => context.go(
+              '$routeGoal/${GoalPlanScreen.routeName}/${GoalSessionScreen.routeName}',
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          // Placement sits beside the day's work because the level decides which
+          // difficulty band the session draws from.
+          AppButton(
+            label: l10n.placementTitle,
+            variant: AppButtonVariant.secondary,
+            onPressed: () => context.go(
+              '$routeGoal/${GoalPlanScreen.routeName}/${PlacementScreen.routeName}',
+            ),
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
 
         // ------------------------------------------------- indicative banner

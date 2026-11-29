@@ -152,7 +152,17 @@ class GoalPackRepository {
     final List<GoalQuestion> questions = await loadQuestions(goalId);
     final List<GoalLesson> lessons = await loadLessons(goalId);
     final Map<String, ExplainBackRubric> rubrics = await loadRubrics(goalId);
-    final PlacementPaper placement = await loadPlacement(goalId);
+    final PlacementPaper rawPlacement = await loadPlacement(goalId);
+    // The placement paper is a list of questions too, so it needs the SAME draft
+    // gate. Filtering only `questions` would have shown a child 15 unreviewed
+    // placement items while claiming drafts were hidden.
+    final PlacementPaper placement = includeDrafts
+        ? rawPlacement
+        : PlacementPaper(
+            questions: rawPlacement.questions
+                .where((GoalQuestion q) => !q.isDraft)
+                .toList(growable: false),
+          );
 
     return GoalContent(
       questions: includeDrafts
