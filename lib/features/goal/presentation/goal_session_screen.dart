@@ -13,6 +13,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../lap/presentation/lap_providers.dart';
+import '../../mastery/presentation/mastery_providers.dart';
 import '../data/goal_pack_repository.dart';
 import '../domain/goal_content.dart';
 import '../domain/goal_plan.dart';
@@ -226,9 +227,14 @@ class _QuestionRunnerState extends ConsumerState<_QuestionRunner> {
       _answered = true;
       if (right) _correct += 1;
     });
+    // The mastery counter records EVERY answer, right or wrong — a topic's
+    // accuracy is what the parent report and readiness rest on. Intentional
+    // fire-and-forget: a child must never wait on a write to see the explanation.
+    unawaited(
+      recordGoalAnswer(ref, topicId: question.topic, correct: right),
+    );
     if (right) {
-      // Fire and forget: XP is a bonus, never a gate. A closed app must not lose
-      // the answer, so this is not awaited by the UI either.
+      // XP is a bonus, never a gate, and a closed app must not lose the answer.
       unawaited(_pay(question));
     }
   }

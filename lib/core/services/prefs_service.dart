@@ -31,6 +31,11 @@ class PrefsService {
   static const String _kGoalPlacementLevel = 'goal.placement_level';
   static const String _kGoalPlacementKey = 'goal.placement_key';
 
+  /// Per-topic answer counters, JSON. Device-local for the beta: see the long
+  /// comment in features/mastery/presentation/mastery_providers.dart for why this
+  /// is not in Firestore yet, and what must change before a real parent sees it.
+  static const String _kTopicAttempts = 'goal.topic_attempts';
+
   /// `null` means "follow the device language".
   String? get languageCode => _prefs.getString(_kLanguage);
 
@@ -82,7 +87,13 @@ class PrefsService {
   Future<void> setGoalPlacementKey(String value) =>
       _prefs.setString(_kGoalPlacementKey, value);
 
+  String? get topicAttemptsJson => _prefs.getString(_kTopicAttempts);
+
+  Future<void> setTopicAttemptsJson(String value) =>
+      _prefs.setString(_kTopicAttempts, value);
+
   Future<void> clearGoal() async {
+    await _prefs.remove(_kTopicAttempts);
     await _prefs.remove(_kGoalId);
     await _prefs.remove(_kGoalStartKey);
     await _prefs.remove(_kGoalTargetKey);

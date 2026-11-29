@@ -119,6 +119,14 @@ class MeScreen extends ConsumerWidget {
                       onTap: () => context.go(routeGoal),
                     ),
                     const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.speed_outlined),
+                      title: Text(l10n.readinessTitle),
+                      subtitle: Text(l10n.readinessNotMeasured),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.go('/me/readiness'),
+                    ),
+                    const Divider(height: 1),
                   ],
                   ListTile(
                     leading: const Icon(Icons.settings_outlined),

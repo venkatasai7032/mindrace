@@ -699,5 +699,13 @@
   "placementRetakeTomorrow": "ఈరోజు ఇప్పటికే పూర్తి చేశారు. రేపు మళ్లీ ప్రయత్నించండి.",
   "placementScore": "{asked} లో {correct} సరైనవి",
   "explainBackSelfCheck": "ఇది స్వయం పరిశీలన. మీరు రూబ్రిక్ చదివి మీ సమాధానాన్ని మీరే అంచనా వేయండి — యాప్ మీ జవాబును చదవదు, గ్రేడ్ చేయదు; ఇది మీ సన్నద్ధతను మార్చదు.",
-  "explainBackPickLevel": "మీ వివరణకు సరిపోయే స్థాయిని ఎంచుకోండి"
+  "explainBackPickLevel": "మీ వివరణకు సరిపోయే స్థాయిని ఎంచుకోండి",
+  "readinessTitle": "సాధన సిద్ధత",
+  "readinessLabel": "సాధన సిద్ధత: {percent}%",
+  "readinessCoverage": "సిలబస్‌లో {coverage}% మరియు మీరు జవాబిచ్చిన {questions} ప్రశ్నల ఆధారంగా.",
+  "readinessDisclaimer": "ఇది పరీక్ష ఫలితం, ర్యాంక్ లేదా ఎంపిక అవకాశం యొక్క అంచనా కాదు. ఈ యాప్‌లో మీరు చేసిన సాధనను మాత్రమే కొలుస్తుంది.",
+  "readinessNotMeasured": "ఇంకా సరిపడా సాధన లేదు. సిద్ధత చూడాలంటే ఒక అంశంలో కనీసం 5 ప్రశ్నలు జవాబివ్వండి.",
+  "readinessWeakTopics": "పని చేయాల్సిన అంశాలు",
+  "readinessNoWeakTopics": "ఇంకా ఏదీ బలహీనంగా గుర్తించాల్సిన స్థితి లేదు — సాధన కొనసాగించండి.",
+  "readinessTopicAccuracy": "{attempts} ప్రశ్నలలో {percent}%"
 }

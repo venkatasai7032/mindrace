@@ -811,5 +811,40 @@
     }
   },
   "explainBackSelfCheck": "This is a self-check. You read the rubric and judge your own answer — the app does not read or grade it, and nothing here changes your readiness.",
-  "explainBackPickLevel": "Pick the level that matches your explanation"
+  "explainBackPickLevel": "Pick the level that matches your explanation",
+  "readinessTitle": "Practice readiness",
+  "readinessLabel": "Practice readiness: {percent}%",
+  "readinessCoverage": "Based on {coverage}% of the syllabus and {questions} questions you answered.",
+  "readinessDisclaimer": "This is not a prediction of your exam result, a rank or a chance of selection. It only measures the practice you have done in this app.",
+  "readinessNotMeasured": "Not enough practice yet. Answer at least 5 questions in a topic to see readiness.",
+  "readinessWeakTopics": "Topics to work on",
+  "readinessNoWeakTopics": "Nothing weak enough to flag yet — keep practising.",
+  "readinessTopicAccuracy": "{percent}% over {attempts} questions",
+  "@readinessLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessCoverage": {
+    "placeholders": {
+      "coverage": {
+        "type": "int"
+      },
+      "questions": {
+        "type": "int"
+      }
+    }
+  },
+  "@readinessTopicAccuracy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "attempts": {
+        "type": "int"
+      }
+    }
+  }
 }
