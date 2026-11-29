@@ -40,6 +40,12 @@ class PrefsService {
   /// that was shown, so the record says what was agreed to.
   static const String _kAdultDeclaration = 'learner.adult_declaration';
 
+  // ------------------------------------------------------------ V2 reminders
+  // Device-local and default OFF: a notification is consent-gated, and it is the
+  // parent's phone that buzzes.
+  static const String _kRemindersEnabled = 'reminders.enabled';
+  static const String _kReminderKey = 'reminders.scheduled_key';
+
   /// `null` means "follow the device language".
   String? get languageCode => _prefs.getString(_kLanguage);
 
@@ -90,6 +96,16 @@ class PrefsService {
 
   Future<void> setGoalPlacementKey(String value) =>
       _prefs.setString(_kGoalPlacementKey, value);
+
+  bool get remindersEnabled => _prefs.getBool(_kRemindersEnabled) ?? false;
+
+  Future<void> setRemindersEnabled(bool value) =>
+      _prefs.setBool(_kRemindersEnabled, value);
+
+  String? get reminderScheduledKey => _prefs.getString(_kReminderKey);
+
+  Future<void> setReminderScheduledKey(String value) =>
+      _prefs.setString(_kReminderKey, value);
 
   String? get adultDeclaration => _prefs.getString(_kAdultDeclaration);
 

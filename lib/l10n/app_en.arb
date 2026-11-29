@@ -908,5 +908,14 @@
   "adultDataBody": "Your declared age band, the declaration date and version, your goal, and your practice results. You can delete everything from Settings at any time.",
   "adultDeclare": "I am 18 or older and I am studying on my own.",
   "adultContinue": "Continue",
-  "adultDisabled": "This option is not available in this version of the app yet."
+  "adultDisabled": "This option is not available in this version of the app yet.",
+  "settingsReminders": "Reminders",
+  "settingsRemindersTitle": "Daily reminder",
+  "settingsRemindersSubtitle": "A nudge at 7:30 am, and one at 8:30 pm only if one part of the day is left.",
+  "settingsRemindersUnavailable": "Notifications are switched off for this app in your phone settings, so the reminder could not be set.",
+  "offlineNotice": "You are offline. Your day is saved on this phone and will sync when you are back online.",
+  "helpTitle": "Help",
+  "helpAbout": "About MindRace",
+  "helpHowItWorks": "How the day works",
+  "helpFaq": "Common questions"
 }

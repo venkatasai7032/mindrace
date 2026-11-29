@@ -12,12 +12,14 @@ import '../../../core/utils/field_error.dart';
 import '../../../core/utils/field_error_text.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/error_banner.dart';
 import '../../../core/widgets/language_toggle.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../reminders/presentation/reminder_providers.dart';
 import '../../auth/presentation/auth_actions.dart';
 import '../../auth/presentation/parent_gate.dart';
 import '../../premium/presentation/premium_providers.dart';
@@ -30,6 +32,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final ReminderSettings reminders = ref.watch(reminderSettingsProvider);
     final ThemeData theme = Theme.of(context);
 
     return Scaffold(
@@ -48,6 +51,42 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
+            SectionHeader(title: l10n.settingsReminders),
+            const SizedBox(height: AppSpacing.xs),
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: SwitchListTile(
+                secondary: const Icon(Icons.notifications_outlined),
+                title: Text(l10n.settingsRemindersTitle),
+                subtitle: Text(l10n.settingsRemindersSubtitle),
+                value: reminders.enabled,
+                onChanged: (bool value) async {
+                  final ReminderController controller =
+                      ref.read(reminderSettingsProvider.notifier);
+                  final ({int left, bool done}) lap =
+                      ref.read(reminderLapStateProvider);
+                  if (value) {
+                    // Returns false when the platform refused. The switch simply
+                    // stays OFF and the subtitle explains why — never a toggle
+                    // that reads "on" with nothing queued.
+                    final bool ok = await controller.enable(
+                      DateTime.now().toUtc(),
+                      componentsLeft: lap.left,
+                      lapDone: lap.done,
+                    );
+                    if (!context.mounted) return;
+                    if (!ok) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l10n.settingsRemindersUnavailable)),
+                      );
+                    }
+                  } else {
+                    await controller.disable();
+                  }
+                },
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             SectionHeader(title: l10n.settingsAccount),
             AppCard(
               padding: EdgeInsets.zero,

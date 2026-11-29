@@ -143,6 +143,13 @@ class AppConfig {
   /// Explain-back pays the existing `practice` kind, once per question per day.
   static const int explainBackMaxXp = 2;
 
+  // ------------------------------------------------------------- V2 reminders
+  /// Local daily reminder. The SCHEDULING maths ships (pure, tested); the OS
+  /// adapter is a no-op until `flutter_local_notifications` is wired on a machine
+  /// with a Flutter SDK (docs/RELEASE-BUILD.md §4). Off by default: a notification
+  /// needs consent, and the parent's phone is the one that buzzes.
+  static const bool remindersEnabled = false;
+
   // ------------------------------------------------------------- teacher zone
   /// School/teacher surface. **false**: the class report is a design + a
   /// disabled screen, because teacher access needs parent consent per child and
